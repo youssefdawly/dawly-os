@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- DAWLY OS v19 · FINAL YEAR · exam week fixed -->
+<!-- DAWLY OS v20 · FINAL YEAR · Mind tab added -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <title>DAWLY OS — Personal Operating System</title>
@@ -675,6 +675,121 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
 .dr-t{flex:1;font-size:13.5px;font-weight:600;line-height:1.5;color:#f2eee4;}
 .dream-f{font-size:11.5px;color:var(--muted2);line-height:1.6;margin-top:13px;
   padding-top:12px;border-top:1px solid rgba(212,168,67,.18);}
+/* ═══════════════════════════════════════════════════
+   MIND — anxiety · beliefs · faith  (v20)
+   ═══════════════════════════════════════════════════ */
+#pg-mind .stab.active{background:var(--purple);border-color:var(--purple);color:#000;}
+#pg-mind .sec-ttl .ib{text-transform:none;}
+.md-sos-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 14px;border-radius:var(--r2);
+  border:1px solid rgba(240,85,85,.45);background:linear-gradient(135deg,rgba(240,85,85,.22),rgba(164,124,240,.14));
+  color:var(--text);font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;letter-spacing:.3px;cursor:pointer;margin-bottom:9px;
+  -webkit-tap-highlight-color:transparent;}
+.md-sos-btn small{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted2);font-weight:500;letter-spacing:.08em;}
+.md-sos-btn:active{transform:scale(.985);}
+.md-lbl{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.14em;color:var(--muted2);text-transform:uppercase;margin:4px 0 8px;}
+.md-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.md-chip{padding:8px 12px;border-radius:20px;font-size:12px;font-weight:600;background:#0c0d12;border:1px solid var(--card-br);
+  color:var(--muted2);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;line-height:1.25;}
+.md-chip.on{background:var(--purple);border-color:var(--purple);color:#000;font-weight:800;}
+.md-scale{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-bottom:12px;}
+.md-scale>div{height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#0c0d12;
+  border:1px solid var(--card-br);font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;}
+.md-scale>div.on{color:#000;font-weight:800;border-color:transparent;}
+.md-body-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.md-body-row>span{flex:0 0 74px;font-size:12px;font-weight:600;}
+.md-body-row .md-chips{margin-bottom:0;flex:1;gap:4px;}
+.md-body-row .md-chip{flex:1;text-align:center;padding:7px 4px;font-size:11px;}
+.md-ta,.md-in{width:100%;padding:11px 13px;background:#0c0d12;border:1px solid var(--card-br);border-radius:12px;
+  font-family:'Outfit',sans-serif;font-size:16px;color:var(--text);outline:none;line-height:1.45;margin-bottom:10px;}
+.md-ta{resize:vertical;min-height:62px;}
+.md-ta:focus,.md-in:focus{border-color:var(--purple);}
+.md-ta::placeholder,.md-in::placeholder{color:var(--muted);}
+.md-row2{display:flex;gap:7px;}
+.md-btn{flex:1;padding:12px 10px;border-radius:12px;border:1px solid var(--card-br);background:var(--card-bg);color:var(--text);
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.md-btn.p{background:var(--purple);border-color:var(--purple);color:#000;font-weight:800;}
+.md-btn.g{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#000;font-weight:800;}
+.md-btn.q{background:transparent;color:var(--muted2);}
+.md-btn:disabled{opacity:.4;}
+.md-steps{display:flex;gap:4px;margin-bottom:14px;}
+.md-steps>i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.08);}
+.md-steps>i.on{background:var(--purple);}
+.md-h{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1.2px;line-height:1;margin-bottom:6px;}
+.md-p{font-size:12.5px;color:var(--muted2);line-height:1.7;margin-bottom:12px;}
+.md-p strong,.md-read strong{color:var(--text);}
+.md-read p{font-size:13px;line-height:1.75;color:#c9c8d2;margin-bottom:10px;}
+.md-quote{border-left:3px solid var(--purple);padding:10px 13px;background:rgba(164,124,240,.07);border-radius:0 10px 10px 0;
+  font-size:12.5px;line-height:1.6;margin-bottom:10px;color:var(--text);}
+.md-mine{background:rgba(212,168,67,.06);border:1px solid rgba(212,168,67,.22);border-radius:14px;padding:12px 14px;margin-bottom:12px;}
+.md-mine .md-lbl{color:var(--gold);margin-top:0;}
+.md-mine-i{font-size:12px;line-height:1.6;color:#c9c8d2;margin-bottom:7px;}
+.md-mine-i:last-child{margin-bottom:0;}
+.md-mine-i b{color:var(--text);}
+.md-breath{width:156px;height:156px;margin:4px auto 10px;position:relative;display:flex;align-items:center;justify-content:center;}
+.md-breath-c{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(164,124,240,.5),rgba(164,124,240,.1) 70%);
+  border:1px solid rgba(164,124,240,.6);transform:scale(.6);}
+.md-breath-t{position:relative;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1.5px;text-align:center;line-height:1.05;}
+.md-breath-t small{display:block;font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.12em;color:var(--muted2);margin-top:3px;}
+.md-urge-row{display:flex;gap:7px;margin-bottom:10px;}
+.md-urge-row .md-btn{padding:13px 8px;font-size:12px;}
+.md-timer{font-family:'Bebas Neue',sans-serif;font-size:50px;letter-spacing:3px;text-align:center;color:var(--purple);line-height:1;margin:2px 0 4px;}
+.md-stat3{display:flex;gap:6px;}
+.md-stat3>div{flex:1;background:#0c0d12;border:1px solid var(--card-br);border-radius:12px;padding:9px 6px;text-align:center;}
+.md-stat3 b{display:block;font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1;letter-spacing:.5px;}
+.md-stat3 span{font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:.12em;color:var(--muted2);text-transform:uppercase;}
+.md-small{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted2);line-height:1.6;margin-top:8px;}
+.md-wk{background:var(--card-bg);border:1px solid var(--card-br);border-radius:16px;margin-bottom:8px;overflow:hidden;}
+.md-wk.cur{border-color:rgba(164,124,240,.45);}
+.md-wk-h{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.md-wk-n{font-family:'Bebas Neue',sans-serif;font-size:26px;width:28px;color:var(--muted);line-height:1;}
+.md-wk.cur .md-wk-n{color:var(--purple);}
+.md-wk.done .md-wk-n{color:var(--green);}
+.md-wk-t{flex:1;min-width:0;}
+.md-wk-t b{display:block;font-size:13px;font-weight:700;}
+.md-wk-t span{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--muted2);letter-spacing:.06em;}
+.md-wk-s{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted2);}
+.md-wk-b{padding:2px 15px 15px;border-top:1px solid var(--card-br);}
+.md-ticks{display:flex;gap:6px;margin:4px 0 2px;}
+.md-ticks .md-chip{flex:1;text-align:center;}
+.md-bars{display:flex;align-items:flex-end;gap:4px;height:54px;}
+.md-bars>div{flex:1;position:relative;height:100%;}
+.md-bars>div>i{position:absolute;bottom:0;left:0;right:0;border-radius:4px 4px 2px 2px;min-height:2px;}
+.md-bars i.u{background:rgba(255,255,255,.13);}
+.md-bars i.c{background:var(--purple);}
+.md-bars i.a{background:var(--purple);opacity:.9;}
+.md-bars i.n{background:rgba(255,255,255,.07);}
+.md-x{display:flex;gap:4px;margin-top:5px;}
+.md-x>span{flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:7px;color:var(--muted);}
+.md-key{display:flex;gap:12px;font-family:'DM Mono',monospace;font-size:8px;color:var(--muted2);margin-top:8px;}
+.md-key b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px;}
+.md-ar{font-size:21px;line-height:1.95;direction:rtl;text-align:right;color:var(--text);margin-bottom:6px;
+  font-family:'Geeza Pro','Noto Naskh Arabic','Traditional Arabic','Arial',sans-serif;}
+.md-tr{font-size:11px;font-style:italic;color:var(--muted2);margin-bottom:6px;line-height:1.55;}
+.md-mn{font-size:12.5px;line-height:1.65;color:#c9c8d2;}
+.md-src{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--muted);margin-top:7px;letter-spacing:.06em;}
+.md-why{font-size:11.5px;line-height:1.6;color:var(--muted2);margin-top:8px;padding-top:8px;border-top:1px dashed var(--card-br);}
+.md-tasbih{width:158px;height:158px;border-radius:50%;margin:6px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:2px solid rgba(164,124,240,.5);background:rgba(164,124,240,.08);cursor:pointer;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;}
+.md-tasbih:active{transform:scale(.97);}
+.md-tasbih b{font-family:'Bebas Neue',sans-serif;font-size:50px;line-height:1;color:var(--purple);}
+.md-tasbih span{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--muted2);letter-spacing:.1em;}
+.md-log{background:#0c0d12;border:1px solid var(--card-br);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:12px;line-height:1.55;color:#c9c8d2;}
+.md-log .md-src{margin-top:3px;}
+.md-log-x{float:right;color:var(--muted);cursor:pointer;padding:0 2px 4px 10px;font-size:13px;}
+.md-done{display:flex;align-items:center;gap:10px;padding:13px 16px;background:var(--card-bg);border:1px solid var(--card-br);
+  border-radius:var(--r2);margin-bottom:9px;cursor:pointer;}
+.md-out{font-family:'DM Mono',monospace;font-size:12px;line-height:1.55;min-height:150px;}
+.md-wbig{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--purple);line-height:1;flex:none;}
+.md-cnt{display:flex;align-items:center;gap:8px;flex:1;background:#0c0d12;border:1px solid var(--card-br);border-radius:12px;padding:6px 8px;}
+.md-cnt span{flex:1;font-size:12px;font-weight:600;}
+.md-cnt b{font-family:'Bebas Neue',sans-serif;font-size:22px;min-width:22px;text-align:center;}
+.md-cnt button{width:30px;height:30px;border-radius:9px;border:1px solid var(--card-br);background:var(--card-bg);color:var(--text);font-size:15px;font-weight:700;cursor:pointer;}
+.md-file{display:block;position:relative;overflow:hidden;width:100%;padding:11px;border-radius:12px;border:1px dashed rgba(164,124,240,.5);background:rgba(164,124,240,.06);
+  color:var(--text);font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:700;text-align:center;cursor:pointer;margin-bottom:10px;}
+.md-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
+
 </style>
 </head>
 <body>
@@ -1732,6 +1847,38 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
   </div>
 </div>
 
+<!-- ════════════════════════════════════════
+     ⑨ MIND — anxiety · beliefs · faith
+     Personal details are imported privately (S.mindP) — never written in this file.
+════════════════════════════════════════ -->
+<div class="pg" id="pg-mind">
+  <div class="hero">
+    <div class="hero-kicker fu" style="color:var(--purple);">ANXIETY · BELIEFS · FAITH — THE INNER GAME</div>
+    <div class="hero-title fu" style="text-shadow:0 0 30px rgba(164,124,240,.18);">MI<span style="color:var(--purple);">ND.</span></div>
+    <div class="hero-sub fu">Break the loop, don't just survive the spiral. <span class="ib" onclick="showInfo('mindwhy')">i</span></div>
+  </div>
+
+  <div id="md-top"></div>
+
+  <div class="stabs fu" id="mind-tabs" style="margin-top:6px;">
+    <div class="stab active" data-t="sos" onclick="showMindTab('sos',this)">🆘 SOS</div>
+    <div class="stab" data-t="checkin" onclick="showMindTab('checkin',this)">🌙 Check-in</div>
+    <div class="stab" data-t="patterns" onclick="showMindTab('patterns',this)">📈 Patterns</div>
+    <div class="stab" data-t="path" onclick="showMindTab('path',this)">🧭 The Path</div>
+    <div class="stab" data-t="faith" onclick="showMindTab('faith',this)">🤲 Faith</div>
+    <div class="stab" data-t="session" onclick="showMindTab('session',this)">🗓 Session</div>
+    <div class="stab" data-t="file" onclick="showMindTab('file',this)">🔒 My File</div>
+  </div>
+
+  <div class="spanel active" id="md-sos"></div>
+  <div class="spanel" id="md-checkin"></div>
+  <div class="spanel" id="md-patterns"></div>
+  <div class="spanel" id="md-path"></div>
+  <div class="spanel" id="md-faith"></div>
+  <div class="spanel" id="md-session"></div>
+  <div class="spanel" id="md-file"></div>
+</div>
+
 </div><!-- /pages -->
 
 <!-- BOTTOM NAV -->
@@ -1743,6 +1890,7 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
   <button class="nb" onclick="nav('exo',this)"><span class="ic">🦾</span>Exo</button>
   <button class="nb" onclick="nav('travis',this)"><span class="ic">🤖</span>Travis</button>
   <button class="nb" onclick="nav('ath',this)"><span class="ic">🎾</span>Athlete</button>
+  <button class="nb" onclick="nav('mind',this)"><span class="ic">🧠</span>Mind</button>
   <button class="nb" onclick="nav('rev',this)"><span class="ic">📊</span>Review</button>
 </nav>
 
@@ -1942,6 +2090,7 @@ function nav(name,btn){
   document.getElementById('pg-'+name).classList.add('active');
   if(btn)btn.classList.add('active');
   document.getElementById('pages').scrollTop=0;
+  window.scrollTo(0,0);
   if(name==='cmd'){renderQuick();renderNextAction();renderStreaks();renderDeadlines();setQuote();}
   if(name==='today')renderSched();
   if(name==='exo')renderExo();
@@ -1950,6 +2099,7 @@ function nav(name,btn){
   if(name==='travis')renderTravis();
   if(name==='bus')renderBus();
   if(name==='ath'){renderAth();renderHealth();}
+  if(name==='mind')renderMind();
   if(name==='rev')renderReview();
 }
 
@@ -6045,6 +6195,709 @@ function importBackup(inp){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullSync(false);});
 
+// ═══════════════════════════════════════════════════
+// MIND — anxiety · beliefs · faith  (v20)
+// This file is public, so nothing personal is written here.
+// Personal details live in S.mindP (imported from a private file);
+// logs live in S.mind. Both stay on the device + the private JSONBin sync.
+// ═══════════════════════════════════════════════════
+(function(){
+  if(!S.mind||typeof S.mind!=='object'||Array.isArray(S.mind))S.mind={};
+  const m=S.mind;
+  if(!m.days||typeof m.days!=='object')m.days={};
+  if(!Array.isArray(m.sos))m.sos=[];
+  if(!m.path||typeof m.path!=='object')m.path={};
+  if(!Array.isArray(m.worth))m.worth=[];
+  if(!Array.isArray(m.sess))m.sess=[];
+  if(!m.belAns||typeof m.belAns!=='object')m.belAns={};
+  if(!m.draft||typeof m.draft!=='object')m.draft={};
+  if(!m.delay||typeof m.delay!=='object')m.delay={until:0,open:false,start:0};
+  if(S.mindP!=null&&(typeof S.mindP!=='object'||Array.isArray(S.mindP)))S.mindP=null;
+})();
+
+INFO.mindwhy={t:'How the Mind tab works',b:'<p><strong>Top of the page.</strong> Every time you want to check someone&rsquo;s status or ask for reassurance, tap <strong>Want to check</strong> &mdash; it starts a 20-minute delay. If you check anyway, tap <strong>I checked</strong>. No judgment: the count is the point.</p><p><strong>SOS</strong> when a spiral hits &mdash; 3 minutes. Body first, then the thought.</p><p><strong>Check-in</strong> every night, 60 seconds.</p><p><strong>The Path</strong> &mdash; one module a week for 8 weeks.</p><p><strong>Session</strong> &mdash; once a week on a calm day. Copy the brief into ChatGPT so it starts with full context.</p><p><strong>Privacy.</strong> This page&rsquo;s code is public, so nothing personal is written in it. Your private file and everything you log stay on your devices and your private sync.</p>'};
+INFO.mdcheck={t:'Why log every check',b:'<p>Checking and reassurance calm you for a few minutes. Then they teach your brain that not knowing is dangerous, so the urge comes back faster and stronger. It is scratching a mosquito bite.</p><p>Delaying breaks that. An urge rises, peaks and falls on its own, usually within about 20 minutes, if you do not feed it. Every one you ride out makes the next one weaker.</p><p>The goal is not zero checks overnight. It is <strong>holding more urges than last week</strong>, slowly.</p>'};
+
+// ── helpers ──
+function mdEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function mdNl(s){return mdEsc(s).replace(/\n/g,'<br>');}
+function mdP(){return (S.mindP&&typeof S.mindP==='object')?S.mindP:null;}
+function mdDk(ts){return new Date(ts).toDateString();}
+function mdDay(dk){dk=dk||DKEY();const d=S.mind.days[dk];if(!d||typeof d!=='object')S.mind.days[dk]={u:0,c:0};return S.mind.days[dk];}
+function mdGet(dk){const d=S.mind.days[dk];return (d&&typeof d==='object')?d:null;}
+function mdCI(dk){const d=mdGet(dk);return (d&&d.done)?d:null;}
+function mdAvg(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;}
+function mdR1(x){return Math.round(x*10)/10;}
+function mdACol(a){return a==null?'var(--muted2)':a<=3?'var(--green)':a<=6?'var(--gold)':'var(--red)';}
+function mdMMSS(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function mdShortDate(dk){const d=new Date(dk);return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];}
+function mdChip(label,on,click,extra){return '<div class="md-chip'+(on?' on':'')+'"'+(extra||'')+' onclick="'+click+'">'+label+'</div>';}
+function mdScale(val,fn){let h='<div class="md-scale">';for(let i=0;i<=10;i++){const on=val===i;h+='<div'+(on?' class="on" style="background:'+mdACol(i)+'"':'')+' onclick="'+fn+'('+i+')">'+i+'</div>';}return h+'</div>';}
+let MD_SVT=null;
+function mdSvSoon(){clearTimeout(MD_SVT);MD_SVT=setTimeout(sv,700);}
+function mdScrollTo(el){if(!el)return;try{const y=el.getBoundingClientRect().top+window.pageYOffset-72;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}catch(e){}}
+
+// ── vocab (generic defaults; the private file replaces them) ──
+const MD_BEL={D:'I\'m not as important to them as they are to me',A:'I must have done something wrong',B:'I\'m not good enough',C:'They\'re eventually going to leave me'};
+const MD_BEL_ANS={
+  D:'Less contact is not proof that I matter less. People show care in different ways and at different times, and what someone already told me still counts.',
+  A:'If I really did something wrong, I can ask once, clearly. Searching for proof is not the same as finding it.',
+  B:'My worth is not decided by a reply time. Allah gave it to me, and nobody\'s attention can take it away.',
+  C:'I\'m scared this will happen, but I don\'t know that it will. And if it ever did, it would hurt, and I would survive it.'};
+const MD_TRIG=[{k:'rel',l:'Relationship'},{k:'left',l:'Feeling left out'},{k:'compare',l:'Comparing myself'},{k:'uni',l:'Exams & uni'},
+  {k:'tennis',l:'Tennis / performance'},{k:'future',l:'Future & success'},{k:'family',l:'Family'},{k:'other',l:'Other'}];
+const MD_EMO=['Fear','Sadness','Insecurity','Jealousy','Loneliness','Anger','Shame','Overwhelm'];
+const MD_BODY=[{k:'st',l:'Stomach'},{k:'ch',l:'Chest'},{k:'dz',l:'Dizzy'}];
+const MD_SBODY=[{k:'st',l:'Stomach'},{k:'ch',l:'Chest'},{k:'dz',l:'Dizzy'},{k:'th',l:'Throat / breath'},{k:'no',l:'Nowhere'}];
+const MD_LVL=['none','mild','mod','bad'];
+const MD_ACTS=[{k:'delay',l:'⏳ Delay any check 20 min'},{k:'dua',l:'🤲 Make dua'},{k:'move',l:'🏃 Move for 10 min'},
+  {k:'people',l:'👥 Be around people'},{k:'write',l:'✍️ Write it out'}];
+function mdBeliefs(){
+  const P=mdP();const pb=(P&&P.beliefs&&typeof P.beliefs==='object')?P.beliefs:{};
+  let order=(P&&Array.isArray(P.order)&&P.order.length)?P.order.slice():['D','A','B','C'];
+  order=order.filter((k,i)=>(MD_BEL[k]||pb[k])&&order.indexOf(k)===i);
+  if(!order.length)order=['D','A','B','C'];
+  return order.map(k=>{const b=pb[k]||{};const own=S.mind.belAns[k];
+    return {k:k,t:b.t||MD_BEL[k]||k,ans:own||b.ans||MD_BEL_ANS[k]||'',own:!!own};});
+}
+function mdBelT(k){const b=mdBeliefs().find(x=>x.k===k);return b?b.t:(MD_BEL[k]||k);}
+function mdTrig(){const P=mdP();const t=(P&&Array.isArray(P.triggers))?P.triggers.filter(x=>x&&x.k&&x.l):[];return t.length?t:MD_TRIG;}
+function mdTrigL(k){const t=mdTrig().find(x=>x.k===k)||MD_TRIG.find(x=>x.k===k);return t?t.l:k;}
+function mdTrained(dk){
+  try{
+    if(S.quick&&S.quick[dk]&&S.quick[dk].train)return true;
+    const gs=S.gym&&S.gym.sess&&S.gym.sess[dk];
+    if(gs&&gs.sets&&Object.values(gs.sets).some(s=>s&&Object.values(s).some(v=>v!=null)))return true;
+    if(Array.isArray(S.tennisLog)&&S.tennisLog.some(t=>t&&t.date&&mdDk(t.date)===dk))return true;
+  }catch(e){}
+  return false;
+}
+
+// ── stats ──
+function mdAvgA(w){const v=[];for(let i=w*7;i<w*7+7;i++){const c=mdCI(dkOffset(i));if(c&&c.a!=null)v.push(c.a);}return mdAvg(v);}
+function mdHeld(w){let u=0,c=0;for(let i=w*7;i<w*7+7;i++){const d=mdGet(dkOffset(i));if(d){u+=d.u||0;c+=d.c||0;}}
+  return {u:u,c:c,h:Math.max(0,u-c),pct:u?Math.round(Math.max(0,u-c)/u*100):null};}
+function mdStreak(){let s=0,i=mdCI(DKEY())?0:1;while(i<400&&mdCI(dkOffset(i))){s++;i++;}return s;}
+
+// ── path (8 weeks) ──
+function mdWeek(){const st=S.mind.start;if(!st)return 0;const a=new Date(st);a.setHours(0,0,0,0);const b=new Date();b.setHours(0,0,0,0);
+  return Math.max(1,Math.min(9,Math.floor((b-a)/6048e5)+1));}
+function mdPW(n){let w=S.mind.path[n];if(!w||typeof w!=='object'){w={r:false,e:false,p:false,f:{}};S.mind.path[n]=w;}if(!w.f||typeof w.f!=='object')w.f={};return w;}
+function mdWDone(n){const w=S.mind.path[n];return !!(w&&w.r&&w.e);}
+function mdMine(title,items){items=(items||[]).filter(Boolean);if(!items.length)return '';
+  return '<div class="md-mine"><div class="md-lbl">🔒 '+title+'</div>'+items.map(x=>'<div class="md-mine-i">'+x+'</div>').join('')+'</div>';}
+const MD_PATH=[
+ {t:'The alarm system',s:'Why your stomach and chest hurt',
+  goal:'Understand your body\'s alarm, so the pain stops feeling like proof that something is wrong.',
+  read:[`Anxiety is your body's alarm. When your brain decides something is a threat (a dry message, a change in someone's behaviour, an exam), it fires the same system that would save you from a car: adrenaline up, breathing faster and higher in the chest, muscles tight, and blood pulled away from digestion.`,
+   `Your gut has its own nervous system, wired straight to your brain. With IBS that line is extra sensitive, so the alarm lands in the stomach first: cramps, pain, urgency. The heavy, dragging feeling in the chest is usually tight chest muscles and shallow breathing. It is real and it is uncomfortable, but it is not damage.`,
+   `Two things follow. <strong>The pain is a signal of fear, not evidence that something bad is happening.</strong> And you can turn the alarm down from the body side. That is why training makes the pain disappear: exercise burns off the adrenaline the alarm released.`,
+   `This week you are not fixing thoughts yet. You are learning to read your own alarm.`],
+  mine:P=>mdMine('What already works for you',(P&&P.helps||[]).map(mdEsc)),
+  fields:[{k:'before',l:'The last time the pain came from emotion: what happened in the 10 minutes before?'},
+   {k:'where',l:'Where did you feel it first, and how long did it last?'},
+   {k:'eased',l:'What made it ease off?'}],
+  practice:'4-6 breathing for 2 minutes, twice a day, while you are calm (morning and before sleep). You practise the serve before the match, not during it.'},
+ {t:'Facts vs stories',s:'The gap your brain fills with the worst',
+  goal:'Catch the moment a fact turns into a story, and put the story back where it belongs.',
+  read:[`Your brain hates gaps. When information is missing (no reply, a shorter message, someone sitting somewhere else), it fills the gap with a story. An anxious brain picks the worst one, then reacts to the story as if it were the fact.`,
+   `<strong>Fact</strong> = what a camera would record. "She replied after 3 hours."<br><strong>Story</strong> = what it means to you. "She doesn't care anymore."`,
+   `The story feels like knowledge because it arrives with feelings and body pain attached. It is not knowledge. For almost every fact there are at least three other explanations, and usually you do not know which one is true.`,
+   `This week's sentence: <strong>"I'm scared this will happen, but I don't know that it will."</strong> It does not argue with the fear or pretend everything is fine. It turns the story from a verdict back into a possibility.`],
+  mine:P=>mdMine('Your usual stories',(P&&P.stories||[]).map(x=>'<b>Fact:</b> '+mdEsc(x.f)+'<br><b>Story:</b> '+mdEsc(x.s)+(x.alt?'<br><b>Also possible:</b> '+mdEsc(x.alt):''))),
+  fields:[{k:'f1',l:'Event 1 · the fact (camera view)'},{k:'s1',l:'Event 1 · the story my mind told'},{k:'a1',l:'Event 1 · two other explanations'},
+   {k:'f2',l:'Event 2 · the fact'},{k:'s2',l:'Event 2 · the story'},{k:'a2',l:'Event 2 · two other explanations'}],
+  practice:'Every time you catch a story, say the sentence, out loud if you can: "I\'m scared this will happen, but I don\'t know that it will."'},
+ {t:'Your four beliefs',s:'The glasses every event gets seen through',
+  goal:'Write a balanced version of your strongest belief, in your own words, that you can actually believe.',
+  read:[`Under the stories sit a few old beliefs. They work like tinted glasses: every event is coloured before you even start thinking.`,
+   `Beliefs like these usually form from real experiences (being left out, feeling replaceable) and then try to protect you by scanning for danger. The problem is that they only notice evidence that agrees with them.`,
+   `You do not beat a belief by arguing louder or forcing positive thinking. You beat it by collecting the evidence it ignores, then writing a balanced version: not "everyone loves me", but something true that the scared part of you can accept.`,
+   `Whatever you write as your balanced belief becomes your answer in the SOS flow.`],
+  mine:()=>mdMine('Your beliefs, ranked',mdBeliefs().map((b,i)=>'<b>'+(i+1)+'. '+mdEsc(b.k)+'</b> — '+mdEsc(b.t))),
+  special:'belief',
+  practice:'In every nightly check-in, tag which belief showed up that day.'},
+ {t:'The checking loop',s:'Why reassurance never lasts',
+  goal:'Shrink checking and reassurance-seeking by delaying, not banning.',
+  read:[`Checking and reassurance work for about ten minutes. The anxiety drops, so your brain learns: "checking is what keeps me safe." Next time the urge comes back faster and stronger. It is scratching a mosquito bite.`,
+   `Every check also teaches you that you cannot handle not knowing. That is the real problem, and it is why reassurance never holds. Even after someone says the words you wanted, the fear returns.`,
+   `The way out is not banning checks overnight. It is <strong>delaying</strong> them. An urge rises, peaks and falls on its own, usually within about 20 minutes, if you do not feed it. Every one you ride out makes the next one weaker.`,
+   `Use the urge button at the top of this page every single time, held or not. The numbers will show the loop shrinking before you can feel it.`],
+  mine:P=>{const h=mdHeld(0),hp=mdHeld(1);
+   const items=(P&&P.checks||[]).map(mdEsc);
+   items.push('<b>This week:</b> '+h.u+' urges · '+h.c+' checked · '+h.h+' held'+(h.pct!=null?' ('+h.pct+'%)':'')+(hp.pct!=null?' — last week '+hp.pct+'% held':''));
+   return mdMine('Your checks',items);},
+  fields:[{k:'rank',l:'Rank your checks, from easiest to hardest to stop'},
+   {k:'first',l:'The one I cut first'},
+   {k:'instead',l:'What I will do during the 20 minutes instead'}],
+  practice:'Delay every urge by 20 minutes with the button at the top. Target: hold more than half of them this week.'},
+ {t:'Living with not knowing',s:'Certainty is not on offer',
+  goal:'Get better at being okay without certainty, instead of trying to find it.',
+  read:[`You cannot get certainty about what is in another person's heart. Not from a reply time, not from an online status, not even from "I love you". That is true for every human on earth, not just you. The goal is not certainty. It is being okay without it.`,
+   `<strong>Worry time</strong> helps. Instead of worrying all day, give worry a fixed 15-minute appointment. When a worry shows up outside it, write two words and postpone it: "later, 9 PM". At worry time, think about it on purpose. By then most of the list looks smaller.`,
+   `Islam already has a word for this: <strong>tawakkul</strong>. Tie your camel (do your part honestly), then hand the outcome to Allah, because the outcome was never yours to control. Hearts are between the fingers of the Most Merciful; He turns them as He wills (Muslim 2654).`],
+  mine:P=>mdMine('What you know is true',(P&&P.facts||[]).map(mdEsc)),
+  fields:[{k:'time',l:'My worry time (fixed time and place)'},
+   {k:'unc',l:'The uncertainty I keep trying to solve'},
+   {k:'cases',l:'Worst case / best case / most likely'},
+   {k:'cope',l:'If the worst happened, how would I cope?'}],
+  practice:'One uncertainty rep a day: send a message, then put the phone away for an hour without checking.'},
+ {t:'Worth that doesn\'t depend on a text',s:'Take back the remote',
+  goal:'Build a sense of worth that stays the same whether or not someone texts first.',
+  read:[`Right now your worth rises and falls with someone else's behaviour. They text first, so you matter. They go quiet, so you don't. That is letting someone else hold the remote to your mood.`,
+   `Stable worth rests on things that do not change with a reply time: who you are, what you do, how you treat people, and what Allah has already given you. <strong>"We have certainly honoured the children of Adam"</strong> (17:70). Allah does not look at your appearance or wealth, but at your hearts and deeds (Muslim 2564).`,
+   `This week you collect evidence. Every day, write one thing that shows your worth: something you did, something true about you, someone you showed up for. Small counts. It is the Wins Ledger, but for you as a person.`],
+  mine:P=>mdMine('Evidence you already have',(P&&P.worth||[]).map(mdEsc)),
+  special:'worth',
+  fields:[{k:'who',l:'Who do I want to be in a relationship, regardless of what the other person does?'}],
+  practice:'One line in the worth log, every day.'},
+ {t:'Where the fear started',s:'Is this now, or is this then?',
+  goal:'Separate what happened back then from what is happening now.',
+  read:[`Most people with this pattern can point to a moment when they were left out, talked about, or replaced. The brain learns from it: "this can happen again, stay alert." Years later a quiet day sets off the same alarm at the same volume, even though you are not that person anymore.`,
+   `This week you go back to that moment on purpose, calmly and on paper. The point is not to relive it. It is to see what you concluded about yourself back then, and whether it is still true.`,
+   `If this week brings up a lot, slow down: one question a day. This is the week where a professional helps most, so keep that door open.`],
+  mine:P=>mdMine('Your moment',P&&P.birthday?[mdEsc(P.birthday)]:[]),
+  fields:[{k:'what',l:'What happened (facts only)'},
+   {k:'concl',l:'What did I conclude about myself back then?'},
+   {k:'now',l:'What is different now?'},
+   {k:'letter',l:'A message to my younger self',rows:5}],
+  practice:'When a reaction feels bigger than the situation, ask: "Is this now, or is this then?"'},
+ {t:'Saying what you need',s:'One clear sentence beats a hundred tests',
+  goal:'Replace tests and hints with clear, calm requests, and accept the answer.',
+  read:[`Tests and hints (waiting to see who texts first, going quiet to see if they notice) are ways of asking without risking a no. They rarely work. The other person does not know they are being tested, so they fail without knowing, and you collect "proof" that is not proof.`,
+   `The alternative is a clear, calm request: what you feel, what you need, and one specific ask. Then you accept the answer, even "not now", because one clear answer is better than a hundred guesses.`,
+   `Need vs demand: "Could we agree on one call a week when you're home?" is a need. "You have to call me more" is a demand.`],
+  mine:P=>mdMine('What is still unclear',P&&P.openIssue?[mdEsc(P.openIssue)]:[]),
+  fields:[{k:'feel',l:'What I feel'},{k:'need',l:'What I need'},{k:'ask',l:'My specific ask (one sentence)'},
+   {k:'no',l:'If the answer is "not now", I will…'}],
+  practice:'Replace one test this week with one clear sentence.'}
+];
+
+// ── state for the open views ──
+let MD_TAB='sos',MD_SOS=null,MD_OPENW=null,MD_W3B=null,MD_CI_Y=null,MD_BR=null,MD_TICK=null,MD_TB={i:0,n:0};
+function mdCIdk(){const y=MD_CI_Y==null?(new Date().getHours()<4):MD_CI_Y;return y?dkOffset(1):DKEY();}
+
+// ── entry points ──
+function renderMind(){
+  try{renderMindTop();}catch(e){console.error('mind top',e);}
+  try{mdRenderPanel(MD_TAB);}catch(e){console.error('mind panel',e);}
+  const dl=S.mind.delay;if(dl&&dl.open&&Date.now()<dl.until)mdTickStart();
+}
+function showMindTab(id,btn){
+  MD_TAB=id;
+  document.querySelectorAll('#pg-mind .spanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#mind-tabs .stab').forEach(b=>b.classList.remove('active'));
+  const p=document.getElementById('md-'+id);if(p)p.classList.add('active');
+  const b=btn||document.querySelector('#mind-tabs .stab[data-t="'+id+'"]');if(b)b.classList.add('active');
+  if(id!=='sos')mdBreathStop();
+  mdRenderPanel(id);
+  if(!btn)setTimeout(()=>mdScrollTo(document.getElementById('mind-tabs')),30);
+}
+function mdRenderPanel(id){
+  if(id==='sos')mdRenderSOS();else if(id==='checkin')mdRenderCI();else if(id==='patterns')mdRenderPat();
+  else if(id==='path')mdRenderPath();else if(id==='faith')mdRenderFaith();else if(id==='session')mdRenderSess();
+  else if(id==='file')mdRenderFile();
+}
+function mdRefreshPanel(){if(MD_TAB==='checkin'||MD_TAB==='patterns'||(MD_TAB==='path'&&MD_OPENW===4))mdRenderPanel(MD_TAB);}
+
+// ── top block: SOS button · urges · check-in · path · tiles ──
+function renderMindTop(){
+  const box=document.getElementById('md-top');if(!box)return;
+  const d=mdGet(DKEY())||{u:0,c:0};const dl=S.mind.delay||{};const now=Date.now();
+  let urge;
+  if(dl.open&&now<dl.until){
+    urge='<div class="md-lbl" style="text-align:center;margin-top:0;">Urge delayed · ride it out</div>'
+     +'<div class="md-timer" id="md-delay-t">'+mdMMSS(dl.until-now)+'</div>'
+     +'<div class="md-p" style="text-align:center;margin-bottom:10px;">An urge rises, peaks and falls on its own. Feet on the floor. In for 4, out for 6. Don\'t feed it.</div>'
+     +'<div class="md-urge-row"><button class="md-btn p" onclick="mdDelayEnd(true)">✓ It passed</button><button class="md-btn" onclick="mdDelayEnd(false)">I checked</button></div>';
+  }else if(dl.open){
+    urge='<div class="md-p" style="margin-bottom:10px;"><strong>20 minutes are up.</strong> Did the urge pass, or did you check?</div>'
+     +'<div class="md-urge-row"><button class="md-btn p" onclick="mdDelayEnd(true)">✓ I held</button><button class="md-btn" onclick="mdDelayEnd(false)">I checked</button></div>';
+  }else{
+    urge='<div class="md-urge-row"><button class="md-btn p" onclick="mdUrge()">⏳ Want to check<br><span style="font-weight:600;font-size:10.5px;">delay it 20 min</span></button>'
+     +'<button class="md-btn" onclick="mdChecked()">👁 I checked<br><span style="font-weight:500;font-size:10.5px;color:var(--muted2);">log it, no judgment</span></button></div>';
+  }
+  const u=d.u||0,c=d.c||0,h=Math.max(0,u-c),wk=mdHeld(0),pw=mdHeld(1);
+  let html='<button class="md-sos-btn" onclick="mdSosStart()">🆘 I\'m spiraling · start SOS <small>3 MIN</small></button>'
+   +'<div class="card"><div class="sec-ttl">👁 Checking urges · today <span class="ib" onclick="showInfo(\'mdcheck\')">i</span></div>'+urge
+   +'<div class="md-stat3"><div><b>'+u+'</b><span>Urges</span></div><div><b style="color:var(--purple)">'+c+'</b><span>Checked</span></div><div><b style="color:var(--green)">'+h+'</b><span>Held</span></div></div>'
+   +'<div class="md-small">This week: '+(wk.pct==null?'no urges logged yet':wk.pct+'% held')+(pw.pct!=null?' · last week '+pw.pct+'%':'')+'</div></div>';
+  const cdk=mdCIdk(),ci=mdCI(cdk);
+  if(ci)html+='<div class="md-done" onclick="showMindTab(\'checkin\')"><span class="mc-tick">✓</span><span class="mc-sum">Checked in '+(cdk===DKEY()?'today':'for yesterday')+' · anxiety <b style="color:'+mdACol(ci.a)+'">'+(ci.a!=null?ci.a:'—')+'</b>/10</span><span class="mc-edit">EDIT</span></div>';
+  else html+='<div class="mcard" style="cursor:pointer;" onclick="showMindTab(\'checkin\')"><div class="md-lbl" style="margin-top:0;color:var(--ring-blue);">🌙 '+(cdk===DKEY()?'Tonight\'s':'Last night\'s')+' check-in · 60 sec</div><div class="md-p" style="margin-bottom:0;">Anxiety, body, triggers, checks. Tap to log.</div></div>';
+  const wn=mdWeek();
+  if(!wn)html+='<div class="md-done" onclick="showMindTab(\'path\')"><span class="md-wbig">🧭</span><span class="mc-sum"><b style="color:var(--text)">The Path</b> · 8 weeks, about 15 min a week. Not started.</span><span class="mc-edit">START</span></div>';
+  else if(wn<=8){const W=MD_PATH[wn-1],w=S.mind.path[wn]||{};
+    html+='<div class="md-done" onclick="mdOpenWeek('+wn+')"><span class="md-wbig">W'+wn+'</span><span class="mc-sum"><b style="color:var(--text)">'+W.t+'</b><br>'+(w.r?'✓':'○')+' read · '+(w.e?'✓':'○')+' exercise · '+(w.p?'✓':'○')+' practice</span><span class="mc-edit">OPEN</span></div>';}
+  else html+='<div class="md-done" onclick="showMindTab(\'path\')"><span class="md-wbig">✓</span><span class="mc-sum"><b style="color:var(--text)">Path complete</b> · repeat the week your numbers say you need.</span><span class="mc-edit">OPEN</span></div>';
+  const a7=mdAvgA(0),a7p=mdAvgA(1),st=mdStreak();
+  html+='<div class="mtiles"><div class="mtile p"><div class="mt-l">Anxiety 7d</div><div class="mt-v" style="color:'+mdACol(a7==null?null:Math.round(a7))+'">'+(a7==null?'—':mdR1(a7))+'</div><div class="mt-s">'+(a7p==null?'avg of check-ins':'last wk '+mdR1(a7p))+'</div></div>'
+   +'<div class="mtile p"><div class="mt-l">Held 7d</div><div class="mt-v" style="color:var(--purple)">'+(wk.pct==null?'—':wk.pct+'%')+'</div><div class="mt-s">'+wk.u+' urges</div></div>'
+   +'<div class="mtile g"><div class="mt-l">Streak</div><div class="mt-v" style="color:var(--green)">'+st+'</div><div class="mt-s">check-ins</div></div></div>';
+  box.innerHTML=html;
+}
+function mdTickStart(){
+  if(MD_TICK)return;
+  MD_TICK=setInterval(()=>{
+    const dl=S.mind.delay;if(!dl||!dl.open){clearInterval(MD_TICK);MD_TICK=null;return;}
+    const pg=document.getElementById('pg-mind');if(!pg||!pg.classList.contains('active'))return;
+    const left=dl.until-Date.now();
+    if(left<=0){clearInterval(MD_TICK);MD_TICK=null;renderMindTop();return;}
+    const el=document.getElementById('md-delay-t');if(el)el.textContent=mdMMSS(left);
+  },1000);
+}
+function mdUrge(){const d=mdDay();d.u=(d.u||0)+1;S.mind.delay={until:Date.now()+20*60000,open:true,start:Date.now()};
+  sv();renderMindTop();mdRefreshPanel();mdTickStart();toast('⏳ 20 minutes. Let it rise and fall.');}
+function mdChecked(){
+  if(S.mind.delay&&S.mind.delay.open){mdDelayEnd(false);return;}
+  const d=mdDay();d.u=(d.u||0)+1;d.c=(d.c||0)+1;sv();renderMindTop();mdRefreshPanel();toast('Logged. The count is the point.');}
+function mdDelayEnd(held){
+  const dl=S.mind.delay;if(!dl||!dl.open)return;
+  if(!held){const d=mdDay(dl.start?mdDk(dl.start):DKEY());d.c=(d.c||0)+1;if((d.u||0)<d.c)d.u=d.c;}
+  S.mind.delay={until:0,open:false,start:0};
+  if(MD_TICK){clearInterval(MD_TICK);MD_TICK=null;}
+  sv();renderMindTop();mdRefreshPanel();toast(held?'✓ Held. That\'s one rep.':'Logged. Next urge, try the 20 minutes again.');}
+
+// ── SOS ──
+const MD_SOS_N=7;
+function mdSosStart(){mdBreathStop();MD_SOS={step:0,pre:null,body:[],tr:[],emo:[],fact:'',story:'',alt:'',bel:'',acts:[],post:null,t0:Date.now()};showMindTab('sos');}
+function mdSosGo(n){if(!MD_SOS)return;mdBreathStop();MD_SOS.step=Math.max(0,Math.min(MD_SOS_N-1,n));mdRenderSOS();mdScrollTo(document.getElementById('mind-tabs'));}
+function mdSosSet(k,v){if(!MD_SOS)return;MD_SOS[k]=v;mdRenderSOS();}
+function mdSosTog(k,v){if(!MD_SOS)return;const a=MD_SOS[k];const i=a.indexOf(v);
+  if(k==='body'&&v==='no'){MD_SOS.body=i>=0?[]:['no'];}
+  else{if(i>=0)a.splice(i,1);else a.push(v);if(k==='body'){const j=a.indexOf('no');if(j>=0&&a.length>1)a.splice(j,1);}}
+  mdRenderSOS();}
+function mdSosT(k,v){if(MD_SOS)MD_SOS[k]=v;}
+function mdSosCancel(){mdBreathStop();MD_SOS=null;mdRenderSOS();}
+function mdSosSave(){
+  if(!MD_SOS)return;const s=MD_SOS;const cut=(x,n)=>String(x||'').trim().slice(0,n);
+  const e={ts:Date.now(),pre:s.pre,post:s.post,body:s.body.slice(0,6),tr:s.tr.slice(0,10),emo:s.emo.slice(0,8),
+    fact:cut(s.fact,600),story:cut(s.story,600),alt:cut(s.alt,600),bel:s.bel||'',acts:s.acts.slice(0,6)};
+  S.mind.sos.push(e);if(S.mind.sos.length>300)S.mind.sos=S.mind.sos.slice(-300);
+  let started=false;
+  if(s.acts.indexOf('delay')>=0&&!(S.mind.delay&&S.mind.delay.open)){const d=mdDay();d.u=(d.u||0)+1;S.mind.delay={until:Date.now()+20*60000,open:true,start:Date.now()};started=true;}
+  sv();MD_SOS={done:e,started:started};renderMindTop();mdRenderSOS();if(started)mdTickStart();
+  mdScrollTo(document.getElementById('mind-tabs'));
+}
+function mdRenderSOS(){
+  const box=document.getElementById('md-sos');if(!box)return;
+  const P=mdP();
+  if(!MD_SOS){
+    const last=S.mind.sos.slice(-3).reverse();
+    let h='<div class="card"><div class="sec-ttl">🆘 When a spiral hits</div>'
+     +'<div class="md-p">Seven short steps, about 3 minutes. <strong>Body first</strong>, because a brain in alarm mode can\'t think clearly. Then you name the feeling, split fact from story, find the belief that\'s talking, and choose one move.</div>'
+     +'<button class="md-btn p" style="width:100%;" onclick="mdSosStart()">Start SOS</button></div>';
+    if(last.length){h+='<div class="md-lbl" style="margin-top:12px;">Recent</div>'+last.map(e=>
+      '<div class="md-log"><b style="color:'+mdACol(e.pre)+'">'+(e.pre!=null?e.pre:'?')+'</b> → <b style="color:'+mdACol(e.post)+'">'+(e.post!=null?e.post:'?')+'</b>'
+      +(e.bel?' · belief '+mdEsc(e.bel):'')+(e.story?'<br>'+mdEsc(e.story.slice(0,120)):'')
+      +'<div class="md-src">'+mdShortDate(mdDk(e.ts))+' · '+new Date(e.ts).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})+'</div></div>').join('');}
+    box.innerHTML=h;return;
+  }
+  if(MD_SOS.done){const e=MD_SOS.done;const drop=(e.pre!=null&&e.post!=null)?e.pre-e.post:null;
+    box.innerHTML='<div class="card" style="text-align:center;"><div class="md-lbl">Saved</div>'
+     +'<div class="md-h" style="font-size:40px;"><span style="color:'+mdACol(e.pre)+'">'+(e.pre!=null?e.pre:'?')+'</span> → <span style="color:'+mdACol(e.post)+'">'+(e.post!=null?e.post:'?')+'</span></div>'
+     +'<div class="md-p">'+(drop>0?'Down '+drop+'. You did that without checking or asking for reassurance.':drop===0?'Same number, and that\'s okay. You rode it instead of feeding it.':'Still high. Go and move your body now, then come back to the breathing.')+'</div>'
+     +(MD_SOS.started?'<div class="md-p" style="color:var(--purple);">⏳ Your 20-minute delay is running at the top of the page.</div>':'')
+     +'<button class="md-btn" style="width:100%;" onclick="mdSosCancel()">Close</button></div>';
+    return;}
+  const s=MD_SOS,st=s.step;
+  let h='<div class="card"><div class="md-steps">'+Array.from({length:MD_SOS_N},(_,i)=>'<i'+(i<=st?' class="on"':'')+'></i>').join('')+'</div>'
+   +'<div class="md-lbl">Step '+(st+1)+' of '+MD_SOS_N+'</div>';
+  const nav=(back,next,nextLbl)=>'<div class="md-row2" style="margin-top:6px;">'+(back?'<button class="md-btn q" onclick="mdSosGo('+(st-1)+')">← Back</button>':'<button class="md-btn q" onclick="mdSosCancel()">Cancel</button>')
+     +'<button class="md-btn p" onclick="'+(next||('mdSosGo('+(st+1)+')'))+'">'+(nextLbl||'Next →')+'</button></div>';
+  if(st===0){
+    h+='<div class="md-h">Where are you right now?</div>'
+     +'<div class="md-lbl">Intensity, 0 to 10</div>'+mdScale(s.pre,'mdSosPre')
+     +'<div class="md-lbl">Where do you feel it</div><div class="md-chips">'+MD_SBODY.map(b=>mdChip(b.l,s.body.indexOf(b.k)>=0,"mdSosTog('body','"+b.k+"')")).join('')+'</div>'
+     +'<div class="md-lbl">What set it off</div><div class="md-chips">'+mdTrig().map(t=>mdChip(mdEsc(t.l),s.tr.indexOf(t.k)>=0,"mdSosTog('tr','"+t.k+"')")).join('')+'</div>'
+     +nav(false);
+  }else if(st===1){
+    h+='<div class="md-h">Body first</div>'
+     +'<div class="md-breath"><div class="md-breath-c" id="md-br-c"></div><div class="md-breath-t" id="md-br-t">Ready</div></div>'
+     +'<div class="md-p">Press both feet into the floor and feel the pressure under your heels. Rub your hands together for 10 seconds. Drop your shoulders and let your stomach go soft. In for 4, out for 6.</div>'
+     +'<div class="md-p" style="font-size:11px;">You don\'t need all 6 rounds. Move on when you\'re a little lower. <span style="color:var(--purple);cursor:pointer;" onclick="mdBreathStart()">Restart</span></div>'
+     +nav(true);
+  }else if(st===2){
+    h+='<div class="md-h">Name it</div><div class="md-p">Naming a feeling turns the alarm down. Pick everything that fits.</div>'
+     +'<div class="md-chips">'+MD_EMO.map(x=>mdChip(x,s.emo.indexOf(x)>=0,"mdSosTog('emo','"+x+"')")).join('')+'</div>'+nav(true);
+  }else if(st===3){
+    const ex=(P&&P.stories||[]).slice(0,3);
+    h+='<div class="md-h">Fact vs story</div><div class="md-p">A <strong>fact</strong> is what a camera would record. A <strong>story</strong> is what your mind says it means.</div>'
+     +'<div class="md-lbl">What actually happened</div><textarea class="md-ta" rows="2" placeholder="Only what a camera would see" oninput="mdSosT(\'fact\',this.value)">'+mdEsc(s.fact)+'</textarea>'
+     +'<div class="md-lbl">What my mind says it means</div><textarea class="md-ta" rows="2" placeholder="The story" oninput="mdSosT(\'story\',this.value)">'+mdEsc(s.story)+'</textarea>'
+     +'<div class="md-lbl">Two other explanations</div><textarea class="md-ta" rows="2" placeholder="What else could explain the fact?" oninput="mdSosT(\'alt\',this.value)">'+mdEsc(s.alt)+'</textarea>'
+     +'<div class="md-quote">"I\'m scared this will happen, but I don\'t know that it will."</div>'
+     +mdMine('Your usual stories',ex.map(x=>'<b>Fact:</b> '+mdEsc(x.f)+'<br><b>Story:</b> '+mdEsc(x.s)+(x.alt?'<br><b>Also possible:</b> '+mdEsc(x.alt):'')))
+     +nav(true);
+  }else if(st===4){
+    const bs=mdBeliefs();const sel=bs.find(b=>b.k===s.bel);
+    h+='<div class="md-h">Which belief is talking?</div><div class="md-chips" style="flex-direction:column;">'
+     +bs.map(b=>mdChip('<b>'+mdEsc(b.k)+'</b> · '+mdEsc(b.t),s.bel===b.k,"mdSosSet('bel','"+b.k+"')",' style="border-radius:12px;"')).join('')+'</div>';
+    if(sel)h+='<div class="md-lbl">Your answer'+(sel.own?' (your words)':'')+'</div><div class="md-quote">'+mdEsc(sel.ans)+'</div><div class="md-p" style="font-size:11px;">Read it slowly, twice.</div>';
+    const facts=(P&&P.facts||[]).slice(0,6);
+    h+=mdMine('What you know is true',facts.map(mdEsc));
+    h+='<div class="md-p" style="font-size:11px;">If it feels like waswas: say <strong>a\'udhu billahi minash-shaytanir-rajim</strong>, and stop arguing with the thought. The Prophet ﷺ taught to seek refuge and stop (Bukhari 3276).</div>'
+     +nav(true);
+  }else if(st===5){
+    h+='<div class="md-h">Choose your move</div><div class="md-p">Pick at least one. Not checking and not asking for reassurance <strong>is</strong> the move. These help you do it.</div>'
+     +'<div class="md-chips" style="flex-direction:column;">'+MD_ACTS.map(a=>mdChip(a.l,s.acts.indexOf(a.k)>=0,"mdSosTog('acts','"+a.k+"')",' style="border-radius:12px;"')).join('')+'</div>';
+    if(s.acts.indexOf('dua')>=0)h+='<div class="md-quote"><div class="md-ar">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</div><div class="md-tr">La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin.</div><div class="md-mn">There is no god but You, glory be to You. I was among the wrongdoers. (21:87)</div></div>'
+      +'<div class="md-quote"><div class="md-ar">يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ</div><div class="md-tr">Ya Hayyu ya Qayyum, bi-rahmatika astaghith.</div><div class="md-mn">O Ever-Living, O Sustainer, by Your mercy I seek help. (Tirmidhi 3524)</div></div>';
+    if(s.acts.indexOf('move')>=0)h+='<div class="md-p">Shadow swings, push-ups, a fast walk around the block, the stairs. Anything that burns the adrenaline. It\'s why training makes your stomach pain go.</div>';
+    if(s.acts.indexOf('people')>=0)h+='<div class="md-p">Go and sit with your family or text a friend about anything else. Being around people who already make you feel wanted calms the alarm.</div>';
+    if(s.acts.indexOf('write')>=0)h+='<div class="md-p">Write it in the fact and story boxes (Back), or in your notes. Getting it out of your head and onto paper shrinks it.</div>';
+    if(s.acts.indexOf('delay')>=0)h+='<div class="md-p" style="color:var(--purple);">The 20-minute delay starts when you save.</div>';
+    h+=nav(true);
+  }else{
+    h+='<div class="md-h">And now?</div><div class="md-lbl">Intensity now, 0 to 10</div>'+mdScale(s.post,'mdSosPost')
+     +(s.pre!=null?'<div class="md-p">You started at <b style="color:'+mdACol(s.pre)+'">'+s.pre+'</b>.</div>':'')
+     +nav(true,'mdSosSave()','Save ✓');
+  }
+  box.innerHTML=h+'</div>';
+  if(st===1)setTimeout(mdBreathStart,60);
+}
+function mdSosPre(n){mdSosSet('pre',n);}
+function mdSosPost(n){mdSosSet('post',n);}
+function mdBreathStart(){mdBreathStop();MD_BR={t0:Date.now(),iv:setInterval(mdBreathTick,80)};mdBreathTick();}
+function mdBreathStop(){if(MD_BR&&MD_BR.iv)clearInterval(MD_BR.iv);MD_BR=null;}
+function mdBreathTick(){
+  const c=document.getElementById('md-br-c'),t=document.getElementById('md-br-t');
+  if(!c||!t||!MD_BR){mdBreathStop();return;}
+  const el=(Date.now()-MD_BR.t0)/1000,R=6;
+  if(el>=R*10){c.style.transform='scale(.8)';t.innerHTML='Done<small>FEET ON THE FLOOR</small>';mdBreathStop();return;}
+  const ph=el%10,r=Math.floor(el/10)+1;let sc,lb,sec;
+  if(ph<4){sc=.6+.4*(ph/4);lb='Breathe in';sec=Math.ceil(4-ph);}else{sc=1-.4*((ph-4)/6);lb='Breathe out';sec=Math.ceil(10-ph);}
+  c.style.transform='scale('+sc.toFixed(3)+')';t.innerHTML=lb+'<small>'+sec+' · ROUND '+r+' OF '+R+'</small>';
+}
+
+// ── nightly check-in ──
+function mdCIDay(y){MD_CI_Y=y;mdRenderCI();renderMindTop();}
+function mdCIA(n){mdCISet('a',n);}
+function mdCISet(k,v){const d=mdDay(mdCIdk());if(k==='bel')d.bel=(d.bel===v?'':v);else d[k]=v;sv();mdRenderCI();}
+function mdCITog(v){const d=mdDay(mdCIdk());if(!Array.isArray(d.tr))d.tr=[];const i=d.tr.indexOf(v);if(i>=0)d.tr.splice(i,1);else d.tr.push(v);sv();mdRenderCI();}
+function mdCIDh(){const d=mdDay(mdCIdk());d.dh=!d.dh;sv();mdRenderCI();}
+function mdCINote(v){const d=mdDay(mdCIdk());d.n=String(v).slice(0,240);mdSvSoon();}
+function mdCICount(k,delta){const d=mdDay(mdCIdk());d[k]=Math.max(0,(d[k]||0)+delta);
+  if(k==='c'&&(d.u||0)<d.c)d.u=d.c;if(k==='u'&&(d.c||0)>d.u)d.c=d.u;sv();mdRenderCI();renderMindTop();}
+function mdCISave(){const dk=mdCIdk();const d=mdDay(dk);
+  if(d.a==null){toast('Pick an anxiety number first.');return;}
+  const first=!d.done;d.done=Date.now();sv();clearTimeout(MD_SVT);mdRenderCI();renderMindTop();
+  toast(first?'🌙 Check-in saved. Sleep well.':'Check-in updated.');}
+function mdRenderCI(){
+  const box=document.getElementById('md-checkin');if(!box)return;
+  const dk=mdCIdk(),isY=dk!==DKEY(),d=mdGet(dk)||{};
+  let h='<div class="card"><div class="sec-ttl">🌙 Check-in · '+mdShortDate(dk)+'</div>'
+   +'<div class="md-chips">'+mdChip('Today',!isY,'mdCIDay(false)')+mdChip('Yesterday',isY,'mdCIDay(true)')+'</div>'
+   +'<div class="md-lbl">Anxiety today, 0 to 10</div>'+mdScale(d.a==null?null:d.a,'mdCIA')
+   +'<div class="md-lbl">Body</div>'
+   +MD_BODY.map(b=>'<div class="md-body-row"><span>'+b.l+'</span><div class="md-chips">'+MD_LVL.map((l,i)=>mdChip(l,(d[b.k]||0)===i,"mdCISet('"+b.k+"',"+i+")")).join('')+'</div></div>').join('')
+   +'<div class="md-lbl" style="margin-top:12px;">What set it off</div><div class="md-chips">'+mdTrig().map(t=>mdChip(mdEsc(t.l),Array.isArray(d.tr)&&d.tr.indexOf(t.k)>=0,"mdCITog('"+t.k+"')")).join('')+'</div>'
+   +'<div class="md-lbl">Which belief showed up</div><div class="md-chips">'+mdBeliefs().map(b=>mdChip(mdEsc(b.k),d.bel===b.k,"mdCISet('bel','"+b.k+"')",' title="'+mdEsc(b.t)+'"')).join('')+mdChip('None',d.bel==='-',"mdCISet('bel','-')")+'</div>'
+   +(d.bel&&d.bel!=='-'?'<div class="md-p" style="font-size:11px;margin-top:-6px;">'+mdEsc(mdBelT(d.bel))+'</div>':'')
+   +'<div class="md-lbl">Checking</div><div class="md-row2" style="margin-bottom:12px;">'
+   +'<div class="md-cnt"><span>Urges</span><button onclick="mdCICount(\'u\',-1)">−</button><b>'+(d.u||0)+'</b><button onclick="mdCICount(\'u\',1)">+</button></div>'
+   +'<div class="md-cnt"><span>Checked</span><button onclick="mdCICount(\'c\',-1)">−</button><b style="color:var(--purple)">'+(d.c||0)+'</b><button onclick="mdCICount(\'c\',1)">+</button></div></div>'
+   +'<div class="md-chips">'+mdChip('🤲 Dhikr or dua today',!!d.dh,'mdCIDh()')+'</div>'
+   +'<div class="md-lbl">One line about today</div><input class="md-in" maxlength="240" placeholder="What stood out?" value="'+mdEsc(d.n||'')+'" oninput="mdCINote(this.value)">'
+   +'<button class="md-btn g" style="width:100%;" onclick="mdCISave()">'+(d.done?'Update check-in':'Save check-in')+'</button></div>';
+  const past=[];for(let i=0;i<30&&past.length<5;i++){const k=dkOffset(i);if(k===dk)continue;const c=mdCI(k);if(c)past.push([k,c]);}
+  if(past.length)h+='<div class="md-lbl" style="margin-top:12px;">Recent</div>'+past.map(([k,c])=>'<div class="md-log"><b style="color:'+mdACol(c.a)+'">'+c.a+'/10</b>'
+    +(c.bel&&c.bel!=='-'?' · belief '+mdEsc(c.bel):'')+((c.u||0)?' · '+(c.u-(c.c||0))+'/'+c.u+' held':'')+(c.n?'<br>'+mdEsc(c.n):'')+'<div class="md-src">'+mdShortDate(k)+'</div></div>').join('');
+  box.innerHTML=h;
+}
+
+// ── patterns ──
+function mdRing(v,max,col){const sz=96,sw=9,r=(sz-sw)/2,c=2*Math.PI*r,p=Math.max(0,Math.min(1,(v||0)/max));
+  return '<div class="gauge-wrap" style="width:96px;height:96px;flex:none;"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="'+r+'" fill="none" stroke="var(--border)" stroke-width="'+sw+'"/>'
+   +'<circle cx="48" cy="48" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+(c*(1-p)).toFixed(2)+'" transform="rotate(-90 48 48)"/></svg>'
+   +'<div class="gauge-num" style="color:'+col+'">'+(v==null?'—':mdR1(v))+'</div></div>';}
+function mdBarsRow(list,lbl,col){
+  if(!list.length)return '<div class="md-small">Nothing logged yet.</div>';
+  const mx=Math.max(...list.map(x=>x[1]));
+  return list.map(([k,n])=>'<div class="sf-row"><div class="sf-n" style="min-width:96px;font-size:10px;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+mdEsc(lbl(k))+'</div><div class="sf-bg"><div class="sf-fill" style="width:'+Math.round(n/mx*100)+'%;background:'+col+'"></div></div><div class="sf-pct" style="color:var(--muted2)">'+n+'</div></div>').join('');
+}
+function mdRenderPat(){
+  const box=document.getElementById('md-patterns');if(!box)return;
+  const a7=mdAvgA(0),a7p=mdAvgA(1);let n7=0;for(let i=0;i<7;i++)if(mdCI(dkOffset(i)))n7++;
+  const days=[];for(let i=13;i>=0;i--){const k=dkOffset(i);days.push({k:k,d:mdGet(k),c:mdCI(k)});}
+  const wd=k=>['S','M','T','W','T','F','S'][new Date(k).getDay()];
+  let title='No check-ins yet',sub='Patterns appear after a few nightly check-ins.';
+  if(a7!=null){title=a7p==null?'7-day average':(a7<a7p-.2?'Down from '+mdR1(a7p):a7>a7p+.2?'Up from '+mdR1(a7p):'Same as last week');sub=n7+'/7 check-ins this week. Lower is better.';}
+  let h='<div class="hero-metric">'+mdRing(a7,10,mdACol(a7==null?null:Math.round(a7)))+'<div class="hm-r"><div class="hm-tag" style="color:var(--purple);background:rgba(164,124,240,.12);">ANXIETY · 7 DAYS</div><div class="hm-title">'+title+'</div><div class="hm-sub">'+sub+'</div></div></div>';
+  // anxiety 14 days
+  h+='<div class="card"><div class="sec-ttl">Anxiety · 14 days</div><div class="md-bars">'+days.map(x=>{const a=x.c?x.c.a:null;
+    return '<div>'+(a==null?'<i class="n" style="height:4%"></i>':'<i style="height:'+Math.max(6,a*10)+'%;background:'+mdACol(a)+'"></i>')+'</div>';}).join('')+'</div>'
+   +'<div class="md-x">'+days.map(x=>'<span>'+wd(x.k)+'</span>').join('')+'</div></div>';
+  // urges vs checks
+  const mxU=Math.max(1,...days.map(x=>x.d?(x.d.u||0):0));const H0=mdHeld(0),H1=mdHeld(1);
+  h+='<div class="card"><div class="sec-ttl">Urges vs checks · 14 days</div><div class="md-bars">'+days.map(x=>{const u=x.d?(x.d.u||0):0,c=x.d?(x.d.c||0):0;
+    return '<div><i class="u" style="height:'+(u?Math.max(6,u/mxU*100):3)+'%"></i>'+(c?'<i class="c" style="height:'+Math.max(6,c/mxU*100)+'%"></i>':'')+'</div>';}).join('')+'</div>'
+   +'<div class="md-x">'+days.map(x=>'<span>'+wd(x.k)+'</span>').join('')+'</div>'
+   +'<div class="md-key"><span><b style="background:rgba(255,255,255,.13)"></b>urges</span><span><b style="background:var(--purple)"></b>checked</span></div>'
+   +'<div class="md-small">This week '+(H0.pct==null?'—':H0.pct+'% held')+' ('+H0.h+' of '+H0.u+') · last week '+(H1.pct==null?'—':H1.pct+'%')+'</div></div>';
+  // 30-day aggregates
+  const tr={},bel={},trn={st:[],ch:[]},rst={st:[],ch:[]};let ci30=0;
+  for(let i=0;i<30;i++){const k=dkOffset(i),c=mdCI(k);if(!c)continue;ci30++;
+    (Array.isArray(c.tr)?c.tr:[]).forEach(t=>tr[t]=(tr[t]||0)+1);
+    if(c.bel&&c.bel!=='-')bel[c.bel]=(bel[c.bel]||0)+1;
+    const g=mdTrained(k)?trn:rst;g.st.push(c.st||0);g.ch.push(c.ch||0);}
+  const since=Date.now()-30*864e5;const sos=S.mind.sos.filter(e=>e&&e.ts>=since);
+  sos.forEach(e=>{(e.tr||[]).forEach(t=>tr[t]=(tr[t]||0)+1);if(e.bel)bel[e.bel]=(bel[e.bel]||0)+1;});
+  const trL=Object.entries(tr).sort((a,b)=>b[1]-a[1]).slice(0,6),belL=Object.entries(bel).sort((a,b)=>b[1]-a[1]);
+  h+='<div class="card"><div class="sec-ttl">Top triggers · 30 days</div>'+mdBarsRow(trL,mdTrigL,'var(--purple)')+'</div>';
+  h+='<div class="card"><div class="sec-ttl">Beliefs that showed up · 30 days</div>'+mdBarsRow(belL,k=>k+' · '+mdBelT(k),'var(--gold)')+'</div>';
+  // body vs training
+  let bt='<div class="md-small">Needs at least 3 check-ins on training days and 3 on rest days.</div>';
+  if(trn.st.length>=3&&rst.st.length>=3){const f=v=>mdR1(mdAvg(v));
+    const col=(x,y)=>{const a=mdAvg(x),b=mdAvg(y);return Math.abs(a-b)<.2?'var(--text)':a<b?'var(--green)':'var(--red)';};
+    bt='<div class="md-stat3"><div><b style="color:'+col(trn.st,rst.st)+'">'+f(trn.st)+'</b><span>Stomach · train</span></div><div><b style="color:'+col(rst.st,trn.st)+'">'+f(rst.st)+'</b><span>Stomach · rest</span></div></div>'
+     +'<div class="md-stat3" style="margin-top:6px;"><div><b style="color:'+col(trn.ch,rst.ch)+'">'+f(trn.ch)+'</b><span>Chest · train</span></div><div><b style="color:'+col(rst.ch,trn.ch)+'">'+f(rst.ch)+'</b><span>Chest · rest</span></div></div>'
+     +'<div class="md-small">Scale 0 (none) to 3 (bad), averaged over '+trn.st.length+' training days and '+rst.st.length+' rest days.</div>';}
+  h+='<div class="card"><div class="sec-ttl">Body · training vs rest days</div>'+bt+'</div>';
+  // SOS
+  const drops=sos.filter(e=>e.pre!=null&&e.post!=null).map(e=>e.pre-e.post);
+  h+='<div class="card"><div class="sec-ttl">SOS · 30 days</div><div class="md-stat3"><div><b>'+sos.length+'</b><span>Used</span></div><div><b style="color:var(--green)">'+(drops.length?mdR1(mdAvg(drops)):'—')+'</b><span>Avg drop</span></div><div><b style="color:var(--purple)">'+ci30+'</b><span>Check-ins</span></div></div></div>';
+  // insights
+  const ins=[];
+  if(H0.pct!=null&&H1.pct!=null){if(H0.pct>H1.pct)ins.push('Checking is shrinking: you held '+H0.pct+'% of urges this week vs '+H1.pct+'% last week. That\'s the loop getting weaker.');
+    else if(H0.pct<H1.pct)ins.push('You held fewer urges this week ('+H0.pct+'% vs '+H1.pct+'%). Normal on a hard week. Go back to the 20-minute delay on every single urge.');}
+  if(trn.st.length>=3&&rst.st.length>=3){const a=mdAvg(trn.st),b=mdAvg(rst.st);if(b-a>=.4)ins.push('Your stomach is calmer on training days ('+mdR1(a)+' vs '+mdR1(b)+'). Movement is medicine for you, so train or walk on the hard days too.');}
+  if(belL.length)ins.push('Belief '+belL[0][0]+' shows up most: "'+mdEsc(mdBelT(belL[0][0]))+'". Week 3 of The Path is built for it.');
+  if(trL.length)ins.push('Biggest trigger lately: '+mdEsc(mdTrigL(trL[0][0]))+'.');
+  if(ins.length)h+='<div class="insight-line" style="background:linear-gradient(135deg,rgba(164,124,240,.12),rgba(164,124,240,.03));border-color:rgba(164,124,240,.25);">'+ins.map(x=>'• '+x).join('<br>')+'</div>';
+  box.innerHTML=h;
+}
+
+// ── the path ──
+function mdPathStart(){S.mind.start=new Date().toISOString();sv();MD_OPENW=1;renderMindTop();mdRenderPath();toast('🧭 Week 1 starts today.');}
+function mdPathRestart(){if(!confirm('Restart The Path from Week 1 today?\n\nYour written answers are kept.'))return;S.mind.start=new Date().toISOString();sv();MD_OPENW=1;renderMindTop();mdRenderPath();}
+function mdWkToggle(n){MD_OPENW=(MD_OPENW===n?null:n);mdRenderPath();if(MD_OPENW)setTimeout(()=>mdScrollTo(document.getElementById('md-wk-'+n)),30);}
+function mdOpenWeek(n){MD_OPENW=n;showMindTab('path');setTimeout(()=>mdScrollTo(document.getElementById('md-wk-'+n)),80);}
+function mdWkTick(n,k){const w=mdPW(n);w[k]=!w[k];sv();renderMindTop();mdRenderPath();}
+function mdPF(n,k,v){const w=mdPW(n);w.f[k]=String(v).slice(0,3000);mdSvSoon();}
+function mdW3Pick(k){MD_W3B=k;mdRenderPath();}
+function mdW3Bal(k,v){const w=mdPW(3);w.f['bal_'+k]=String(v).slice(0,600);const t=String(v).trim();
+  if(t)S.mind.belAns[k]=t.slice(0,600);else delete S.mind.belAns[k];mdSvSoon();}
+function mdWorthAdd(){const el=document.getElementById('md-worth-in');if(!el)return;const t=el.value.trim();if(!t)return;
+  S.mind.worth.push({ts:Date.now(),t:t.slice(0,240)});if(S.mind.worth.length>500)S.mind.worth=S.mind.worth.slice(-500);sv();mdRenderPath();toast('✓ Added to your worth log.');}
+function mdWorthDel(ts){S.mind.worth=S.mind.worth.filter(x=>x.ts!==ts);sv();mdRenderPath();}
+function mdFieldsHTML(n,fields){const w=mdPW(n);return fields.map(f=>'<div class="md-lbl" style="text-transform:none;letter-spacing:.02em;font-size:10.5px;">'+mdEsc(f.l)+'</div>'
+  +'<textarea class="md-ta" rows="'+(f.rows||2)+'" oninput="mdPF('+n+',\''+f.k+'\',this.value)">'+mdEsc(w.f[f.k]||'')+'</textarea>').join('');}
+function mdWeekBody(n){
+  const W=MD_PATH[n-1],P=mdP(),w=mdPW(n);
+  let h='<div class="md-lbl" style="margin-top:12px;">This week\'s goal</div><div class="md-p">'+W.goal+'</div>'
+   +'<div class="md-read">'+W.read.map(p=>'<p>'+p+'</p>').join('')+'</div>';
+  try{h+=W.mine?W.mine(P):'';}catch(e){}
+  h+='<div class="md-lbl">Exercise</div>';
+  if(W.special==='belief'){
+    const bs=mdBeliefs();if(!MD_W3B||!bs.find(b=>b.k===MD_W3B))MD_W3B=bs[0].k;const k=MD_W3B,b=bs.find(x=>x.k===k);
+    h+='<div class="md-p" style="margin-bottom:8px;">Start with your strongest belief. Do one per day if you like.</div><div class="md-chips">'+bs.map(x=>mdChip(mdEsc(x.k),x.k===k,"mdW3Pick('"+x.k+"')")).join('')+'</div>'
+     +'<div class="md-quote">'+mdEsc(b.t)+'</div>'
+     +'<div class="md-lbl" style="text-transform:none;letter-spacing:.02em;font-size:10.5px;">Evidence that seems to support it</div><textarea class="md-ta" rows="3" oninput="mdPF(3,\'for_'+k+'\',this.value)">'+mdEsc(w.f['for_'+k]||'')+'</textarea>'
+     +'<div class="md-lbl" style="text-transform:none;letter-spacing:.02em;font-size:10.5px;">Evidence it ignores (everything that doesn\'t fit)</div><textarea class="md-ta" rows="3" oninput="mdPF(3,\'ag_'+k+'\',this.value)">'+mdEsc(w.f['ag_'+k]||'')+'</textarea>'
+     +'<div class="md-lbl" style="text-transform:none;letter-spacing:.02em;font-size:10.5px;">My balanced belief, in my own words (becomes your SOS answer)</div><textarea class="md-ta" rows="3" placeholder="Something true that the scared part of you can accept" oninput="mdW3Bal(\''+k+'\',this.value)">'+mdEsc(w.f['bal_'+k]||'')+'</textarea>';
+  }
+  if(W.special==='worth'){
+    const list=S.mind.worth.slice(-12).reverse();
+    h+='<div class="md-p" style="margin-bottom:8px;">One line a day. Something you did, something true about you, someone you showed up for.</div>'
+     +'<div class="md-row2" style="margin-bottom:10px;"><input class="md-in" id="md-worth-in" maxlength="240" placeholder="Today\'s evidence" style="margin-bottom:0;" onkeydown="if(event.key===\'Enter\')mdWorthAdd()"><button class="md-btn p" style="flex:0 0 70px;" onclick="mdWorthAdd()">Add</button></div>'
+     +list.map(x=>'<div class="md-log"><span class="md-log-x" onclick="mdWorthDel('+x.ts+')">✕</span>'+mdEsc(x.t)+'<div class="md-src">'+mdShortDate(mdDk(x.ts))+'</div></div>').join('')
+     +(S.mind.worth.length>12?'<div class="md-small">'+S.mind.worth.length+' entries in total.</div>':'');
+  }
+  if(W.fields)h+=mdFieldsHTML(n,W.fields);
+  h+='<div class="md-lbl">Practise all week</div><div class="md-quote">'+mdEsc(W.practice)+'</div>'
+   +'<div class="md-ticks">'+mdChip((w.r?'✓ ':'')+'Read',w.r,'mdWkTick('+n+',\'r\')')+mdChip((w.e?'✓ ':'')+'Exercise',w.e,'mdWkTick('+n+',\'e\')')+mdChip((w.p?'✓ ':'')+'Practised',w.p,'mdWkTick('+n+',\'p\')')+'</div>';
+  return h;
+}
+function mdRenderPath(){
+  const box=document.getElementById('md-path');if(!box)return;
+  const wn=mdWeek();let h='<div class="card">';
+  if(!wn)h+='<div class="sec-ttl">🧭 The Path · 8 weeks</div><div class="md-p">One module a week. Read it on day one (5 minutes), do the exercise during the week, and practise one thing daily. The order matters: body first, then thoughts, then beliefs, then the deeper stuff.</div><button class="md-btn p" style="width:100%;" onclick="mdPathStart()">Start Week 1 today</button>';
+  else h+='<div class="sec-ttl">🧭 The Path · '+(wn<=8?'week '+wn+' of 8':'complete')+'</div><div class="md-p" style="margin-bottom:6px;">Started '+mdShortDate(mdDk(S.mind.start))+'. A new week unlocks every 7 days, but you can open any week.</div><span class="md-small" style="cursor:pointer;color:var(--muted);" onclick="mdPathRestart()">Restart from Week 1</span>';
+  h+='</div>';
+  MD_PATH.forEach((W,i)=>{const n=i+1,w=S.mind.path[n]||{},done=mdWDone(n),cur=n===wn,open=MD_OPENW===n;
+    h+='<div class="md-wk'+(cur?' cur':'')+(done?' done':'')+'" id="md-wk-'+n+'"><div class="md-wk-h" onclick="mdWkToggle('+n+')"><div class="md-wk-n">'+n+'</div>'
+     +'<div class="md-wk-t"><b>'+W.t+'</b><span>'+W.s+'</span></div><div class="md-wk-s">'+(done?'✓':cur?'NOW':(wn&&n<wn?'○':''))+' '+(open?'▴':'▾')+'</div></div>'
+     +(open?'<div class="md-wk-b">'+mdWeekBody(n)+'</div>':'')+'</div>';});
+  if(wn>8)h+='<div class="card"><div class="sec-ttl">After the 8 weeks</div><div class="md-p">Keep the urge button and the nightly check-in. Once a month, look at Patterns and repeat the week your numbers say you need most.</div></div>';
+  box.innerHTML=h;
+}
+
+// ── faith ──
+const MD_DHIKR=[{ar:'سُبْحَانَ اللَّهِ',tr:'SubhanAllah',mn:'Glory be to Allah'},{ar:'الْحَمْدُ لِلَّهِ',tr:'Alhamdulillah',mn:'All praise is for Allah'},
+  {ar:'اللَّهُ أَكْبَرُ',tr:'Allahu Akbar',mn:'Allah is the Greatest'},{ar:'أَسْتَغْفِرُ اللَّهَ',tr:'Astaghfirullah',mn:'I ask Allah\'s forgiveness'},
+  {ar:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',tr:'La hawla wa la quwwata illa billah',mn:'There is no power and no strength except through Allah'},
+  {ar:'حَسْبِيَ اللَّهُ',tr:'Hasbiyallah',mn:'Allah is enough for me'}];
+const MD_FAITH=[
+ {h:'🤲 When anxiety hits',items:[
+  {ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ',
+   tr:'Allahumma inni a\'udhu bika minal-hammi wal-hazan, wal-\'ajzi wal-kasal, wal-bukhli wal-jubn, wa dala\'id-dayni wa ghalabatir-rijal.',
+   mn:'O Allah, I seek refuge in You from worry and grief, from weakness and laziness, from miserliness and cowardice, from the burden of debt and from being overpowered by others.',src:'Sahih al-Bukhari 6369'},
+  {ar:'لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ',
+   tr:'La ilaha illallahul-\'Azimul-Halim, la ilaha illallahu Rabbul-\'Arshil-\'Azim, la ilaha illallahu Rabbus-samawati wa Rabbul-ardi wa Rabbul-\'Arshil-Karim.',
+   mn:'There is no god but Allah, the Mighty, the Forbearing. There is no god but Allah, Lord of the Mighty Throne. There is no god but Allah, Lord of the heavens, Lord of the earth and Lord of the Noble Throne.',src:'The dua of distress · al-Bukhari 6346, Muslim 2730'},
+  {ar:'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',tr:'La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin.',
+   mn:'There is no god but You, glory be to You. I was among the wrongdoers.',src:'Qur\'an 21:87 · the dua of Yunus (Tirmidhi 3505)',
+   why:'Yunus said this from inside the darkness, when there was no way out he could see.'},
+  {ar:'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ',tr:'Ya Hayyu ya Qayyum, bi-rahmatika astaghith.',mn:'O Ever-Living, O Sustainer of all, by Your mercy I seek help.',
+   src:'Tirmidhi 3524',why:'The Prophet ﷺ said this when something distressed him.'},
+  {ar:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',tr:'Hasbunallahu wa ni\'mal-wakil.',mn:'Allah is enough for us, and He is the best to rely on.',src:'Qur\'an 3:173'}]},
+ {h:'🌀 Overthinking and waswas',items:[
+  {ar:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',tr:'A\'udhu billahi minash-shaytanir-rajim.',mn:'I seek refuge in Allah from the accursed Shaytan.',src:'Sahih al-Bukhari 3276',
+   why:'The Prophet ﷺ taught that when a whispered thought comes, you seek refuge in Allah <strong>and stop</strong>. You don\'t have to keep answering it. That\'s the same skill as the 20-minute delay.'},
+  {mn:'Some Companions told the Prophet ﷺ they had thoughts so bad they would hate to speak about them. He said: <strong>"That is clear faith."</strong>',src:'Sahih Muslim 132',
+   why:'Hating a thought shows the thought isn\'t you. Having it is not a sin, and it isn\'t a sign you\'re bad.'}]},
+ {h:'💎 Your worth',items:[
+  {ar:'وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ',tr:'Wa laqad karramna bani Adam.',mn:'We have certainly honoured the children of Adam.',src:'Qur\'an 17:70',
+   why:'Your value was given to you before anyone texted you. Nobody\'s reply time can take it away.'},
+  {ar:'مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ',tr:'Ma wadda\'aka Rabbuka wa ma qala.',mn:'Your Lord has not abandoned you, nor is He displeased with you.',src:'Qur\'an 93:3',
+   why:'Revealed after a pause in revelation, when people mocked that the Prophet ﷺ had been abandoned. The silence was not abandonment.'},
+  {ar:'إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ',mn:'Allah does not look at your appearance or your wealth, but He looks at your hearts and your deeds.',src:'Sahih Muslim 2564'},
+  {ar:'إِنَّ قُلُوبَ بَنِي آدَمَ كُلَّهَا بَيْنَ إِصْبَعَيْنِ مِنْ أَصَابِعِ الرَّحْمَنِ، كَقَلْبٍ وَاحِدٍ، يُصَرِّفُهُ حَيْثُ يَشَاءُ',mn:'The hearts of all the children of Adam are between two of the fingers of the Most Merciful, like one heart; He turns it however He wills.',src:'Sahih Muslim 2654',
+   why:'No amount of checking can control another person\'s heart. Do your part honestly and leave hearts to the One who holds them.'}]},
+ {h:'🌅 Ayat for hard nights',items:[
+  {ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',tr:'Ala bi-dhikrillahi tatma\'innul-qulub.',mn:'Truly, in the remembrance of Allah do hearts find rest.',src:'Qur\'an 13:28'},
+  {ar:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا',tr:'Fa inna ma\'al-\'usri yusra. Inna ma\'al-\'usri yusra.',mn:'So surely with hardship comes ease. Surely with hardship comes ease.',src:'Qur\'an 94:5–6'},
+  {ar:'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ',tr:'Wa man yatawakkal \'alallahi fa huwa hasbuh.',mn:'Whoever relies on Allah, He is enough for him.',src:'Qur\'an 65:3'}]},
+ {h:'📿 For grief that won\'t lift',items:[
+  {ar:'اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الْغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجِلَاءَ حُزْنِي، وَذَهَابَ هَمِّي',
+   mn:'O Allah, I am Your servant, son of Your servant, son of Your maidservant. My forelock is in Your hand, Your command over me is done, Your decree over me is just. I ask You by every name that is Yours, that You named Yourself with, revealed in Your Book, taught to any of Your creation, or kept in the knowledge of the unseen with You, to make the Qur\'an the spring of my heart, the light of my chest, the removal of my sadness and the end of my worry.',src:'Musnad Ahmad'}]}
+];
+function mdTasbih(){MD_TB.n++;const d=MD_DHIKR[MD_TB.i];const b=document.getElementById('md-tb-n'),l=document.getElementById('md-tb-l');
+  if(b)b.textContent=MD_TB.n;if(l)l.textContent=MD_TB.n>=33?'33 ✓ · KEEP GOING OR SWITCH':'ONE PER SLOW EXHALE';
+  if(MD_TB.n===33){const day=mdDay();if(!day.dh){day.dh=true;sv();}toast('📿 33 · '+d.tr);}}
+function mdTbPick(i){MD_TB={i:i,n:0};mdRenderFaith();}
+function mdRenderFaith(){
+  const box=document.getElementById('md-faith');if(!box)return;const d=MD_DHIKR[MD_TB.i];
+  let h='<div class="card" style="text-align:center;"><div class="sec-ttl" style="justify-content:center;">📿 Dhikr with your breath</div>'
+   +'<div class="md-chips" style="justify-content:center;">'+MD_DHIKR.map((x,i)=>mdChip(x.tr,i===MD_TB.i,'mdTbPick('+i+')')).join('')+'</div>'
+   +'<div class="md-ar" style="text-align:center;font-size:24px;">'+d.ar+'</div><div class="md-tr" style="text-align:center;">'+d.mn+'</div>'
+   +'<div class="md-tasbih" onclick="mdTasbih()"><b id="md-tb-n">'+MD_TB.n+'</b><span id="md-tb-l">'+(MD_TB.n>=33?'33 ✓ · KEEP GOING OR SWITCH':'ONE PER SLOW EXHALE')+'</span></div>'
+   +'<div class="md-small">Breathe in for 4. On the slow exhale, say it once and tap.</div></div>';
+  MD_FAITH.forEach(sec=>{h+='<div class="md-lbl" style="margin-top:14px;">'+sec.h+'</div>'+sec.items.map(x=>'<div class="card">'
+    +(x.ar?'<div class="md-ar">'+x.ar+'</div>':'')+(x.tr?'<div class="md-tr">'+x.tr+'</div>':'')+'<div class="md-mn">'+x.mn+'</div>'
+    +(x.src?'<div class="md-src">'+x.src+'</div>':'')+(x.why?'<div class="md-why">'+x.why+'</div>':'')+'</div>').join('');});
+  h+='<div class="md-small" style="margin-top:6px;">Faith and the tools work together: you tie your camel (breathe, delay the check, say the clear sentence) and you rely on Allah for the outcome.</div>';
+  box.innerHTML=h;
+}
+
+// ── weekly session ──
+const MD_SQ=[{k:'q1',l:'What spiked most this week, and what was the story my mind told?'},
+  {k:'q2',l:'What did I do instead of checking or asking for reassurance, and did it work?'},
+  {k:'q3',l:'One thing I will practise next week'}];
+function mdSessT(k,v){S.mind.draft[k]=String(v).slice(0,2000);mdSvSoon();}
+function mdSessSave(){const dr=S.mind.draft;if(!MD_SQ.some(q=>(dr[q.k]||'').trim())){toast('Answer at least one question first.');return;}
+  const e={ts:Date.now(),wk:mdWeek()};MD_SQ.forEach(q=>e[q.k]=(dr[q.k]||'').trim());
+  S.mind.sess.push(e);if(S.mind.sess.length>60)S.mind.sess=S.mind.sess.slice(-60);S.mind.draft={};sv();clearTimeout(MD_SVT);mdRenderSess();toast('🗓 Session saved.');}
+function mdWeekLines(){
+  const L=[];let n=0;for(let i=0;i<7;i++)if(mdCI(dkOffset(i)))n++;
+  const a=mdAvgA(0),ap=mdAvgA(1),H=mdHeld(0),Hp=mdHeld(1);
+  L.push('Check-ins: '+n+'/7');
+  if(a!=null)L.push('Anxiety average: '+mdR1(a)+'/10'+(ap!=null?' (week before: '+mdR1(ap)+')':''));
+  L.push('Checking: '+H.u+' urges, '+H.c+' checked, '+H.h+' held'+(H.pct!=null?' ('+H.pct+'% held)':'')+(Hp.pct!=null?'; week before '+Hp.pct+'% held':''));
+  const since=Date.now()-7*864e5;const sos=S.mind.sos.filter(e=>e&&e.ts>=since);
+  if(sos.length){const dr=sos.filter(e=>e.pre!=null&&e.post!=null).map(e=>e.pre-e.post);L.push('SOS used '+sos.length+'×'+(dr.length?', average drop '+mdR1(mdAvg(dr)):''));}
+  const tr={},bel={};for(let i=0;i<7;i++){const c=mdCI(dkOffset(i));if(!c)continue;(Array.isArray(c.tr)?c.tr:[]).forEach(t=>tr[t]=(tr[t]||0)+1);if(c.bel&&c.bel!=='-')bel[c.bel]=(bel[c.bel]||0)+1;}
+  sos.forEach(e=>{(e.tr||[]).forEach(t=>tr[t]=(tr[t]||0)+1);if(e.bel)bel[e.bel]=(bel[e.bel]||0)+1;});
+  const t3=Object.entries(tr).sort((x,y)=>y[1]-x[1]).slice(0,3);if(t3.length)L.push('Top triggers: '+t3.map(([k,v])=>mdTrigL(k)+' ('+v+')').join(', '));
+  const b3=Object.entries(bel).sort((x,y)=>y[1]-x[1]);if(b3.length)L.push('Beliefs: '+b3.map(([k,v])=>k+' "'+mdBelT(k)+'" ('+v+')').join(', '));
+  const st=[],ch=[];for(let i=0;i<7;i++){const c=mdCI(dkOffset(i));if(c){st.push(c.st||0);ch.push(c.ch||0);}}
+  if(st.length)L.push('Body (0–3): stomach '+mdR1(mdAvg(st))+', chest '+mdR1(mdAvg(ch)));
+  return L;
+}
+function mdBrief(){
+  const P=mdP(),L=[];
+  L.push('MIND SESSION BRIEF · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));
+  L.push('');
+  L.push('Please lead this session. Ask one question at a time and wait for my answer. Don\'t just reassure me: help me find the pattern in this week and practise a new response. Start with the biggest spike of the week.');
+  if(P&&P.central)L.push('The question I\'m working on: '+P.central);
+  const wn=mdWeek();
+  if(wn&&wn<=8){const W=MD_PATH[wn-1],w=S.mind.path[wn]||{};L.push('My program: week '+wn+' of 8, "'+W.t+'" (read: '+(w.r?'yes':'no')+', exercise: '+(w.e?'yes':'no')+', practised: '+(w.p?'yes':'no')+').');}
+  else if(wn>8)L.push('My program: finished the 8-week path, now in maintenance.');
+  L.push('');L.push('LAST 7 DAYS');mdWeekLines().forEach(x=>L.push('- '+x));
+  const notes=[];for(let i=6;i>=0;i--){const k=dkOffset(i),c=mdCI(k);if(c&&c.n)notes.push('- '+mdShortDate(k)+' ('+c.a+'/10): '+c.n);}
+  if(notes.length){L.push('');L.push('DAILY NOTES');notes.forEach(x=>L.push(x));}
+  const since=Date.now()-7*864e5;const sos=S.mind.sos.filter(e=>e&&e.ts>=since).slice(-4);
+  if(sos.length){L.push('');L.push('SOS MOMENTS');sos.forEach(e=>{const parts=[mdShortDate(mdDk(e.ts))+': '+(e.pre!=null?e.pre:'?')+' → '+(e.post!=null?e.post:'?')];
+    if(e.emo&&e.emo.length)parts.push('felt '+e.emo.join(', ').toLowerCase());if(e.fact)parts.push('fact: '+e.fact);if(e.story)parts.push('story: '+e.story);
+    if(e.alt)parts.push('other explanations: '+e.alt);if(e.bel)parts.push('belief '+e.bel);if(e.acts&&e.acts.length)parts.push('did: '+e.acts.join(', '));L.push('- '+parts.join(' | '));});}
+  if(wn&&wn<=8){const W=MD_PATH[wn-1],w=S.mind.path[wn];const f=(w&&w.f)||{};const ans=[];
+    (W.fields||[]).forEach(x=>{if((f[x.k]||'').trim())ans.push('- '+x.l+' → '+f[x.k].trim());});
+    if(W.special==='belief')mdBeliefs().forEach(b=>{if((f['bal_'+b.k]||'').trim())ans.push('- Balanced belief for '+b.k+' → '+f['bal_'+b.k].trim());});
+    if(ans.length){L.push('');L.push('THIS WEEK\'S EXERCISE');ans.forEach(x=>L.push(x));}}
+  const dr=S.mind.draft,last=S.mind.sess[S.mind.sess.length-1];const src=MD_SQ.some(q=>(dr[q.k]||'').trim())?dr:(last&&Date.now()-last.ts<3*864e5?last:null);
+  if(src){L.push('');L.push('MY ANSWERS');MD_SQ.forEach(q=>{if((src[q.k]||'').trim())L.push('- '+q.l+' → '+src[q.k].trim());});}
+  return L.join('\n');
+}
+function mdCopyBrief(){
+  const t=mdBrief();const out=document.getElementById('md-brief-out');if(out){out.style.display='block';out.value=t;}
+  const fallback=()=>{if(!out)return;out.focus();out.select();try{if(document.execCommand('copy')){toast('📋 Brief copied. Paste it into ChatGPT.');return;}}catch(e){}toast('Select all the text below and copy it.');};
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>toast('📋 Brief copied. Paste it into ChatGPT.'),fallback);return;}}catch(e){}
+  fallback();
+}
+function mdRenderSess(){
+  const box=document.getElementById('md-session');if(!box)return;const dr=S.mind.draft;
+  let h='<div class="card"><div class="sec-ttl">🗓 Weekly session · 15 min</div>'
+   +'<div class="md-p">Once a week, on a calm day, the same day each week (Friday after Jumu\'ah works well). Not when you\'re spiraling: that\'s what SOS is for. Answer the three questions, then copy the brief into ChatGPT voice so it starts with the full picture.</div>'
+   +'<div class="md-lbl">This week in numbers</div><div class="md-p" style="font-size:12px;">'+mdWeekLines().map(mdEsc).join('<br>')+'</div>'
+   +MD_SQ.map(q=>'<div class="md-lbl" style="text-transform:none;letter-spacing:.02em;font-size:10.5px;">'+q.l+'</div><textarea class="md-ta" rows="3" oninput="mdSessT(\''+q.k+'\',this.value)">'+mdEsc(dr[q.k]||'')+'</textarea>').join('')
+   +'<div class="md-row2"><button class="md-btn" onclick="mdSessSave()">Save session</button><button class="md-btn p" onclick="mdCopyBrief()">📋 Copy brief</button></div>'
+   +'<textarea class="md-ta md-out" id="md-brief-out" rows="12" readonly style="display:none;margin-top:10px;"></textarea></div>';
+  const past=S.mind.sess.slice(-5).reverse();
+  if(past.length)h+='<div class="md-lbl" style="margin-top:12px;">Past sessions</div>'+past.map(e=>'<div class="md-log">'+(e.q3?'<b>Practise:</b> '+mdEsc(e.q3):mdEsc((e.q1||'').slice(0,140)))
+    +'<div class="md-src">'+mdShortDate(mdDk(e.ts))+(e.wk?' · path week '+Math.min(e.wk,8):'')+'</div></div>').join('');
+  box.innerHTML=h;
+}
+
+// ── private file ──
+function mdClean(o){
+  if(!o||typeof o!=='object'||o.type!=='dawly-mind-profile')throw new Error('not a profile');
+  const s=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+  const arr=(v,n,fn)=>Array.isArray(v)?v.slice(0,n).map(fn).filter(Boolean):[];
+  const P={type:'dawly-mind-profile',v:1,imported:new Date().toISOString()};
+  P.central=s(o.central,400);P.birthday=s(o.birthday,800);P.relationship=s(o.relationship,1200);P.openIssue=s(o.openIssue,500);
+  P.order=arr(o.order,6,x=>typeof x==='string'&&/^[A-Z]$/.test(x)?x:null);
+  P.beliefs={};if(o.beliefs&&typeof o.beliefs==='object')Object.keys(o.beliefs).slice(0,6).forEach(k=>{if(!/^[A-Z]$/.test(k))return;const b=o.beliefs[k]||{};P.beliefs[k]={t:s(b.t,200),ans:s(b.ans,700)};});
+  P.triggers=arr(o.triggers,12,x=>{if(!x||typeof x!=='object')return null;const k=String(x.k||'').replace(/[^a-z0-9_]/gi,'').slice(0,16),l=s(x.l,60);return k&&l?{k:k,l:l}:null;});
+  const list=(v,n,len)=>arr(v,n,x=>s(x,len)||null);
+  P.checks=list(o.checks,12,140);P.facts=list(o.facts,15,260);P.worth=list(o.worth,20,220);P.helps=list(o.helps,12,180);P.hurts=list(o.hurts,12,180);P.priorities=list(o.priorities,12,220);
+  P.stories=arr(o.stories,12,x=>x&&typeof x==='object'&&(x.f||x.s)?{f:s(x.f,220),s:s(x.s,220),alt:s(x.alt,320)}:null);
+  return P;
+}
+function mdImportText(txt){
+  try{const P=mdClean(JSON.parse(txt));S.mindP=P;sv();renderMind();toast('🔒 Private file imported.');return true;}
+  catch(e){toast('⚠️ That isn\'t a valid Mind file.');return false;}
+}
+function mdImportFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{mdImportText(String(rd.result||''));inp.value='';};rd.readAsText(f);}
+function mdImportPaste(){const el=document.getElementById('md-paste');if(!el||!el.value.trim())return;if(mdImportText(el.value.trim()))el.value='';}
+function mdRemoveFile(){if(!confirm('Remove your private file from this device and your sync?\n\nYour logs, answers and check-ins are kept.'))return;S.mindP=null;sv();renderMind();toast('Private file removed.');}
+function mdRenderFile(){
+  const box=document.getElementById('md-file');if(!box)return;const P=mdP();
+  let h='<div class="card"><div class="sec-ttl">🔒 My private file</div>'
+   +'<div class="md-p">'+(P?'Imported '+mdShortDate(mdDk(P.imported))+'. The tab is using your own beliefs, triggers, stories and facts.':'Not imported yet. The tab works without it, but it\'s generic until you import your file.')+'</div>'
+   +'<div class="md-p" style="font-size:11.5px;"><strong>How privacy works:</strong> this page\'s code is public on GitHub, so nothing personal is written in it. Your file and everything you log are stored only on your devices and your private sync. <strong>Never upload the file itself to GitHub.</strong></div>'
+   +'<label class="md-file">📂 Import file<input type="file" onchange="mdImportFile(this)"></label>'
+   +'<div class="md-lbl">Or paste its contents</div><textarea class="md-ta" id="md-paste" rows="3" placeholder="{ &quot;type&quot;: &quot;dawly-mind-profile&quot;, … }"></textarea>'
+   +'<button class="md-btn p" style="width:100%;" onclick="mdImportPaste()">Import pasted text</button></div>';
+  if(P){
+    const sec=(t,items)=>items&&items.length?'<div class="md-lbl" style="margin-top:12px;">'+t+'</div>'+items.map(x=>'<div class="md-log">'+x+'</div>').join(''):'';
+    if(P.central)h+='<div class="md-lbl" style="margin-top:12px;">The central question</div><div class="md-quote">'+mdEsc(P.central)+'</div>';
+    h+=sec('Beliefs · ranked',mdBeliefs().map((b,i)=>'<b>'+(i+1)+'. '+mdEsc(b.k)+'</b> '+mdEsc(b.t)+'<div class="md-src">ANSWER'+(b.own?' (YOUR WORDS)':'')+'</div>'+mdEsc(b.ans)));
+    h+=sec('Usual stories',(P.stories||[]).map(x=>'<b>Fact:</b> '+mdEsc(x.f)+'<br><b>Story:</b> '+mdEsc(x.s)+(x.alt?'<br><b>Also possible:</b> '+mdEsc(x.alt):'')));
+    h+=sec('What you know is true',(P.facts||[]).map(mdEsc));
+    h+=sec('Your checks',(P.checks||[]).map(mdEsc));
+    h+=sec('Triggers',(P.triggers||[]).map(t=>mdEsc(t.l)));
+    h+=sec('What helps',(P.helps||[]).map(mdEsc));
+    h+=sec('What keeps the loop going',(P.hurts||[]).map(mdEsc));
+    if(P.relationship)h+=sec('Where things stand',[mdNl(P.relationship)]);
+    if(P.openIssue)h+=sec('Still unclear',[mdEsc(P.openIssue)]);
+    if(P.birthday)h+=sec('Where it may have started',[mdEsc(P.birthday)]);
+    h+=sec('Priorities',(P.priorities||[]).map((x,i)=>(i+1)+'. '+mdEsc(x)));
+    h+='<button class="md-btn q" style="width:100%;margin-top:10px;" onclick="mdRemoveFile()">Remove private file</button>';
+  }
+  box.innerHTML=h;
+}
+
 // ═══════════ TOAST + INIT ═══════════
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300);}
 setQuote();
@@ -6063,6 +6916,7 @@ renderCmd();
 renderAth();
 renderHealth();
 renderReview();
+try{renderMind();}catch(e){console.error('mind init',e);}
 renderSyncBox();
 pullSync(false);
 setInterval(()=>{renderSched();renderNextAction();renderDeadlines();},60000);
