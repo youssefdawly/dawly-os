@@ -851,6 +851,10 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
 .f3-fear .f3-btn{flex:1;white-space:normal;line-height:1.3;}
 .f3-big{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;}
 
+.f3-amt{display:block;font-size:10px;line-height:1.45;color:#a9a8b4;margin-top:3px;font-weight:400;}
+.f3-opts .f3-opt{width:100%;border-radius:11px;padding:8px 11px;}
+.f3-opt b{font-size:11.5px;}
+
 </style>
 </head>
 <body>
@@ -1708,7 +1712,7 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
         <button class="f3-btn" style="flex:1;" onclick="f3AddCustom(true)">+ Add &amp; save as button</button>
       </div>
 
-      <div class="f3-grp">By weight (grams)</div>
+      <div class="f3-grp">Weighed it yourself? Pick the food, type the grams</div>
       <div class="row" style="margin-bottom:12px;">
         <select class="inp" id="fu-food" style="flex:2;min-width:0;"></select>
         <input class="inp" id="fu-grams" type="number" inputmode="numeric" placeholder="grams" style="flex:0 0 78px;"
@@ -1723,7 +1727,7 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
     <!-- ░░ FUEL v3 — the daily plan ░░ -->
     <div class="card">
       <div class="c-hd">📋 THE PLAN · 6 EATS A DAY</div>
-      <div class="hint" style="margin-bottom:10px;">You feel full fast, so the plan is six smaller eats instead of three big ones. Tap an option to log it.</div>
+      <div class="hint" style="margin-bottom:10px;">Six smaller eats instead of three big ones, because you feel full fast. Each eat has a few options: <b style="color:var(--text);">pick one</b>, eat it, and tap it to log.</div>
       <div class="f3-tabs" id="f3-daytabs"></div>
       <div id="f3-plan"></div>
     </div>
@@ -4995,6 +4999,32 @@ const F3P=[
   {id:'c5',n:'Foul / taameya sandwich',k:350,p:12,flag:1},
   {id:'c6',n:'Juice 250 ml',k:120,p:1}]}
 ];
+
+// exact amounts for every button — shown under its name
+const F3D={
+ b1:'2 eggs (~100 g) + 100 g bread + 32 g peanut butter',
+ b2:'2 boiled eggs + 1 baladi loaf (~90 g) + 50 g white cheese + 30 g nuts',
+ b3:'80 g oats + 250 ml milk + 1 banana (~120 g) + 20 g honey',
+ s2:'250 ml milk + 170 g Greek yogurt + 15 g oats + 16 g peanut butter + ½ banana + ½ tsp olive oil',
+ s1:'500 ml milk + 340 g Greek yogurt + 30 g oats + 32 g peanut butter + 1 banana + 5 g olive oil',
+ s3:'175 ml milk + 340 g Greek yogurt + 20 g oats + 8 g peanut butter + ½ banana + 7 g olive oil',
+ s4:'250 g yogurt + 40 g oats + 16 g peanut butter + 1 banana',
+ m1:'250 g cooked pasta + 120 g minced meat + 100 g tomato sauce + 13 g olive oil',
+ m2:'250 g cooked rice + 150 g chicken breast + 13 g olive oil + vegetables',
+ m4:'~200 g rice or pasta + ~120 g meat or chicken + vegetables (estimate)',
+ m5:'200 g cooked rice or pasta',
+ m3:'200 g cooked rice + 200 g beef + 350 g mashed potato & mushrooms',
+ m6:'1 can tuna (~140 g drained) + 2 fino rolls (~100 g)',
+ t1:'60 g tahini + 30 g black honey + 60 g baladi bread',
+ t2:'1 fino roll + ½ banana (~65 g) + 27 g peanut butter + 7 g honey',
+ t3:'170 g Greek yogurt + 20 g honey + 15 g walnuts',
+ t4:'250 ml milk (one glass)',
+ t5:'100 g dates (about 7 medium)',
+ t6:'50 g nuts (a big handful)',
+ a1:'13 g (1 tablespoon)', a2:'32 g (2 tablespoons)', a3:'30 g (2 tablespoons)', a4:'20 g (1 tablespoon)',
+ c1:'1 sandwich (~150 g)', c2:'250 ml (1 bottle)', c3:'1 croissant (~70 g)', c4:'1 medium (~120 g)', c5:'1 sandwich (~200 g)', c6:'250 ml (1 bottle)'
+};
+function f3Amt(x){return x?(F3D[x.id||x.pre]||''):'';}
 function f3Find(id){for(const g of F3P)for(const x of g.items)if(x.id===id)return x;return (S.fuel.mine||[]).find(x=>x.id===id)||null;}
 
 // the plan — 6 eats, ~3,200–3,400 kcal. Uni days: Sun, Mon, Wed, Thu (+ exam week).
@@ -5121,7 +5151,7 @@ function f3Fear(k){const dk=DKEY();const f=S.fuel.fear[dk]||(S.fuel.fear[dk]={w:
 
 // ── render ──
 function f3Btn(x,slot,extra){
-  return '<button class="f3-p'+(x.flag?' f3-flag':'')+(extra||'')+'" onclick="f3Log(\''+x.id+'\''+(slot!=null?','+slot:'')+')"><b>'+f3Esc(x.n)+'</b><span><i>'+x.k+'</i> kcal · '+x.p+' g</span></button>';
+  return '<button class="f3-p'+(x.flag?' f3-flag':'')+(extra||'')+'" onclick="f3Log(\''+x.id+'\''+(slot!=null?','+slot:'')+')"><b>'+f3Esc(x.n)+'</b>'+(f3Amt(x)?'<small class="f3-amt">'+f3Amt(x)+'</small>':'')+'<span><i>'+x.k+'</i> kcal · '+x.p+' g protein</span></button>';
 }
 function renderFuel3(){
   const box=document.getElementById('f3-rings');if(!box)return;
@@ -5143,18 +5173,18 @@ function renderFuel3(){
   let h='';
   if(S.fuel.mine.length)h+='<div class="f3-grp">Your buttons</div><div class="f3-grid">'+S.fuel.mine.map(x=>
     '<div style="position:relative;">'+f3Btn(x,null,' mine')+'<span onclick="f3RmMine(\''+x.id+'\')" style="position:absolute;top:4px;right:8px;color:var(--muted);cursor:pointer;font-size:12px;padding:2px;">✕</span></div>').join('')+'</div>';
-  F3P.forEach(g=>{h+='<div class="f3-grp">'+g.g+'</div><div class="f3-grid">'+g.items.map(x=>f3Btn(x)).join('')+'</div>';});
+  F3P.forEach(g=>{h+='<div class="f3-grp">'+g.g+(g.g==='Breakfast'||g.g==='Shakes'?' · pick one':'')+'</div><div class="f3-grid">'+g.items.map(x=>f3Btn(x)).join('')+'</div>';});
   document.getElementById('f3-presets').innerHTML=h+'<div class="hint" style="margin-top:7px;">Campus and family-plate numbers are estimates. <span style="color:var(--red);">Gut test</span> = beans and dates bother many IBS stomachs; see how yours reacts.</div>';
   // log
   const lg=S.fuel.log[dk]||[];
   document.getElementById('f3-log').innerHTML=lg.length?lg.map((x,i)=>
-    '<div class="f3-lg"><span>'+f3Esc(x.n)+(x.g?' · '+x.g+' g':'')+'</span><span class="k">'+f3K(x)+' kcal</span><span class="p">'+(x.p||0)+' g</span><span class="x" onclick="fuRmLog('+i+')">✕</span></div>').join('')
+    '<div class="f3-lg"><span>'+f3Esc(x.n)+(x.g?' · '+x.g+' g':'')+(f3Amt(x)?'<small class="f3-amt">'+f3Amt(x)+'</small>':'')+'</span><span class="k">'+f3K(x)+' kcal</span><span class="p">'+(x.p||0)+' g</span><span class="x" onclick="fuRmLog('+i+')">✕</span></div>').join('')
     :'<div class="hint">Nothing logged yet today.</div>';
   // plan
   document.getElementById('f3-daytabs').innerHTML='<div class="'+(type==='uni'?'on':'')+'" onclick="f3Day(\'uni\')">🎓 Uni day</div><div class="'+(type==='home'?'on':'')+'" onclick="f3Day(\'home\')">🏠 Home day</div>';
   document.getElementById('f3-plan').innerHTML=plan.map((s,i)=>
     '<div class="f3-slot'+(done[i]?' done':'')+'"><div class="f3-slot-h"><div class="f3-slot-n">'+(done[i]?'✓':i+1)+'</div><div class="f3-slot-t">'+s.t+'</div><div class="f3-slot-k">'+s.k+'</div></div>'
-    +'<div class="f3-slot-w">'+s.w+'</div><div class="f3-opts">'+s.o.map(id=>{const x=f3Find(id);return x?'<div class="f3-opt" onclick="f3Log(\''+id+'\','+i+')">'+f3Esc(x.n)+'<em>'+x.k+'</em></div>':'';}).join('')+'</div></div>').join('')
+    +'<div class="f3-slot-w">'+s.w+'<br><span style="color:var(--gold);">Pick one:</span></div><div class="f3-opts">'+s.o.map(id=>{const x=f3Find(id);return x?'<div class="f3-opt" onclick="f3Log(\''+id+'\','+i+')"><b>'+f3Esc(x.n)+'</b><em>'+x.k+' kcal · '+x.p+' g</em>'+(f3Amt(x)?'<small class="f3-amt">'+f3Amt(x)+'</small>':'')+'</div>':'';}).join('')+'</div></div>').join('')
     +'<div class="hint" style="margin-top:4px;">'+Object.keys(done).length+'/6 eats done · day type switches automatically (uni: Sun, Mon, Wed, Thu and exam week)</div>';
   // adjust
   const tr=f3Trend();let a;
