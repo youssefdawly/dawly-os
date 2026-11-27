@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- DAWLY OS v20 · FINAL YEAR · Mind tab added -->
+<!-- DAWLY OS v21 · FINAL YEAR · Fuel upgraded -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <title>DAWLY OS — Personal Operating System</title>
@@ -789,6 +789,67 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
 .md-file{display:block;position:relative;overflow:hidden;width:100%;padding:11px;border-radius:12px;border:1px dashed rgba(164,124,240,.5);background:rgba(164,124,240,.06);
   color:var(--text);font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:700;text-align:center;cursor:pointer;margin-bottom:10px;}
 .md-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
+
+/* ═══ FUEL v3 — calories, one-tap meals, daily plan (v21) ═══ */
+.f3-rings{display:flex;justify-content:space-around;align-items:center;gap:8px;margin:2px 0 10px;}
+.f3-rings>div{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.f3-rl{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.12em;color:var(--muted2);text-transform:uppercase;text-align:center;}
+.f3-next{background:rgba(212,168,67,.07);border:1px solid rgba(212,168,67,.25);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.55;margin-bottom:12px;}
+.f3-next b{color:var(--gold);}
+.f3-grp{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin:12px 0 7px;}
+.f3-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.f3-p{width:100%;background:#0c0d12;border:1px solid var(--card-br);border-radius:12px;padding:9px 10px;cursor:pointer;text-align:left;
+  color:var(--text);font-family:'Outfit',sans-serif;-webkit-tap-highlight-color:transparent;min-height:52px;}
+.f3-p:active{transform:scale(.97);border-color:var(--gold);}
+.f3-p b{display:block;font-size:11.5px;font-weight:700;line-height:1.3;}
+.f3-p span{display:block;font-family:'DM Mono',monospace;font-size:9px;color:var(--muted2);margin-top:3px;}
+.f3-p span i{font-style:normal;color:var(--gold);}
+.f3-p.f3-flag span{color:var(--muted2);}
+.f3-p.f3-flag span::after{content:' · gut test';color:var(--red);}
+.f3-p.mine{border-style:dashed;}
+.f3-tabs{display:flex;gap:6px;margin-bottom:10px;}
+.f3-tabs>div{flex:1;text-align:center;padding:8px 6px;border-radius:12px;border:1px solid var(--card-br);background:#0c0d12;
+  font-size:11.5px;font-weight:700;color:var(--muted2);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.f3-tabs>div.on{background:var(--gold);border-color:var(--gold);color:#000;}
+.f3-slot{border:1px solid var(--card-br);border-radius:14px;padding:11px 12px;margin-bottom:7px;background:#0c0d12;}
+.f3-slot.done{border-color:rgba(46,201,122,.4);}
+.f3-slot-h{display:flex;align-items:center;gap:9px;margin-bottom:5px;}
+.f3-slot-n{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+  font-family:'Bebas Neue',sans-serif;font-size:15px;background:rgba(212,168,67,.12);color:var(--gold);}
+.f3-slot.done .f3-slot-n{background:var(--green);color:#000;}
+.f3-slot-t{flex:1;font-size:12.5px;font-weight:700;}
+.f3-slot-k{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted2);}
+.f3-slot-w{font-size:11px;color:var(--muted2);line-height:1.55;margin:0 0 7px 33px;}
+.f3-opts{display:flex;flex-wrap:wrap;gap:5px;margin-left:33px;}
+.f3-opt{padding:6px 10px;border-radius:16px;border:1px solid var(--card-br);background:var(--card-bg);font-size:10.5px;font-weight:600;
+  color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.f3-opt:active{border-color:var(--gold);}
+.f3-opt em{font-style:normal;color:var(--muted2);font-family:'DM Mono',monospace;font-size:8.5px;margin-left:4px;}
+.f3-in{width:100%;padding:10px 12px;background:#0c0d12;border:1px solid var(--card-br);border-radius:11px;color:var(--text);
+  font-family:'Outfit',sans-serif;font-size:16px;outline:none;}
+.f3-in:focus{border-color:var(--gold);}
+.f3-row{display:flex;gap:6px;align-items:center;margin-bottom:7px;}
+.f3-btn{padding:10px 13px;border-radius:11px;border:1px solid var(--card-br);background:var(--card-bg);color:var(--text);
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;}
+.f3-btn.go{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#000;font-weight:800;}
+.f3-lg{display:flex;align-items:center;gap:8px;padding:8px 11px;background:#0c0d12;border:1px solid var(--card-br);border-radius:11px;margin-bottom:5px;font-size:11.5px;}
+.f3-lg span:first-child{flex:1;min-width:0;}
+.f3-lg .k{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);white-space:nowrap;}
+.f3-lg .p{font-family:'DM Mono',monospace;font-size:10px;color:var(--green);white-space:nowrap;}
+.f3-lg .x{color:var(--muted);cursor:pointer;padding:0 2px 0 6px;}
+.f3-rec{margin-bottom:6px;}
+.f3-rec summary{display:flex;align-items:center;gap:8px;}
+.f3-rec summary .hint{margin-left:auto;margin-right:6px;white-space:nowrap;}
+.f3-rec ul{margin:0 0 8px;padding-left:17px;font-size:12px;line-height:1.7;}
+.f3-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:.08em;padding:2px 6px;border-radius:6px;
+  background:rgba(46,201,122,.15);color:var(--green);margin-left:6px;vertical-align:1px;}
+.f3-tag.new{background:rgba(212,168,67,.16);color:var(--gold);}
+.f3-rule{font-size:12px;line-height:1.65;color:#c9c8d2;padding:8px 0;border-bottom:1px dashed var(--card-br);}
+.f3-rule:last-child{border-bottom:none;}
+.f3-rule b{color:var(--text);}
+.f3-fear{display:flex;gap:6px;margin:10px 0 8px;}
+.f3-fear .f3-btn{flex:1;white-space:normal;line-height:1.3;}
+.f3-big{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;}
 
 </style>
 </head>
@@ -1629,40 +1690,62 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
       <div class="sec-ttl">⚖️ Weight Log <span style="font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);font-weight:400;">auto-fills from Friday Daily Log</span></div>
       <div id="wt-bars"><div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace">No weigh-ins yet — first one this Friday morning.</div></div>
     </div>
-    <div class="week-block">
-      <div class="week-title" style="color:var(--gold);">The Daily Plate (~2,900–3,100 kcal, food only)</div>
-      <div class="week-focus">4 meals + 2 liquid snacks · IBS-friendly · family kitchen</div>
-      <div class="week-tasks">
-        <div class="week-task"><strong>Breakfast:</strong> 3–4 eggs + bread/oats + honey + banana. Never skipped — it's 25% of the bulk.</div>
-        <div class="week-task"><strong>Lunch (family meal):</strong> double the rice/pasta/potatoes portion + normal protein. The carb double-scoop is the easiest +400 kcal in Egypt.</div>
-        <div class="week-task"><strong>Liquid snack ×2:</strong> blender — banana, oats, peanut butter, honey, milk or yogurt (test lactose gently — if the gut complains, switch to lactose-free or yogurt only). ~600 kcal each, zero chewing fatigue.</div>
-        <div class="week-task"><strong>Dinner:</strong> normal family dinner + extra bread. Post-tennis nights: add dates + milk/yogurt.</div>
-        <div class="week-task"><strong>IBS guardrails:</strong> same meal times daily · no big spicy meals · coffee max 1, before noon · eat slow on stressful days.</div>
-      </div>
-    </div>
+    <!-- ░░ FUEL v3 — today: calories + protein + one-tap meals ░░ -->
     <div class="card" style="border-color:rgba(212,168,67,.35);">
-      <div class="c-hd">🥩 PROTEIN — TODAY</div>
-      <div class="grid2">
-        <div class="stile"><div class="st-lbl">Eaten</div><div class="st-val c-gold" id="fu-p-now" style="font-size:30px;">0g</div><div class="st-sub" id="fu-p-tgt">—</div></div>
-        <div class="stile"><div class="st-lbl">7-day avg</div><div class="st-val c-green" id="fu-p-avg" style="font-size:30px;">—</div><div class="st-sub">hit rate <span id="fu-p-rate">—</span></div></div>
-      </div>
-      <div class="ph-bar" style="margin-bottom:5px;"><div class="ph-fill" id="fu-p-fill"></div></div>
-      <div class="hint" style="text-align:right;margin-bottom:12px;" id="fu-p-left">—</div>
+      <div class="c-hd">🍽 TODAY'S FUEL</div>
+      <div class="f3-rings" id="f3-rings"></div>
+      <div id="f3-next"></div>
+      <div id="f3-presets"></div>
 
-      <div class="mt-s" style="margin-bottom:10px;display:flex;align-items:flex-start;">You asked: "I ate 150g of chicken — what do I write?"
-        You write 150. <span class="ib" onclick="showInfo('auto11')">i</span></div><div class="c-hd">TYPE THE WEIGHT YOU ATE</div>
-      <div class="row" style="margin-bottom:11px;">
-        <select class="inp" id="fu-food" style="flex:2;"></select>
-        <input class="inp" id="fu-grams" type="number" placeholder="grams" style="flex:0 0 78px;"
+      <div class="f3-grp">Something else</div>
+      <div class="f3-row">
+        <input class="f3-in" id="f3-cn" placeholder="What you ate" maxlength="40" style="flex:2;">
+        <input class="f3-in" id="f3-ck" type="number" inputmode="numeric" placeholder="kcal" style="flex:0 0 70px;">
+        <input class="f3-in" id="f3-cp" type="number" inputmode="numeric" placeholder="g prot" style="flex:0 0 70px;">
+      </div>
+      <div class="f3-row" style="margin-bottom:12px;">
+        <button class="f3-btn go" style="flex:1;" onclick="f3AddCustom(false)">+ Add</button>
+        <button class="f3-btn" style="flex:1;" onclick="f3AddCustom(true)">+ Add &amp; save as button</button>
+      </div>
+
+      <div class="f3-grp">By weight (grams)</div>
+      <div class="row" style="margin-bottom:12px;">
+        <select class="inp" id="fu-food" style="flex:2;min-width:0;"></select>
+        <input class="inp" id="fu-grams" type="number" inputmode="numeric" placeholder="grams" style="flex:0 0 78px;"
                onkeydown="if(event.key==='Enter')fuAddCustom()">
         <button class="btn sm go" onclick="fuAddCustom()">Add</button>
       </div>
 
-      <div class="c-hd">OR TAP A NORMAL PORTION</div>
-      <div class="chip-row" id="fu-quick" style="margin-bottom:12px;"></div>
+      <div class="f3-grp">Eaten today</div>
+      <div id="f3-log"></div>
+    </div>
 
-      <div class="c-hd">EATEN TODAY</div>
-      <div id="fu-today"></div>
+    <!-- ░░ FUEL v3 — the daily plan ░░ -->
+    <div class="card">
+      <div class="c-hd">📋 THE PLAN · 6 EATS A DAY</div>
+      <div class="hint" style="margin-bottom:10px;">You feel full fast, so the plan is six smaller eats instead of three big ones. Tap an option to log it.</div>
+      <div class="f3-tabs" id="f3-daytabs"></div>
+      <div id="f3-plan"></div>
+    </div>
+
+    <!-- ░░ FUEL v3 — targets + weekly adjust ░░ -->
+    <div class="card">
+      <div class="c-hd">🎯 TARGETS · ADJUST EVERY 2 WEEKS</div>
+      <div id="f3-adjust"></div>
+      <div class="f3-grp">Friday weigh-in · before breakfast</div>
+      <div class="f3-row">
+        <input class="f3-in" id="f3-wt" type="number" inputmode="decimal" step="0.1" placeholder="kg" style="flex:1;">
+        <button class="f3-btn go" onclick="f3Weigh()">Log weight</button>
+      </div>
+      <div class="f3-grp">Daily targets</div>
+      <div class="f3-row">
+        <span style="flex:1;font-size:12px;">Calories</span>
+        <input class="f3-in" id="f3-tk" type="number" inputmode="numeric" style="flex:0 0 96px;" onchange="f3SetTgt()">
+      </div>
+      <div class="f3-row">
+        <span style="flex:1;font-size:12px;">Protein (g) <span class="hint">empty = 2 g per kg</span></span>
+        <input class="f3-in" id="f3-tp" type="number" inputmode="numeric" style="flex:0 0 96px;" onchange="f3SetTgt()">
+      </div>
     </div>
 
     <div class="card" id="fu-timing-card">
@@ -1670,10 +1753,24 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
       <div id="fu-timing"></div>
     </div>
 
+    <!-- ░░ FUEL v3 — recipes (friend's plan, adjusted for IBS + 60 kg) ░░ -->
     <div class="card">
-      <div class="c-hd">🥤 SHAKES — all food, nothing from a tub</div>
-      <div class="hint" style="margin-bottom:10px;">Blended calories are the easiest way to eat more when you are training 11 times a week and short on time. Every one of these is ingredients from a normal kitchen.</div>
-      <div id="fu-shakes"></div>
+      <div class="c-hd">🥤 RECIPES · SHAKES + PLATES</div>
+      <div class="hint" style="margin-bottom:10px;">Your friend's plan, adjusted for your gut and your size. Tap “Log it” inside any recipe.</div>
+      <div id="f3-recipes"></div>
+    </div>
+
+    <!-- ░░ FUEL v3 — feeling full + the fear of pain ░░ -->
+    <div class="card" style="border-color:rgba(164,124,240,.3);">
+      <div class="c-hd" style="color:var(--purple);">🧠 WHEN YOU FEEL FULL FAST</div>
+      <div id="f3-rules"></div>
+      <div class="f3-grp" style="color:var(--purple);">Fear check · today</div>
+      <div class="hint">Every time you eat even though you thought it would hurt, tap the first button. If it really did hurt, tap the second too. Over a few weeks the numbers show how often the fear was right.</div>
+      <div class="f3-fear">
+        <button class="f3-btn" onclick="f3Fear('w')">😬 Ate it even though I was worried</button>
+        <button class="f3-btn" onclick="f3Fear('h')">😖 …and it actually hurt</button>
+      </div>
+      <div id="f3-fearstat"></div>
     </div>
 
     <div class="card" style="border-color:rgba(46,201,122,.3);">
@@ -4706,7 +4803,7 @@ const SUPPS=[
 ];
 const NATURAL=[
  {n:'Creatine — from food, not a tub',w:'You are not taking it and that is fine. Red meat and fish contain creatine naturally (roughly 1–2g per 500g of beef). Eating meat 4–5×/week gives you a meaningful amount with zero supplements. You will build more slowly than someone supplementing — that is the trade, and it is a legitimate one.'},
- {n:'Protein — food gets you there easily',w:'Your target is ~1.6g per kg. At 63kg that is ~101g. Chicken 150g (46g) + 3 eggs (20g) + Greek yogurt 250g (25g) + foul plate (20g) = 111g. No powder needed. The tracker below does the maths for you.'},
+ {n:'Protein — food gets you there easily',w:'Your target is ~2 g per kg while you are underweight and bulking. At 60 kg that is ~120 g. Two eggs (12g) + a full Shake B (58g) + rice and chicken (55g) = 125g. No powder needed. The tracker above does the maths for you.'},
  {n:'Carbs — the actual lever for your size',w:'You are training 11 sessions a week. Under-eating carbs, not under-eating protein, is what stalls people in your situation. Rice, bread, oats, dates, honey, potatoes. Double the rice at lunch is the cheapest 400 calories in Egypt.'},
  {n:'Sleep — the only real "supplement"',w:'7.9 hrs average is doing more for your muscle and your tennis than any tub on a shelf. Protect it before you consider anything else.'},
 ];
@@ -4716,19 +4813,20 @@ if(!S.fuel.ibs)S.fuel.ibs=[];
 if(!S.fuel.supp)S.fuel.supp={};
 
 function protTarget(){
-  const w=(S.weights&&S.weights.length)?S.weights[0].kg:null;
-  return w?Math.round(w*1.6):null;
+  if(S.fuel&&S.fuel.tgtP>0)return S.fuel.tgtP;
+  const w=(S.weights&&S.weights.length)?S.weights[S.weights.length-1].kg:null;
+  return w?Math.round(w*2):120;
 }
 function protToday(dk){return (S.fuel.log[dk]||[]).reduce((a,x)=>a+x.p,0);}
 function fuAdd(fi,grams){
   const dk=DKEY();const f=FOODS[fi];if(!f||!grams||grams<=0)return;
   const p=Math.round(f.p*grams/100);
   if(!S.fuel.log[dk])S.fuel.log[dk]=[];
-  S.fuel.log[dk].push({n:f.n,g:grams,p:p});sv();
+  S.fuel.log[dk].push({n:f.n,g:grams,p:p,k:Math.round((F3K100[f.n]||0)*grams/100)});sv();
   const t=protTarget();const now=protToday(dk);
   renderFuel2();if(typeof renderCmd==='function')renderCmd();
   if(t&&now>=t&&now-p<t)toast('🥩 Protein target hit — that is the day won');
-  else toast('+'+p+'g protein');
+  else toast('+'+p+'g protein · +'+Math.round((F3K100[f.n]||0)*grams/100)+' kcal');
 }
 function fuAddCustom(){
   const fi=+document.getElementById('fu-food').value;
@@ -4834,6 +4932,255 @@ function renderFuel2(){
   if(il)il.innerHTML=ib.length?ib.slice(0,10).map((x,i)=>
     '<div class="log-row"><span class="log-date">'+new Date(x.d).getDate()+'/'+(new Date(x.d).getMonth()+1)+'</span><span class="log-txt">'+['','🤢','😖','😐','🙂','😀'][x.r]+' '+x.n+'</span><span class="log-x" onclick="fuRmIbs('+i+')">✕</span></div>').join('')
     :'<div class="hint">Nothing yet — start tonight.</div>';
+  try{renderFuel3();}catch(e){console.error('fuel3',e);}
+}
+
+// ═══════════════════════════════════════════════════════
+//  FUEL v3 — calories + protein, one-tap meals, 6-eat plan (v21)
+//  Built from a friend's bulking guide, adjusted for 183 cm / ~60 kg,
+//  IBS, feeling full fast, and evening training. Shares S.fuel.log with
+//  the protein tracker, so the protein rings everywhere stay in sync.
+// ═══════════════════════════════════════════════════════
+(function(){
+  if(!S.fuel||typeof S.fuel!=='object')S.fuel={};
+  const f=S.fuel;
+  if(!f.log||typeof f.log!=='object')f.log={};
+  if(!(f.tgtK>0))f.tgtK=3200;
+  if(!Array.isArray(f.mine))f.mine=[];
+  if(!f.dayType||typeof f.dayType!=='object')f.dayType={};
+  if(!f.fear||typeof f.fear!=='object')f.fear={};
+})();
+
+// kcal per 100 g, as eaten — pairs with FOODS (protein per 100 g) above
+const F3K100={'Chicken breast':165,'Beef / veal':250,'Fish (tilapia, bass)':128,'Tuna, canned':150,'Shrimp':99,'Eggs':143,
+  'Greek yogurt':100,'Regular yogurt / laban':61,'Milk':62,'White cheese / gebna':260,'Foul (fava beans)':110,'Lentils, cooked':116,
+  'Koshari (whole plate)':160,'Chickpeas / hummus':170,'Peanut butter':563,'Oats, dry':379,'Rice, cooked':130,'Baladi bread':250,
+  'Almonds / nuts':600,'Tahina':595};
+
+// one-tap presets: k = kcal, p = protein (g). "~" values are estimates — check labels when you can.
+const F3P=[
+ {g:'Breakfast',items:[
+  {id:'b1',n:'2 eggs + bread + 2 tbsp PB',k:584,p:28},
+  {id:'b2',n:'Bus breakfast (eggs, loaf, cheese, nuts)',k:670,p:35},
+  {id:'b3',n:'Oats 80 g + milk + banana + honey',k:627,p:20}]},
+ {g:'Shakes',items:[
+  {id:'s2',n:'Shake B · half',k:507,p:29},
+  {id:'s1',n:'Shake B · full',k:1014,p:58},
+  {id:'s3',n:'Shake A · half',k:602,p:40},
+  {id:'s4',n:'Gut-safe shake (flare days)',k:400,p:25}]},
+ {g:'Meals',items:[
+  {id:'m1',n:'Pasta plate (instead of Indomie)',k:850,p:45},
+  {id:'m2',n:'Rice + chicken + olive oil',k:740,p:55},
+  {id:'m4',n:'Family lunch · normal plate',k:700,p:35},
+  {id:'m5',n:'+ Extra scoop rice / pasta',k:270,p:7},
+  {id:'m3',n:'Rice + beef + mashed potato',k:1200,p:60},
+  {id:'m6',n:'Tuna fino × 2 (one can)',k:520,p:42}]},
+ {g:'Snacks',items:[
+  {id:'t1',n:'Tahini + black honey + bread (small)',k:600,p:16},
+  {id:'t2',n:'PB banana fino × 1',k:345,p:10},
+  {id:'t3',n:'Greek yogurt + honey + walnuts',k:290,p:17},
+  {id:'t4',n:'Milk 250 ml',k:155,p:8},
+  {id:'t5',n:'Dates 100 g',k:280,p:2,flag:1},
+  {id:'t6',n:'Nuts 50 g',k:300,p:10}]},
+ {g:'Add-ons · calories without volume',items:[
+  {id:'a1',n:'+ 1 tbsp olive oil',k:120,p:0},
+  {id:'a2',n:'+ 2 tbsp peanut butter',k:180,p:7},
+  {id:'a3',n:'+ 2 tbsp tahini',k:180,p:5},
+  {id:'a4',n:'+ 1 tbsp honey',k:64,p:0}]},
+ {g:'On campus · estimates',items:[
+  {id:'c1',n:'Cheese / turkey sandwich',k:350,p:15},
+  {id:'c2',n:'Chocolate milk 250 ml',k:190,p:8},
+  {id:'c3',n:'Croissant',k:300,p:6},
+  {id:'c4',n:'Banana',k:105,p:1},
+  {id:'c5',n:'Foul / taameya sandwich',k:350,p:12,flag:1},
+  {id:'c6',n:'Juice 250 ml',k:120,p:1}]}
+];
+function f3Find(id){for(const g of F3P)for(const x of g.items)if(x.id===id)return x;return (S.fuel.mine||[]).find(x=>x.id===id)||null;}
+
+// the plan — 6 eats, ~3,200–3,400 kcal. Uni days: Sun, Mon, Wed, Thu (+ exam week).
+const F3PLAN={
+ uni:[
+  {t:'Before the bus',k:'~600',w:'Even if you\'re not hungry. Eat half at home, finish the rest on the bus.',o:['b1','b2','b3']},
+  {t:'Mid-morning on campus',k:'~550',w:'Buy it. Chocolate milk + a sandwich is the easy default.',o:['c2','c1','c4','t6']},
+  {t:'Lunch, whenever it lands',k:'~750',w:'On campus or at home. Home lunch: add the extra scoop of rice or pasta.',o:['m4','m5','m1','c1']},
+  {t:'Before training · 1 h+ before',k:'~350',w:'Light and familiar. Nothing big, fatty or spicy in the last hour.',o:['t2','t3','c4']},
+  {t:'After training',k:'~500–1,000',w:'Within about 90 minutes. Half or full shake, or a real plate.',o:['s2','s1','m1','m2']},
+  {t:'Before bed',k:'~600',w:'The easy last one. Small tahini plate, or milk and a few dates.',o:['t1','t4','t5']}],
+ home:[
+  {t:'Breakfast',k:'~600',w:'Within an hour of waking. Never skip it.',o:['b1','b3','b2']},
+  {t:'Mid-morning',k:'~500',w:'Half of Shake B. Keep the other half in the fridge for later.',o:['s2','s3','t3']},
+  {t:'Family lunch',k:'~950',w:'Whatever time it lands. Normal plate + the extra scoop + a spoon of olive oil.',o:['m4','m5','a1','m2']},
+  {t:'Before training · 1 h+ before',k:'~350',w:'Light and familiar. Skip it on rest days and move it to the afternoon.',o:['t2','t3','c4']},
+  {t:'After training',k:'~500–850',w:'Other half of the shake, or the pasta plate.',o:['s2','m1','m2']},
+  {t:'Before bed',k:'~600',w:'Small tahini plate, or milk and dates.',o:['t1','t4','t5']}]
+};
+
+const F3REC=[
+ {n:'Shake B · everyday',tag:'YOUR STANDARD',k:'1,014 kcal · 58 g',
+  i:['500 ml whole milk','2 × 170 g high-protein Greek yogurt (check the label says ~15 g protein each)','30 g oats','2 tbsp peanut butter','1 banana','1 tsp olive oil'],
+  w:'Make it once, drink it in two halves: mid-morning and after training. Never right before training. Milk first, then yogurt, banana, oats and peanut butter; add the oil last.',log:[['s2','Log half'],['s1','Log full']]},
+ {n:'Shake A · monster',tag:'HALVES ONLY',k:'1,203 kcal · 81 g',
+  i:['350 ml whole milk','4 × 170 g Greek yogurt','40 g oats','1 tbsp peanut butter','1 banana','1 tbsp olive oil'],
+  w:'Too much for your stomach in one go. Only drink it as two halves, at least 2–3 hours apart. The 1,600 kcal "classic monster" from the guide is dropped.',log:[['s3','Log half']]},
+ {n:'Gut-safe shake',tag:'FLARE DAYS',k:'~400 kcal · 25 g',
+  i:['250 g plain or lactose-free yogurt','40 g oats','1 tbsp peanut butter','1 ripe banana'],
+  w:'For days your stomach is already upset. No milk, no honey, no dates.',log:[['s4','Log it']]},
+ {n:'Pasta plate',tag:'NEW · REPLACES INDOMIE',k:'~850 kcal · 45 g',
+  i:['250 g cooked pasta','Mild tomato sauce (not spicy)','120 g minced beef or chicken','1 tbsp olive oil'],
+  w:'A jumbo Indomie is about 500 kcal and ~10 g protein, plus heavy, spicy seasoning that can set off IBS. This plate is more food, about 4× the protein, and gentler. Go light on onion and garlic if they bother you.',log:[['m1','Log it']]},
+ {n:'Tahini + black honey + bread',tag:'SMALL VERSION',k:'~600 kcal · 16 g',
+  i:['60 g tahini','30 g black honey (asal eswed)','60 g baladi bread'],
+  w:'Mix the tahini and molasses and dip the bread. The guide\'s 1,260 kcal version is too heavy for one sitting, so it\'s left out.',log:[['t1','Log it']]},
+ {n:'Peanut butter banana fino',tag:'',k:'~345 kcal · 10 g each',
+  i:['1 fino roll','Half a banana, sliced','About 1½ tbsp peanut butter','1 tsp honey'],
+  w:'One at a time. Good before training: it\'s light and familiar.',log:[['t2','Log one']]},
+ {n:'Rice + chicken lunch',tag:'',k:'~740 kcal · 55 g',
+  i:['250 g cooked rice','150 g chicken breast','1 tbsp olive oil','Vegetables'],
+  w:'The guide\'s example lunch. The olive oil is the easy +120 kcal.',log:[['m2','Log it']]},
+ {n:'Bus breakfast',tag:'',k:'~670 kcal · 35 g',
+  i:['2 boiled eggs','1 baladi loaf','White cheese','A handful of nuts'],
+  w:'Make it the night before so the early bus never means no breakfast.',log:[['b2','Log it']]},
+ {n:'Tuna fino',tag:'',k:'~520 kcal · 42 g',
+  i:['1 can of tuna, split over 2 fino rolls','A little olive oil or mayo','Lettuce or tomato'],
+  w:'Fast, high protein, no cooking.',log:[['m6','Log both']]}
+];
+
+const F3RULES=[
+ '<b>Eat by the clock, not by hunger.</b> Six eats, about every 3 hours. At 60 kg and under stress, your hunger signal is too quiet to trust.',
+ '<b>Drink water between meals, not with them.</b> A big glass of water before eating fills the space food needs. Milk and shakes count as food.',
+ '<b>Add calories, not volume.</b> A spoon of olive oil on rice or pasta is +120 kcal you won\'t feel. Peanut butter or tahini is +180.',
+ '<b>Grow portions slowly.</b> If a half shake feels like a lot, drink it over 20 minutes. Increase portions about 10% a week, not all at once.',
+ '<b>"It\'s going to hurt" is a prediction, not a fact.</b> It\'s the same alarm you\'re working on in the Mind tab. Avoiding food keeps the fear alive. Eat the planned portion slowly, then log whether it actually hurt.',
+ '<b>Stressful day? Smaller and more often, never skip.</b> Liquid calories are the easiest on those days.',
+ '<b>If it really hurts often</b>, log it in the IBS tracker below, find the food that keeps showing up, and test dropping it for 2 weeks.',
+ '<b>Four weeks on the plan and your weight hasn\'t moved?</b> See a doctor to check your gut is absorbing food properly.'
+];
+
+// ── helpers ──
+function f3Esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function f3Fmt(n){return Math.round(n).toLocaleString('en-US');}
+function f3K(x){if(!x)return 0;if(x.k!=null)return +x.k||0;const k=F3K100[x.n];return (k&&x.g)?Math.round(k*x.g/100):0;}
+function f3KDay(dk){return (S.fuel.log[dk]||[]).reduce((a,x)=>a+f3K(x),0);}
+function f3UniDay(d){d=d||new Date();const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  if(iso>='2026-12-13'&&iso<='2026-12-17')return true;return [0,1,3,4].indexOf(d.getDay())>=0;}
+function f3DayType(){const o=S.fuel.dayType[DKEY()];return o==='uni'||o==='home'?o:(f3UniDay()?'uni':'home');}
+function f3SlotsDone(dk){const s={};(S.fuel.log[dk]||[]).forEach(x=>{if(x.s!=null)s[x.s]=true;});return s;}
+function f3After(){renderFuel2();if(typeof renderCmd==='function')try{renderCmd();}catch(e){}}
+
+// ── actions ──
+function f3Log(id,slot){
+  const x=f3Find(id);if(!x)return;const dk=DKEY();
+  if(!S.fuel.log[dk])S.fuel.log[dk]=[];
+  const tP=protTarget(),pBefore=protToday(dk),kBefore=f3KDay(dk);
+  const e={n:x.n,p:x.p,k:x.k,pre:id};if(slot!=null)e.s=slot;
+  S.fuel.log[dk].push(e);sv();f3After();
+  const tK=S.fuel.tgtK;
+  if(kBefore<tK&&kBefore+x.k>=tK)toast('🔥 '+f3Fmt(tK)+' kcal hit. That\'s the day won.');
+  else if(tP&&pBefore<tP&&pBefore+x.p>=tP)toast('🥩 Protein target hit');
+  else toast('+'+x.k+' kcal · +'+x.p+' g protein');
+}
+function f3AddCustom(save){
+  const n=(document.getElementById('f3-cn').value||'').trim().slice(0,40);
+  const k=Math.round(+document.getElementById('f3-ck').value),p=Math.round(+document.getElementById('f3-cp').value||0);
+  if(!n||!(k>0)||k>5000||p<0||p>300){toast('Add a name and the calories');return;}
+  const dk=DKEY();if(!S.fuel.log[dk])S.fuel.log[dk]=[];
+  S.fuel.log[dk].push({n:n,p:p,k:k});
+  if(save){S.fuel.mine.push({id:'u'+Date.now(),n:n,k:k,p:p});if(S.fuel.mine.length>24)S.fuel.mine=S.fuel.mine.slice(-24);}
+  sv();['f3-cn','f3-ck','f3-cp'].forEach(i=>document.getElementById(i).value='');
+  f3After();toast(save?'Added, and saved as a button':'+'+k+' kcal');
+}
+function f3RmMine(id){S.fuel.mine=S.fuel.mine.filter(x=>x.id!==id);sv();renderFuel3();}
+function f3Day(t){S.fuel.dayType[DKEY()]=t;sv();renderFuel3();}
+function f3SetTgt(){
+  const k=Math.round(+document.getElementById('f3-tk').value),pv=document.getElementById('f3-tp').value.trim(),p=Math.round(+pv);
+  if(k>=1500&&k<=6000)S.fuel.tgtK=k;
+  if(pv==='')delete S.fuel.tgtP;else if(p>=40&&p<=300)S.fuel.tgtP=p;
+  sv();f3After();toast('🎯 Targets saved');
+}
+function f3Weigh(){
+  const el=document.getElementById('f3-wt');const v=Math.round(parseFloat(el.value)*10)/10;
+  if(isNaN(v)||v<35||v>150){toast('Type your weight in kg');return;}
+  const today=new Date().toDateString();
+  S.weights=S.weights.filter(x=>new Date(x.date).toDateString()!==today);
+  S.weights.push({date:new Date().toISOString(),kg:v});sv();el.value='';
+  try{renderFuel();}catch(e){}f3After();toast('⚖️ '+v+' kg logged');
+}
+function f3Trend(){
+  const w=(S.weights||[]).filter(x=>x&&x.kg>0&&x.date).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+  if(w.length<2)return null;
+  const last=w[w.length-1],lt=new Date(last.date);
+  let base=null;for(let i=w.length-2;i>=0;i--){const d=(lt-new Date(w[i].date))/864e5;if(d>=13){base=w[i];if(d>=27)break;}}
+  if(!base)return {short:true,last:last};
+  const days=(lt-new Date(base.date))/864e5;
+  return {rate:(last.kg-base.kg)/days*7,days:Math.round(days),last:last,base:base};
+}
+function f3Apply(d){S.fuel.tgtK=Math.max(1500,Math.min(6000,(S.fuel.tgtK||3200)+d));S.fuel.adjAt=new Date().toISOString();sv();f3After();toast('🎯 New target: '+f3Fmt(S.fuel.tgtK)+' kcal');}
+function f3Fear(k){const dk=DKEY();const f=S.fuel.fear[dk]||(S.fuel.fear[dk]={w:0,h:0});
+  if(k==='h'){f.h=(f.h||0)+1;if(f.w<f.h)f.w=f.h;}else f.w=(f.w||0)+1;
+  sv();renderFuel3();toast(k==='h'?'Logged. Note what you ate in the IBS tracker.':'✓ Logged. That\'s one rep against the fear.');}
+
+// ── render ──
+function f3Btn(x,slot,extra){
+  return '<button class="f3-p'+(x.flag?' f3-flag':'')+(extra||'')+'" onclick="f3Log(\''+x.id+'\''+(slot!=null?','+slot:'')+')"><b>'+f3Esc(x.n)+'</b><span><i>'+x.k+'</i> kcal · '+x.p+' g</span></button>';
+}
+function renderFuel3(){
+  const box=document.getElementById('f3-rings');if(!box)return;
+  const dk=DKEY(),tK=S.fuel.tgtK||3200,tP=protTarget(),k=f3KDay(dk),p=protToday(dk);
+  const kp=Math.min(100,Math.round(k/tK*100)),pp=tP?Math.min(100,Math.round(p/tP*100)):0;
+  let s7=0,n7=0;for(let i=1;i<=7;i++){const v=f3KDay(dkOffset(i));if(v>0){s7+=v;n7++;}}
+  box.innerHTML='<div>'+ring(kp,f3Fmt(k),'of '+f3Fmt(tK),'var(--gold)',128,10)+'<div class="f3-rl">Calories</div></div>'
+   +'<div>'+ring(pp,p+'g','of '+(tP||'—')+'g','var(--green)',128,10)+'<div class="f3-rl">Protein</div></div>';
+  // next eat
+  const type=f3DayType(),plan=F3PLAN[type],done=f3SlotsDone(dk);
+  const ni=plan.findIndex((s,i)=>!done[i]);
+  let nx='';
+  if(k>=tK)nx='✓ <b>Target hit.</b> Anything else today is a bonus.';
+  else if(ni>=0){const s=plan[ni];nx='<b>Next: '+s.t+'</b> ('+s.k+' kcal) · '+f3Fmt(tK-k)+' kcal'+(tP&&p<tP?' and '+(tP-p)+' g protein':'')+' to go.';}
+  else nx='All 6 eats done but <b>'+f3Fmt(tK-k)+' kcal short</b>. Add an add-on: olive oil, peanut butter or a glass of milk.';
+  nx+='<div class="hint" style="margin-top:4px;">Last 7 days: '+(n7?'avg '+f3Fmt(s7/n7)+' kcal · '+n7+'/7 days logged':'nothing logged yet')+'</div>';
+  document.getElementById('f3-next').innerHTML='<div class="f3-next">'+nx+'</div>';
+  // presets
+  let h='';
+  if(S.fuel.mine.length)h+='<div class="f3-grp">Your buttons</div><div class="f3-grid">'+S.fuel.mine.map(x=>
+    '<div style="position:relative;">'+f3Btn(x,null,' mine')+'<span onclick="f3RmMine(\''+x.id+'\')" style="position:absolute;top:4px;right:8px;color:var(--muted);cursor:pointer;font-size:12px;padding:2px;">✕</span></div>').join('')+'</div>';
+  F3P.forEach(g=>{h+='<div class="f3-grp">'+g.g+'</div><div class="f3-grid">'+g.items.map(x=>f3Btn(x)).join('')+'</div>';});
+  document.getElementById('f3-presets').innerHTML=h+'<div class="hint" style="margin-top:7px;">Campus and family-plate numbers are estimates. <span style="color:var(--red);">Gut test</span> = beans and dates bother many IBS stomachs; see how yours reacts.</div>';
+  // log
+  const lg=S.fuel.log[dk]||[];
+  document.getElementById('f3-log').innerHTML=lg.length?lg.map((x,i)=>
+    '<div class="f3-lg"><span>'+f3Esc(x.n)+(x.g?' · '+x.g+' g':'')+'</span><span class="k">'+f3K(x)+' kcal</span><span class="p">'+(x.p||0)+' g</span><span class="x" onclick="fuRmLog('+i+')">✕</span></div>').join('')
+    :'<div class="hint">Nothing logged yet today.</div>';
+  // plan
+  document.getElementById('f3-daytabs').innerHTML='<div class="'+(type==='uni'?'on':'')+'" onclick="f3Day(\'uni\')">🎓 Uni day</div><div class="'+(type==='home'?'on':'')+'" onclick="f3Day(\'home\')">🏠 Home day</div>';
+  document.getElementById('f3-plan').innerHTML=plan.map((s,i)=>
+    '<div class="f3-slot'+(done[i]?' done':'')+'"><div class="f3-slot-h"><div class="f3-slot-n">'+(done[i]?'✓':i+1)+'</div><div class="f3-slot-t">'+s.t+'</div><div class="f3-slot-k">'+s.k+'</div></div>'
+    +'<div class="f3-slot-w">'+s.w+'</div><div class="f3-opts">'+s.o.map(id=>{const x=f3Find(id);return x?'<div class="f3-opt" onclick="f3Log(\''+id+'\','+i+')">'+f3Esc(x.n)+'<em>'+x.k+'</em></div>':'';}).join('')+'</div></div>').join('')
+    +'<div class="hint" style="margin-top:4px;">'+Object.keys(done).length+'/6 eats done · day type switches automatically (uni: Sun, Mon, Wed, Thu and exam week)</div>';
+  // adjust
+  const tr=f3Trend();let a;
+  const adjRecent=S.fuel.adjAt&&(Date.now()-new Date(S.fuel.adjAt))/864e5<14;
+  if(!tr)a='<div class="f3-next">Log a weigh-in every Friday morning. After two weeks this box tells you whether to eat more.</div>';
+  else if(tr.short)a='<div class="f3-next">Latest: <b>'+tr.last.kg+' kg</b>. Need two weigh-ins at least 2 weeks apart to judge the trend.</div>';
+  else{const r=Math.round(tr.rate*100)/100,rs=(r>=0?'+':'')+r.toFixed(2)+' kg/week over '+tr.days+' days';
+    if(adjRecent)a='<div class="f3-next">Trend: <b>'+rs+'</b>. You changed the target on '+new Date(S.fuel.adjAt).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'. Give it 2 weeks before changing again.</div>';
+    else if(tr.rate<0.15)a='<div class="f3-next">Trend: <b>'+rs+'</b>. That\'s too slow for building muscle. <b>Add 200 kcal a day</b>: half a shake more, or olive oil and an extra scoop at lunch.</div><button class="f3-btn go" style="width:100%;margin-bottom:6px;" onclick="f3Apply(200)">Raise target to '+f3Fmt((S.fuel.tgtK||3200)+200)+' kcal</button>';
+    else if(tr.rate>0.6)a='<div class="f3-next">Trend: <b>'+rs+'</b>. Faster than muscle can be built, so some of it is fat. <b>Drop 150 kcal a day.</b></div><button class="f3-btn" style="width:100%;margin-bottom:6px;" onclick="f3Apply(-150)">Lower target to '+f3Fmt((S.fuel.tgtK||3200)-150)+' kcal</button>';
+    else a='<div class="f3-next">Trend: <b>'+rs+'</b>. ✓ On track (goal +0.25 to +0.5 kg a week). Keep the target.</div>';}
+  document.getElementById('f3-adjust').innerHTML=a;
+  const tk=document.getElementById('f3-tk'),tp=document.getElementById('f3-tp');
+  if(tk&&document.activeElement!==tk)tk.value=S.fuel.tgtK||3200;
+  if(tp&&document.activeElement!==tp)tp.value=S.fuel.tgtP||'';
+  if(tp)tp.placeholder=String(protTarget()||120);
+  // recipes
+  document.getElementById('f3-recipes').innerHTML=F3REC.map(r=>'<details class="cbox f3-rec"><summary>'+r.n+(r.tag?'<span class="f3-tag'+(r.tag.indexOf('NEW')===0?' new':'')+'">'+r.tag+'</span>':'')+'<span class="hint">'+r.k+'</span></summary>'
+    +'<div class="cbody"><ul>'+r.i.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="callout tip" style="margin:0 0 8px;">'+r.w+'</div>'
+    +'<div class="f3-opts" style="margin-left:0;">'+r.log.map(([id,l])=>'<div class="f3-opt" onclick="f3Log(\''+id+'\')">'+l+'</div>').join('')+'</div></div></details>').join('');
+  // rules + fear
+  document.getElementById('f3-rules').innerHTML=F3RULES.map(x=>'<div class="f3-rule">'+x+'</div>').join('');
+  let w=0,hu=0;for(let i=0;i<7;i++){const f=S.fuel.fear[dkOffset(i)];if(f){w+=f.w||0;hu+=f.h||0;}}
+  const ft=S.fuel.fear[dk]||{w:0,h:0};
+  document.getElementById('f3-fearstat').innerHTML='<div class="grid2" style="margin-bottom:0;"><div class="stile"><div class="st-lbl">Last 7 days</div><div class="f3-big" style="color:var(--purple);">'+w+' worried</div><div class="st-sub">today '+(ft.w||0)+'</div></div>'
+    +'<div class="stile"><div class="st-lbl">Actually hurt</div><div class="f3-big" style="color:'+(w&&hu/w<0.5?'var(--green)':'var(--text)')+';">'+hu+(w?' · '+Math.round(hu/w*100)+'%':'')+'</div><div class="st-sub">today '+(ft.h||0)+'</div></div></div>';
 }
 
 // ═══════════════════════════════════════════════════
@@ -5931,8 +6278,8 @@ function renderCmd(){
   // ── protein ──
   const tgt=(typeof protTarget==='function')?protTarget():null;
   const pnow=(typeof protToday==='function')?protToday(dk):0;
-  setT('cd-protein',pnow+'g'+(tgt?' / '+tgt+'g':''));
-  setT('cd-proteinsub',tgt?(pnow>=tgt?'✓ target hit':(tgt-pnow)+'g to go'):'log a weigh-in to set the target');
+  setT('cd-protein',pnow+'g');
+  setT('cd-proteinsub',tgt?(pnow>=tgt?'✓ target '+tgt+'g hit':(tgt-pnow)+'g to go · of '+tgt+'g'):'log a weigh-in to set the target');
   const pf=document.getElementById('cd-protfill');if(pf)pf.style.width=(tgt?Math.min(100,Math.round(pnow/tgt*100)):0)+'%';
 
   // ── supplements ──
