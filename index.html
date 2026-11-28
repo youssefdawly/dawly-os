@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- DAWLY OS v21 · FINAL YEAR · Fuel upgraded -->
+<!-- DAWLY OS v22 · FINALS RAMP · exams 13 + 15 Dec -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <title>DAWLY OS — Personal Operating System</title>
@@ -1476,6 +1476,7 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
     <div class="hero-sub fu">Seven calendar months, six working — March belongs entirely to ExoGuard. Voice, then eyes, then knowledge, then light on the real bench. Built because you needed it, not to pitch it.</div>
   </div>
 
+  <div id="tv-paused"></div>
   <div id="tv-verdict"></div>
   <div id="tv-hero"></div>
   <div id="tv-money"></div>
@@ -1891,7 +1892,7 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
       Score each 1–5, one line each. Then set ONE priority per domain for next week.<br><br>
       1. <strong>ExoGuard:</strong> did Monday's deliverable ship? Next Monday's deliverable defined?<br>
       2. <strong>ExoGuard:</strong> did all four blocks happen? Is the phase exit closer?<br>
-      3. <strong>Travis:</strong> did the two protected blocks happen?<br>
+      3. <strong>Travis:</strong> did the two protected blocks happen? (Skip while it is paused.)<br>
       4. <strong>Body:</strong> 3 lifts + 3 tennis + weight trend?<br>
       5. <strong>Sleep:</strong> how many of 7 nights on time?<br>
       6. Read the Wins Ledger out loud. Yes, out loud.<br>
@@ -2205,6 +2206,8 @@ function nav(name,btn){
 }
 
 // ═══════════ SCHEDULES ═══════════
+if(S.travisPaused===undefined){S.travisPaused=true;}
+function tvPauseToggle(){S.travisPaused=!S.travisPaused;sv();try{renderTravis();}catch(e){}try{renderSched();}catch(e){}try{renderCmd();}catch(e){}toast(S.travisPaused?'⏸ Travis paused':'▶️ Travis is back on the schedule');}
 const SCH={
   grind:[
     {t:'8:30 AM',n:'Wake + Fajr',s:'No class. The whole day is yours — do not waste the morning',e:'🌅',c:'prayer',law:2},
@@ -2324,129 +2327,210 @@ const SCH={
     {t:'11:00 PM',n:'Sleep — the real revision',s:'8 hrs. This is where today actually gets stored',e:'🌙',c:'rest',law:5},
   ],
   uniSun:[
-    {t:'6:00 AM',n:'Wake + Fajr',s:'Pray · skincare · dress · fragrance',e:'🌅',c:'prayer',law:2},
-    {t:'6:35 AM',n:'Small breakfast',s:'Eggs or oats. Real lunch is at uni',e:'🍳',c:'rest'},
-    {t:'7:05 AM',n:'BUS',s:'Sleep. That is the job — no course, no phone',e:'🚌',c:'rest'},
-    {t:'8:20 AM',n:'Arrive — 20 min PD skim',s:'Last week notes only. Walk in knowing where you left off',e:'📖',c:'study'},
-    {t:'9:00 AM',n:'PD CLASS — B·304',s:'Professional Dev & Project Planning · Sameh F.S. Eid',e:'🎓',c:'study',law:1},
-    {t:'1:00 PM',n:'Dhuhr + lunch',s:'Eat properly. The big block is next',e:'🕌',c:'prayer'},
-    {t:'1:40 PM',n:'CAMPUS BLOCK — THERMO · 2h 20m',s:'Bus is not until 4. Hardest module, best brain left. Real notes, solve, log every miss',e:'📚',c:'study',law:1},
-    {t:'4:00 PM',n:'BUS home',s:'Done. Nothing more is owed today',e:'🚌',c:'rest'},
-    {t:'5:45 PM',n:'Home · shower · snack',s:'',e:'🚿',c:'rest'},
-    {t:'6:30 PM',n:'Decompress',s:'Shower · eat · lie down. Do NOT go straight to the gym off the bus',e:'🚿',c:'rest'},
-    {t:'7:45 PM',n:'GYM — Chest + Triceps',s:'Bench · incline · flys · pushdown · 2 triceps. You have had 2 hrs to recover',e:'🏋️',c:'gym'},
-    {t:'9:15 PM',n:'Dinner',s:'Protein target — check the Athlete tab',e:'🍚',c:'rest',law:5},
-    {t:'10:00 PM',n:'FREE — FC27 / 2K27',s:'One hour. Locked in, zero guilt',e:'🎮',c:'rest'},
-    {t:'11:00 PM',n:'Daily log + stretch',s:'',e:'📥',c:'rest',law:6},
-    {t:'11:30 PM',n:'Sleep',s:'Monday is academy night — long day, then court',e:'🌙',c:'rest',law:5},
+    {"t": "6:00 AM", "n": "Wake + Fajr", "s": "Pray · skincare · dress · fragrance", "e": "🌅", "c": "prayer", "law": 2},
+    {"t": "6:35 AM", "n": "Small breakfast", "s": "Eggs or oats. Real lunch is at uni", "e": "🍳", "c": "rest"},
+    {"t": "7:05 AM", "n": "BUS", "s": "Sleep. That is the job — no course, no phone", "e": "🚌", "c": "rest"},
+    {"t": "8:20 AM", "n": "Arrive — 20 min PD skim", "s": "Last week notes only", "e": "📖", "c": "study"},
+    {"t": "9:00 AM", "n": "PD CLASS — B·304", "s": "Professional Dev & Project Planning", "e": "🎓", "c": "study", "law": 1},
+    {"t": "1:00 PM", "n": "Dhuhr + lunch", "s": "Eat properly. The CFD block is next", "e": "🕌", "c": "prayer"},
+    {"t": "1:40 PM", "n": "CAMPUS BLOCK — CFD · 2h 20m", "s": "CFD exam is Sun 13 Dec. Past-paper questions, not re-reading. Every miss goes in the wrong-answer log", "e": "📚", "c": "study", "law": 1},
+    {"t": "4:00 PM", "n": "BUS home", "s": "Done. Nothing more is owed today", "e": "🚌", "c": "rest"},
+    {"t": "5:45 PM", "n": "Home · shower · snack", "s": "", "e": "🚿", "c": "rest"},
+    {"t": "6:30 PM", "n": "Decompress", "s": "Shower · eat · lie down. Do NOT go straight to the gym off the bus", "e": "🚿", "c": "rest"},
+    {"t": "7:45 PM", "n": "GYM — Chest + Triceps", "s": "Bench · incline · flys · pushdown · 2 triceps", "e": "🏋️", "c": "gym"},
+    {"t": "9:15 PM", "n": "Dinner", "s": "Protein target — check the Athlete tab", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "10:00 PM", "n": "FREE — FC27 / 2K27", "s": "One hour. Locked in, zero guilt", "e": "🎮", "c": "rest"},
+    {"t": "11:00 PM", "n": "Daily log + stretch", "s": "", "e": "📥", "c": "rest", "law": 6},
+    {"t": "11:30 PM", "n": "Sleep", "s": "Monday is a long day — classes, then court", "e": "🌙", "c": "rest", "law": 5},
   ],
   // FINAL YEAR - MONDAY (Clean Energy all day, home 6:45)
   uniMon:[
-    {t:'6:00 AM',n:'Wake + Fajr',s:'Pray · skincare · dress · fragrance',e:'🌅',c:'prayer',law:2},
-    {t:'6:35 AM',n:'Small breakfast',s:'Long day ahead — do not skip this',e:'🍳',c:'rest'},
-    {t:'7:05 AM',n:'BUS',s:'Sleep. Full contact day coming',e:'🚌',c:'rest'},
-    {t:'9:00 AM',n:'CE LECTURE — B·217',s:'Clean Energy. The trilemma is the spine of every assessment',e:'🎓',c:'study',law:1},
-    {t:'11:00 AM',n:'CE TUTORIAL',s:'Ask the question you are embarrassed to ask. That is what tutorials are for',e:'✍️',c:'study'},
-    {t:'1:00 PM',n:'Dhuhr + lunch',s:'Lab in an hour. Eat properly',e:'🕌',c:'prayer'},
-    {t:'2:00 PM',n:'CE LAB — B·407',s:'',e:'🔬',c:'study'},
-    {t:'5:00 PM',n:'BUS home',s:'Late bus today. Nothing heavy is scheduled tonight',e:'🚌',c:'rest'},
-    {t:'6:45 PM',n:'Home · shower · pre-court meal',s:'Light and early. You play at 8',e:'🍚',c:'rest'},
-    {t:'7:30 PM',n:'Leave + 30-serve ritual',s:'Arrive early. Targets before anyone else starts',e:'⚡',c:'gym'},
-    {t:'8:00 PM',n:'TENNIS ACADEMY',s:'ONE goal for the session. Whatever breaks tonight is Thursday\'s private lesson',e:'🎾',c:'gym',law:1},
-    {t:'10:00 PM',n:'Home · shower · big meal',s:'Log the session — minutes and average HR',e:'🍚',c:'rest',law:5},
-    {t:'11:00 PM',n:'Daily log',s:'Write down the ONE thing that broke tonight',e:'📥',c:'rest',law:6},
-    {t:'11:45 PM',n:'Sleep',s:'7-hr contact day plus court. You earned this one',e:'🌙',c:'rest',law:5},
+    {"t": "6:00 AM", "n": "Wake + Fajr", "s": "Pray · skincare · dress · fragrance", "e": "🌅", "c": "prayer", "law": 2},
+    {"t": "6:35 AM", "n": "Small breakfast", "s": "Long day ahead — do not skip this", "e": "🍳", "c": "rest"},
+    {"t": "7:05 AM", "n": "BUS", "s": "Sleep. Full contact day coming", "e": "🚌", "c": "rest"},
+    {"t": "9:00 AM", "n": "CE LECTURE — B·217", "s": "Clean Energy. 30 Nov: final presentations. 7 Dec: revision class. Exam is Tue 15 Dec — note anything you can't explain yet", "e": "🎓", "c": "study", "law": 1},
+    {"t": "11:00 AM", "n": "CE TUTORIAL", "s": "Bring your hardest past-paper question. That is what tutorials are for", "e": "✍️", "c": "study"},
+    {"t": "1:00 PM", "n": "Dhuhr + lunch", "s": "Lab in an hour. Eat properly", "e": "🕌", "c": "prayer"},
+    {"t": "2:00 PM", "n": "CE LAB — B·407", "s": "", "e": "🔬", "c": "study"},
+    {"t": "5:00 PM", "n": "BUS home", "s": "Rest. Optional: 15 min of CE flashcards from today, then eyes closed", "e": "🚌", "c": "rest"},
+    {"t": "6:45 PM", "n": "Home · shower · pre-court meal", "s": "Light and early. You play at 8", "e": "🍚", "c": "rest"},
+    {"t": "7:30 PM", "n": "Leave + 30-serve ritual", "s": "Arrive early. Targets before anyone else starts", "e": "⚡", "c": "gym"},
+    {"t": "8:00 PM", "n": "TENNIS ACADEMY", "s": "ONE goal for the session. Whatever breaks tonight is Friday's private lesson", "e": "🎾", "c": "gym", "law": 1},
+    {"t": "10:00 PM", "n": "Home · shower · big meal", "s": "Log the session — minutes and average HR", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "11:00 PM", "n": "Daily log", "s": "Write down the ONE thing that broke tonight", "e": "📥", "c": "rest", "law": 6},
+    {"t": "11:45 PM", "n": "Sleep", "s": "Contact day plus court. You earned this one", "e": "🌙", "c": "rest", "law": 5},
   ],
   // FINAL YEAR - TUESDAY (NO CLASS, best day)
   deskTue:[
-    {t:'7:30 AM',n:'Wake — small lie-in',s:'Earned. Still pray Fajr on time',e:'🌅',c:'rest',law:2},
-    {t:'8:00 AM',n:'Real breakfast',s:'No bus today. Eggs, oats, honey, banana',e:'🍳',c:'rest'},
-    {t:'8:45 AM',n:'EXOGUARD — 2h 15m',s:'Best brain of the week on your number one priority. Hardest task first, phone in another room',e:'🦾',c:'study',law:1},
-    {t:'11:00 AM',n:'Break — walk, coffee',s:'Away from the screen. 30 min',e:'☕',c:'rest'},
-    {t:'11:30 AM',n:'THERMO DEEP PASS — 2h',s:'Sun + Mon material. Real notes, solve questions, wrong-answer log',e:'📚',c:'study',law:3},
-    {t:'1:30 PM',n:'Dhuhr + lunch',s:'',e:'🕌',c:'prayer'},
-    {t:'2:30 PM',n:'TRAVIS — 1h 30m',s:'Free, no hardware needed. Phase 0 then the knowledge layer. Protected time — this is the money one',e:'🤖',c:'study'},
-    {t:'4:00 PM',n:'Free block',s:'Friends, family, nothing. Unstructured on purpose',e:'🌳',c:'rest'},
-    {t:'5:00 PM',n:'GYM — LEGS',s:'Unrushed. Three clear days before Saturday academy — the only slot that works',e:'🏋️',c:'gym',law:4},
-    {t:'6:45 PM',n:'Dinner',s:'Leg day needs food. Eat properly',e:'🍚',c:'rest',law:5},
-    {t:'7:30 PM',n:'CLEAN ENERGY — 1h 30m',s:'Deep pass. Breadth and argument, not derivation',e:'📚',c:'study'},
-    {t:'9:00 PM',n:'FREE — FC27 / 2K27',s:'90 min. Longest block of the week, and no early wake tomorrow either',e:'🎮',c:'rest'},
-    {t:'10:30 PM',n:'Daily log + stretch',s:'',e:'📥',c:'rest',law:6},
-    {t:'11:15 PM',n:'Sleep',s:'Wednesday is the 5-hour campus block. Arrive sharp',e:'🌙',c:'rest',law:5},
+    {"t": "7:30 AM", "n": "Wake — small lie-in", "s": "Earned. Still pray Fajr on time", "e": "🌅", "c": "rest", "law": 2},
+    {"t": "8:00 AM", "n": "Real breakfast", "s": "No bus today. Eggs, oats, honey, banana", "e": "🍳", "c": "rest"},
+    {"t": "8:45 AM", "n": "CFD — 2h 15m", "s": "Best brain of the week on the first exam (Sun 13 Dec). Past-paper questions under time, then the wrong-answer log", "e": "📚", "c": "study", "law": 1},
+    {"t": "11:00 AM", "n": "Break — walk, coffee", "s": "Away from the screen. 30 min", "e": "☕", "c": "rest"},
+    {"t": "11:30 AM", "n": "CLEAN ENERGY — 2h", "s": "Exam is Tue 15 Dec. Each topic: explain the argument in your own words, then past questions", "e": "📚", "c": "study", "law": 3},
+    {"t": "1:30 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
+    {"t": "2:30 PM", "n": "EXOGUARD — small tasks · 1h", "s": "Only the small tasks on the list. Big build work waits until after exams", "e": "🦾", "c": "study"},
+    {"t": "3:30 PM", "n": "Free block", "s": "Friends, family, nothing. Unstructured on purpose", "e": "🌳", "c": "rest"},
+    {"t": "5:00 PM", "n": "GYM — LEGS", "s": "Unrushed. Three clear days before Saturday academy", "e": "🏋️", "c": "gym", "law": 4},
+    {"t": "6:45 PM", "n": "Dinner", "s": "Leg day needs food. Eat properly", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "7:30 PM", "n": "CFD — questions · 1h 15m", "s": "Redo this morning's misses without looking. Then two new questions", "e": "📚", "c": "study"},
+    {"t": "8:45 PM", "n": "FREE — FC27 / 2K27", "s": "Longest free block of the week", "e": "🎮", "c": "rest"},
+    {"t": "10:30 PM", "n": "Daily log + stretch", "s": "", "e": "📥", "c": "rest", "law": 6},
+    {"t": "11:15 PM", "n": "Sleep", "s": "Wednesday is the 5-hour campus block. Arrive sharp", "e": "🌙", "c": "rest", "law": 5},
   ],
   // FINAL YEAR - WEDNESDAY (5h campus block, then CT lecture)
   uniWed:[
-    {t:'6:00 AM',n:'Wake + Fajr',s:'Pray · skincare · dress · fragrance',e:'🌅',c:'prayer',law:2},
-    {t:'6:35 AM',n:'Small breakfast',s:'Pack a real lunch — you are there until 5',e:'🍳',c:'rest'},
-    {t:'7:05 AM',n:'BUS',s:'Sleep. Biggest work block of the week is coming',e:'🚌',c:'rest'},
-    {t:'8:20 AM',n:'Arrive — coffee, settle',s:'Library or an empty room. Find your spot and keep it',e:'☕',c:'rest'},
-    {t:'8:45 AM',n:'THERMO PRE-READ — 1h',s:'Lecture is at 2 PM today. Walk in already knowing the words',e:'📖',c:'study',law:1},
-    {t:'9:45 AM',n:'EXOGUARD — 2h',s:'Campus hours, laptop work — drawings, DCRs, report sections. The bench work waits for home',e:'🦾',c:'study'},
-    {t:'12:00 PM',n:'Dhuhr + lunch',s:'',e:'🕌',c:'prayer'},
-    {t:'12:45 PM',n:'CLEAN ENERGY — 1h',s:'Reading and argument. Light enough for a full stomach',e:'📚',c:'study'},
-    {t:'2:00 PM',n:'CT LECTURE — B·211',s:'Computational Thermo-fluids. You pre-read this at 8:45 — it will land differently',e:'🎓',c:'study',law:1},
-    {t:'5:00 PM',n:'BUS home',s:'Four hours of real work already done today',e:'🚌',c:'rest'},
-    {t:'6:45 PM',n:'Home · shower · eat',s:'',e:'🚿',c:'rest'},
-    {t:'7:30 PM',n:'Decompress',s:'Shower · eat · sit down. 11-hour day — you are not going straight to the gym',e:'🚿',c:'rest'},
-    {t:'8:15 PM',n:'GYM — Back + Biceps',s:'Lat pulldown · single-arm row · lower back · mid-back + biceps superset',e:'🏋️',c:'gym'},
-    {t:'9:30 PM',n:'Dinner',s:'',e:'🍚',c:'rest',law:5},
-    {t:'10:15 PM',n:'CT same-day skim — 25 min',s:'Today\'s lecture while warm. Short version only',e:'📖',c:'study'},
-    {t:'10:50 PM',n:'FREE — FC27 / 2K27',s:'40 min',e:'🎮',c:'rest'},
-    {t:'11:35 PM',n:'Daily log',s:'',e:'📥',c:'rest',law:6},
-    {t:'11:55 PM',n:'Sleep',s:'',e:'🌙',c:'rest',law:5},
+    {"t": "6:00 AM", "n": "Wake + Fajr", "s": "Pray · skincare · dress · fragrance", "e": "🌅", "c": "prayer", "law": 2},
+    {"t": "6:35 AM", "n": "Small breakfast", "s": "Pack a real lunch — you are there until 5", "e": "🍳", "c": "rest"},
+    {"t": "7:05 AM", "n": "BUS", "s": "Sleep. Biggest work block of the week is coming", "e": "🚌", "c": "rest"},
+    {"t": "8:20 AM", "n": "Arrive — coffee, settle", "s": "Library or an empty room. Find your spot and keep it", "e": "☕", "c": "rest"},
+    {"t": "8:45 AM", "n": "CFD PRE-READ — 1h", "s": "Lecture is at 2 PM today. Walk in already knowing the words", "e": "📖", "c": "study", "law": 1},
+    {"t": "9:45 AM", "n": "CLEAN ENERGY — 1h 15m", "s": "Past questions on one topic. Write answers, don't just read them", "e": "📚", "c": "study"},
+    {"t": "11:00 AM", "n": "EXOGUARD — small tasks · 45m", "s": "Laptop work only: drawings, documents, emails about parts", "e": "🦾", "c": "study"},
+    {"t": "12:00 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
+    {"t": "12:45 PM", "n": "CLEAN ENERGY — 1h", "s": "Reading and argument. Light enough for a full stomach", "e": "📚", "c": "study"},
+    {"t": "2:00 PM", "n": "CT LECTURE — B·211", "s": "CFD (Computational Thermo-fluids). You pre-read this at 8:45", "e": "🎓", "c": "study", "law": 1},
+    {"t": "5:00 PM", "n": "BUS home", "s": "Four hours of real work already done today", "e": "🚌", "c": "rest"},
+    {"t": "6:45 PM", "n": "Home · shower · eat", "s": "", "e": "🚿", "c": "rest"},
+    {"t": "7:30 PM", "n": "Decompress", "s": "11-hour day — you are not going straight to the gym", "e": "🚿", "c": "rest"},
+    {"t": "8:15 PM", "n": "GYM — Back + Biceps", "s": "Lat pulldown · single-arm row · lower back · mid-back + biceps superset", "e": "🏋️", "c": "gym"},
+    {"t": "9:30 PM", "n": "Dinner", "s": "", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "10:15 PM", "n": "CFD same-day skim — 25 min", "s": "Today's lecture while warm. Short version only", "e": "📖", "c": "study"},
+    {"t": "10:50 PM", "n": "FREE — FC27 / 2K27", "s": "40 min", "e": "🎮", "c": "rest"},
+    {"t": "11:35 PM", "n": "Daily log", "s": "", "e": "📥", "c": "rest", "law": 6},
+    {"t": "11:55 PM", "n": "Sleep", "s": "", "e": "🌙", "c": "rest", "law": 5},
   ],
   // FINAL YEAR - THURSDAY (CT lab + 3h campus block)
   uniThu:[
-    {t:'6:00 AM',n:'Wake + Fajr',s:'Pray · skincare · dress · fragrance',e:'🌅',c:'prayer',law:2},
-    {t:'6:35 AM',n:'Small breakfast',s:'',e:'🍳',c:'rest'},
-    {t:'7:05 AM',n:'BUS',s:'Sleep',e:'🚌',c:'rest'},
-    {t:'9:00 AM',n:'CT LAB — B·406',s:'CFD. Write down every setting you did not understand — that list is your study plan',e:'🔬',c:'study',law:1},
-    {t:'1:00 PM',n:'Dhuhr + lunch',s:'',e:'🕌',c:'prayer'},
-    {t:'1:40 PM',n:'CAMPUS BLOCK — EXOGUARD · 1h 20m',s:'Drawings and documentation. You are on campus until 4 anyway',e:'🦾',c:'study'},
-    {t:'3:00 PM',n:'CAMPUS BLOCK — PD coursework · 1h',s:'The deadline nobody reminds you about. Chip at it every Thursday',e:'📝',c:'study',law:1},
-    {t:'4:00 PM',n:'BUS home',s:'',e:'🚌',c:'rest'},
-    {t:'5:45 PM',n:'Home · shower · snack',s:'',e:'🚿',c:'rest'},
-    {t:'6:00 PM',n:'Pre-court meal — early',s:'You play at 8. Nothing heavy after this',e:'🍚',c:'rest'},
-    {t:'7:30 PM',n:'Leave + 30-serve ritual',s:'Bring Monday\'s broken shot. That is the whole session',e:'⚡',c:'gym'},
-    {t:'8:00 PM',n:'PRIVATE LESSON (Untouchable)',s:'Fix what broke on Monday. Saturday is where you test it',e:'🎾',c:'gym',law:1},
-    {t:'9:30 PM',n:'Home · shower · meal',s:'Log the session — minutes and average HR',e:'🍚',c:'rest',law:5},
-    {t:'10:30 PM',n:'FREE — FC27 / 2K27',s:'One hour. Weekend starts tomorrow',e:'🎮',c:'rest'},
-    {t:'11:30 PM',n:'Daily log + stretch',s:'',e:'📥',c:'rest',law:6},
-    {t:'11:55 PM',n:'Sleep',s:'',e:'🌙',c:'rest',law:5},
+    {"t": "6:00 AM", "n": "Wake + Fajr", "s": "Pray · skincare · dress · fragrance", "e": "🌅", "c": "prayer", "law": 2},
+    {"t": "6:35 AM", "n": "Small breakfast", "s": "", "e": "🍳", "c": "rest"},
+    {"t": "7:05 AM", "n": "BUS", "s": "Sleep", "e": "🚌", "c": "rest"},
+    {"t": "9:00 AM", "n": "CT LAB — B·406", "s": "CFD. Write down every setting you did not understand — that list is your revision plan", "e": "🔬", "c": "study", "law": 1},
+    {"t": "1:00 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
+    {"t": "1:40 PM", "n": "CAMPUS BLOCK — CFD · 1h 20m", "s": "Write up the lab while it is fresh, then 2 past-paper questions on the same topic", "e": "📚", "c": "study", "law": 1},
+    {"t": "3:00 PM", "n": "CAMPUS BLOCK — CLEAN ENERGY · 1h", "s": "One topic, past questions. Your last work of the day", "e": "📚", "c": "study"},
+    {"t": "4:00 PM", "n": "BUS home", "s": "Sleep. You will be tired and that is fine", "e": "🚌", "c": "rest"},
+    {"t": "5:45 PM", "n": "Home · shower · snack", "s": "", "e": "🚿", "c": "rest"},
+    {"t": "6:30 PM", "n": "REST — evening off", "s": "No court, no gym. The private lesson is on Friday now. Lie down, family, nothing", "e": "🛋️", "c": "rest", "law": 5},
+    {"t": "7:30 PM", "n": "Dinner", "s": "", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "8:30 PM", "n": "LIGHT REVIEW — 30 min", "s": "Flashcards or the formula sheet only. Nothing new, nothing hard", "e": "📖", "c": "study"},
+    {"t": "9:00 PM", "n": "FREE — FC27 / 2K27", "s": "Weekend starts tomorrow", "e": "🎮", "c": "rest"},
+    {"t": "10:30 PM", "n": "Daily log + stretch", "s": "", "e": "📥", "c": "rest", "law": 6},
+    {"t": "11:00 PM", "n": "Sleep — early", "s": "You come home tired on Thursdays. This is the fix", "e": "🌙", "c": "rest", "law": 5},
+  ],
+  examEve:[
+    {"t": "8:30 AM", "n": "Wake + breakfast", "s": "Normal hours. Do not invent a new sleep schedule now", "e": "🌅", "c": "rest", "law": 2},
+    {"t": "9:30 AM", "n": "CFD — LAST TIMED PAPER · 2h", "s": "Full paper under exam conditions", "e": "📚", "c": "study", "law": 1},
+    {"t": "11:30 AM", "n": "Break — walk outside", "s": "30 min, off the screen", "e": "☕", "c": "rest"},
+    {"t": "12:00 PM", "n": "Mark it + wrong-answer log · 1h", "s": "Every miss, with WHY", "e": "✍️", "c": "study", "law": 3},
+    {"t": "1:00 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
+    {"t": "2:00 PM", "n": "YOUR MISTAKES ONLY · 1h 30m", "s": "The wrong-answer log and the formula sheet. Nothing new goes in today", "e": "🧠", "c": "study", "law": 1},
+    {"t": "3:30 PM", "n": "Break", "s": "", "e": "🌳", "c": "rest"},
+    {"t": "4:30 PM", "n": "Walk or light stretch", "s": "No gym, no court. Academy is skipped tonight", "e": "🚶", "c": "rest"},
+    {"t": "5:30 PM", "n": "Light recall — 45 min", "s": "Formula sheet, out loud", "e": "📖", "c": "study"},
+    {"t": "6:30 PM", "n": "Dinner", "s": "Familiar food. Nothing new for your stomach tonight", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "7:15 PM", "n": "HARD STOP + pack the bag", "s": "ID, calculator, pens, water, snack. Check the bus time for tomorrow", "e": "🎒", "c": "rest"},
+    {"t": "7:30 PM", "n": "FREE — easy evening", "s": "Family, a film. Screens off by 10", "e": "🎮", "c": "rest"},
+    {"t": "10:00 PM", "n": "Daily log", "s": "", "e": "📥", "c": "rest", "law": 6},
+    {"t": "10:30 PM", "n": "Sleep — the last revision", "s": "Memory consolidates in deep sleep. This is not optional tonight", "e": "🌙", "c": "rest", "law": 5},
+  ],
+  examCFD:[
+    {"t": "7:30 AM", "n": "Wake + breakfast", "s": "Pray. Real breakfast", "e": "🌅", "c": "rest", "law": 2},
+    {"t": "8:30 AM", "n": "Formula sheet — 45 min only", "s": "Look, don't learn. Nothing new today", "e": "📖", "c": "study"},
+    {"t": "9:30 AM", "n": "Get ready", "s": "Bag check: ID, calculator, pens, water, snack", "e": "🎒", "c": "rest"},
+    {"t": "10:00 AM", "n": "Early lunch", "s": "The exam runs 1–3 PM. Familiar food, nothing heavy or spicy", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "10:30 AM", "n": "BUS", "s": "Music or eyes closed. No notes on the bus", "e": "🚌", "c": "rest"},
+    {"t": "12:00 PM", "n": "Arrive — walk, water, breathe", "s": "No cramming outside the hall. If nerves hit: feet on the floor, in 4, out 6", "e": "🫁", "c": "rest"},
+    {"t": "1:00 PM", "n": "CFD EXAM · 1–3 PM", "s": "Read every question first. Start with the one you know best", "e": "📝", "c": "study", "law": 1},
+    {"t": "3:00 PM", "n": "Done — no post-mortem", "s": "Don't compare answers. It changes nothing and costs you tonight", "e": "✅", "c": "rest"},
+    {"t": "3:30 PM", "n": "BUS home", "s": "Rest", "e": "🚌", "c": "rest"},
+    {"t": "5:00 PM", "n": "Home · shower · eat", "s": "", "e": "🚿", "c": "rest"},
+    {"t": "6:30 PM", "n": "GYM — light, 45 min", "s": "Exam week: light weights, no PRs. Clears the head", "e": "🏋️", "c": "gym"},
+    {"t": "7:30 PM", "n": "Dinner", "s": "", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "8:15 PM", "n": "CLEAN ENERGY — light pass · 1h", "s": "Switch modules. Your summaries and the big arguments only", "e": "📚", "c": "study"},
+    {"t": "9:15 PM", "n": "FREE", "s": "", "e": "🎮", "c": "rest"},
+    {"t": "10:45 PM", "n": "Daily log", "s": "", "e": "📥", "c": "rest", "law": 6},
+    {"t": "11:15 PM", "n": "Sleep", "s": "", "e": "🌙", "c": "rest", "law": 5},
+  ],
+  ceDay:[
+    {"t": "8:00 AM", "n": "Wake + breakfast", "s": "No classes, no academy today", "e": "🌅", "c": "rest", "law": 2},
+    {"t": "9:00 AM", "n": "CE — TIMED PAST PAPER · 2h", "s": "Exam conditions. Timer on, no notes", "e": "📚", "c": "study", "law": 1},
+    {"t": "11:00 AM", "n": "Break — walk outside", "s": "30 min", "e": "☕", "c": "rest"},
+    {"t": "11:30 AM", "n": "Mark it + log every miss · 1h", "s": "", "e": "✍️", "c": "study", "law": 3},
+    {"t": "12:30 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
+    {"t": "1:30 PM", "n": "THE BIG ARGUMENTS · 1h 30m", "s": "The trilemma, and each technology's trade-offs. Explain each one out loud in 2 minutes", "e": "🧠", "c": "study", "law": 1},
+    {"t": "3:00 PM", "n": "Break — off the screen", "s": "", "e": "🌳", "c": "rest"},
+    {"t": "4:00 PM", "n": "CE — your mistakes only · 1h", "s": "The wrong-answer log. Nothing new", "e": "📖", "c": "study"},
+    {"t": "5:00 PM", "n": "Free", "s": "Academy is off tonight", "e": "🌳", "c": "rest"},
+    {"t": "6:30 PM", "n": "Dinner", "s": "", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "7:15 PM", "n": "Light recall — 30 min", "s": "Summary sheet, out loud", "e": "📖", "c": "study"},
+    {"t": "7:45 PM", "n": "HARD STOP + pack the bag", "s": "ID, calculator, pens, water, snack", "e": "🎒", "c": "rest"},
+    {"t": "8:00 PM", "n": "FREE — easy evening", "s": "Screens off by 10:15", "e": "🎮", "c": "rest"},
+    {"t": "10:15 PM", "n": "Daily log", "s": "", "e": "📥", "c": "rest", "law": 6},
+    {"t": "10:45 PM", "n": "Sleep", "s": "Last exam tomorrow", "e": "🌙", "c": "rest", "law": 5},
+  ],
+  examCE:[
+    {"t": "7:30 AM", "n": "Wake + breakfast", "s": "Pray. Real breakfast", "e": "🌅", "c": "rest", "law": 2},
+    {"t": "8:30 AM", "n": "Summary sheet — 45 min only", "s": "Look, don't learn. Nothing new today", "e": "📖", "c": "study"},
+    {"t": "9:30 AM", "n": "Get ready", "s": "Bag check: ID, calculator, pens, water, snack", "e": "🎒", "c": "rest"},
+    {"t": "10:00 AM", "n": "Early lunch", "s": "The exam runs 1–3 PM. Familiar food, nothing heavy or spicy", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "10:30 AM", "n": "BUS", "s": "Music or eyes closed", "e": "🚌", "c": "rest"},
+    {"t": "12:00 PM", "n": "Arrive — walk, water, breathe", "s": "Feet on the floor, in 4, out 6", "e": "🫁", "c": "rest"},
+    {"t": "1:00 PM", "n": "CLEAN ENERGY EXAM · 1–3 PM", "s": "Plan each long answer for 2 minutes before writing it", "e": "📝", "c": "study", "law": 1},
+    {"t": "3:00 PM", "n": "EXAMS DONE", "s": "Whatever happened, the semester is finished. Log a win", "e": "🏆", "c": "rest"},
+    {"t": "3:30 PM", "n": "BUS home", "s": "", "e": "🚌", "c": "rest"},
+    {"t": "5:00 PM", "n": "Home · shower · eat", "s": "", "e": "🚿", "c": "rest"},
+    {"t": "6:30 PM", "n": "GYM — light legs, optional", "s": "Only if you feel like it", "e": "🏋️", "c": "gym"},
+    {"t": "8:00 PM", "n": "Celebrate", "s": "Family, food, FC27. Zero guilt", "e": "🎉", "c": "rest"},
+    {"t": "11:00 PM", "n": "Daily log", "s": "", "e": "📥", "c": "rest", "law": 6},
+    {"t": "11:45 PM", "n": "Sleep", "s": "Two days off start tomorrow", "e": "🌙", "c": "rest", "law": 5},
+  ],
+  offDay:[
+    {"t": "9:30 AM", "n": "Wake naturally", "s": "No alarm", "e": "🌅", "c": "rest"},
+    {"t": "10:00 AM", "n": "Breakfast", "s": "Unhurried", "e": "🍳", "c": "rest"},
+    {"t": "11:00 AM", "n": "OFF — recovery day", "s": "Exams are done. Family, friends, sleep, Barça. Full throttle starts Friday 18 Dec", "e": "🧖", "c": "rest"},
+    {"t": "1:00 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
+    {"t": "5:00 PM", "n": "Gym — optional, light", "s": "Only if your body wants it", "e": "🏋️", "c": "gym"},
+    {"t": "7:30 PM", "n": "Dinner", "s": "", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "8:30 PM", "n": "FREE — no cap", "s": "", "e": "🎮", "c": "rest"},
+    {"t": "11:30 PM", "n": "Daily log", "s": "", "e": "📥", "c": "rest", "law": 6},
+    {"t": "12:00 AM", "n": "Sleep", "s": "", "e": "🌙", "c": "rest", "law": 5},
   ],
   // FINAL YEAR - SATURDAY (ExoGuard morning + academy)
   buildSat:[
-    {t:'9:00 AM',n:'Wake naturally',s:'No alarm. You are owed this',e:'🌅',c:'rest'},
-    {t:'9:30 AM',n:'Breakfast',s:'Unhurried',e:'🍳',c:'rest'},
-    {t:'10:00 AM',n:'EXOGUARD BUILD — 2h 30m',s:'Not a course — the actual project. Hardest task first, phone in another room',e:'🦾',c:'study',law:1},
-    {t:'12:30 PM',n:'Dhuhr + lunch',s:'',e:'🕌',c:'prayer'},
-    {t:'1:30 PM',n:'THERMO DEEP PASS — 1h 30m',s:'Wednesday + Thursday material. Solve questions, log every miss',e:'📚',c:'study',law:3},
-    {t:'3:00 PM',n:'TRAVIS — 1h 30m',s:'Second protected block. Free work only — nothing here needs money',e:'🤖',c:'study'},
-    {t:'4:30 PM',n:'Recharge',s:'Off the screen before court. Do not train tired on purpose',e:'🌳',c:'rest'},
-    {t:'5:00 PM',n:'Pre-tennis meal',s:'Eat now — you play at 7:30',e:'🍚',c:'rest'},
-    {t:'6:30 PM',n:'Leave + 30-serve ritual',s:'Arrive early. 30 serves with targets before anyone else starts',e:'⚡',c:'gym'},
-    {t:'7:30 PM',n:'TENNIS ACADEMY',s:'ONE goal for the session. Between points: turn, breathe, next',e:'🎾',c:'gym',law:1},
-    {t:'9:45 PM',n:'Home · shower',s:'',e:'🚿',c:'rest'},
-    {t:'10:15 PM',n:'Big meal',s:'Log the session in the Athlete tab — minutes and average HR',e:'🍚',c:'rest',law:5},
-    {t:'11:00 PM',n:'Daily log',s:'',e:'📥',c:'rest',law:6},
-    {t:'11:45 PM',n:'Sleep — long one',s:'Sunday is a 6 AM wake. This is the sleep that pays for it',e:'🌙',c:'rest',law:5},
+    {"t": "9:00 AM", "n": "Wake naturally", "s": "No alarm. You are owed this", "e": "🌅", "c": "rest"},
+    {"t": "9:30 AM", "n": "Breakfast", "s": "Unhurried", "e": "🍳", "c": "rest"},
+    {"t": "10:00 AM", "n": "CFD — TIMED PAST PAPER · 2h", "s": "Exam conditions: timer on, phone in another room, no notes", "e": "📚", "c": "study", "law": 1},
+    {"t": "12:00 PM", "n": "Mark it — log every miss", "s": "30 min. Each wrong answer goes in the log with WHY", "e": "✍️", "c": "study", "law": 3},
+    {"t": "12:30 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
+    {"t": "1:30 PM", "n": "CLEAN ENERGY — 1h 30m", "s": "Past questions. Write the answers out in full", "e": "📚", "c": "study"},
+    {"t": "3:00 PM", "n": "EXOGUARD — small tasks · 1h", "s": "The small list only", "e": "🦾", "c": "study"},
+    {"t": "4:00 PM", "n": "Recharge", "s": "Off the screen before court. Do not train tired on purpose", "e": "🌳", "c": "rest"},
+    {"t": "5:00 PM", "n": "Pre-tennis meal", "s": "Eat now — you play at 7:30", "e": "🍚", "c": "rest"},
+    {"t": "6:30 PM", "n": "Leave + 30-serve ritual", "s": "Arrive early. 30 serves with targets", "e": "⚡", "c": "gym"},
+    {"t": "7:30 PM", "n": "TENNIS ACADEMY", "s": "ONE goal for the session. Between points: turn, breathe, next", "e": "🎾", "c": "gym", "law": 1},
+    {"t": "9:45 PM", "n": "Home · shower", "s": "", "e": "🚿", "c": "rest"},
+    {"t": "10:15 PM", "n": "Big meal", "s": "Log the session in the Athlete tab — minutes and average HR", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "11:00 PM", "n": "Daily log", "s": "", "e": "📥", "c": "rest", "law": 6},
+    {"t": "11:45 PM", "n": "Sleep — long one", "s": "Sunday is a 6 AM wake", "e": "🌙", "c": "rest", "law": 5},
   ],
   // FINAL YEAR - FRIDAY (recovery + private tennis 9 PM)
   preRest:[
-    {t:'9:00 AM',n:'Wake naturally',s:'No alarm. Recovery is a training session',e:'🌅',c:'rest'},
-    {t:'9:30 AM',n:'Breakfast',s:'Unhurried',e:'🍳',c:'rest'},
-    {t:'10:00 AM',n:'WEEKLY REVIEW — 20 min',s:'Score the week, set next week ExoGuard deliverable, read the Wins Ledger',e:'📅',c:'rest',law:6},
-    {t:'10:20 AM',n:'Weigh-in',s:'Log it. Trend, not noise',e:'⚖️',c:'rest'},
-    {t:'10:45 AM',n:'GYM — Shoulders + Arms',s:'Light session on a free morning. Fourth and last lift of the week',e:'🏋️',c:'gym'},
-    {t:'12:00 PM',n:'Jummah',s:'',e:'🕌',c:'prayer'},
-    {t:'1:00 PM',n:'Lunch with family',s:'Be present. Phone away',e:'🍽️',c:'rest'},
-    {t:'2:00 PM',n:'RECOVERY MODE',s:'Sauna · jacuzzi · Barça · family · ZERO GUILT. This day is why the other six work',e:'🧖',c:'rest'},
-    {t:'3:00 PM',n:'CLEAN ENERGY CATCH-UP — 1h 30m',s:'TEMPORARY. Only until you are level on CE — then this block deletes itself and Friday goes back to untouched',e:'⏳',c:'study'},
-    {t:'4:30 PM',n:'Back to recovery',s:'Rest of the day is yours again',e:'🧖',c:'rest'},
-    {t:'7:00 PM',n:'Dinner with family',s:'No court tonight. Private moved to Thursday',e:'🍽️',c:'rest',law:5},
-    {t:'8:30 PM',n:'FREE — the long one',s:'FC27, 2K27, friends, film. No cap tonight',e:'🎮',c:'rest'},
-    {t:'11:00 PM',n:'Daily log + stretch',s:'Academy tomorrow evening — legs up the wall',e:'📥',c:'rest',law:6},
-    {t:'11:45 PM',n:'Sleep',s:'',e:'🌙',c:'rest',law:5},
+    {"t": "9:00 AM", "n": "Wake naturally", "s": "No alarm. Recovery is a training session", "e": "🌅", "c": "rest"},
+    {"t": "9:30 AM", "n": "Breakfast", "s": "Unhurried", "e": "🍳", "c": "rest"},
+    {"t": "10:00 AM", "n": "WEEKLY REVIEW — 20 min", "s": "Score the week, read the Wins Ledger", "e": "📅", "c": "rest", "law": 6},
+    {"t": "10:20 AM", "n": "Weigh-in", "s": "Log it in Athlete → Fuel. Trend, not noise", "e": "⚖️", "c": "rest"},
+    {"t": "10:45 AM", "n": "GYM — Shoulders + Arms", "s": "Light session on a free morning", "e": "🏋️", "c": "gym"},
+    {"t": "12:00 PM", "n": "Jummah", "s": "", "e": "🕌", "c": "prayer"},
+    {"t": "1:00 PM", "n": "Lunch with family", "s": "Be present. Phone away", "e": "🍽️", "c": "rest"},
+    {"t": "2:00 PM", "n": "RECOVERY MODE", "s": "Sauna · jacuzzi · Barça · family · zero guilt", "e": "🧖", "c": "rest"},
+    {"t": "3:00 PM", "n": "CFD — PAST PAPER · 1h 30m", "s": "Until exams only. After 15 Dec this block disappears and Friday is rest again", "e": "📚", "c": "study", "ramp": 1},
+    {"t": "4:30 PM", "n": "Back to recovery", "s": "", "e": "🧖", "c": "rest", "ramp": 1},
+    {"t": "7:00 PM", "n": "Pre-court meal — early", "s": "Light and familiar. You play at 9", "e": "🍚", "c": "rest"},
+    {"t": "8:15 PM", "n": "Leave + 30-serve ritual", "s": "Bring Monday's broken shot. That is the whole session", "e": "⚡", "c": "gym"},
+    {"t": "9:00 PM", "n": "PRIVATE LESSON (Untouchable)", "s": "Fix what broke on Monday. Technique only — academy is tomorrow", "e": "🎾", "c": "gym", "law": 1},
+    {"t": "10:15 PM", "n": "Home · shower · meal", "s": "Log the session — minutes and average HR", "e": "🍚", "c": "rest", "law": 5},
+    {"t": "11:00 PM", "n": "Daily log + stretch", "s": "Academy tomorrow evening — legs up the wall", "e": "📥", "c": "rest", "law": 6},
+    {"t": "11:45 PM", "n": "Sleep", "s": "", "e": "🌙", "c": "rest", "law": 5},
   ]
 };
 // ══════════ PRE-SEASON BRIDGE · 10 → 19 Sep 2026 ══════════
@@ -2521,8 +2605,10 @@ function buildPre(k){
   a.push({t:d.bed,n:'Sleep — ramp target',s:'This is the whole point of the 10 days: arrive at 20 Sep already adapted',e:'🌙',c:'rest',law:5});
   return a;
 }
+const EXAM_DAYS={'2026-12-12':'examEve','2026-12-13':'examCFD','2026-12-14':'ceDay','2026-12-15':'examCE','2026-12-16':'offDay','2026-12-17':'offDay'};
 function getAuto(){
   const n=new Date();const d=n.getDay();const s=getSeason();
+  {const k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');if(EXAM_DAYS[k])return EXAM_DAYS[k];}
   if(s==='PRE-SEASON'){
     const k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
     if(PRE_DAYS[k])return'pre:'+k;
@@ -2547,6 +2633,8 @@ function getSch(){
   // the Clean Energy catch-up is temporary — it removes itself once level
   if(typeof ceCaughtUp==='function'&&ceCaughtUp())
     out=out.filter(x=>!/CLEAN ENERGY CATCH-UP/.test(x.n)&&!/Back to recovery/.test(x.n));
+  if(new Date()>=new Date('2026-12-16'))out=out.filter(x=>!x.ramp);
+  if(S.travisPaused)out=out.map(x=>/^TRAVIS/.test(x.n)?Object.assign({},x,{n:'OPEN BLOCK',s:'Travis is paused. Use it for ExoGuard or rest. Resume Travis from its tab',e:'🌳',c:'rest',law:undefined}):x);
   // a Barça match is a real block in the day, not just a note on Command
   try{
     const m=(typeof matchOn==='function')?matchOn(DKEY()):null;
@@ -2587,14 +2675,19 @@ function _getSchRaw(){
 function getDirective(){
   const type=S.dt==='auto'?getAuto():S.dt;
   const msgs={
-    uniSun:"Prof Dev 9–1, then the track at 2:15. Real work starts at 9 PM — 75 min of ExoGuard and the same-day skim. That's the whole day.",
-    uniMon:"The 9-to-5. Lecture, tutorial, lab, then straight from the bus to the court. Kit packed this morning. Eat on the 5 PM bus. Bed midnight — tomorrow you sleep in.",
-    deskTue:"Your best day. 2¾ hrs of ExoGuard on a fresh brain, gym, 3 hrs of real studying. The private moved to Friday, so tonight you get a second ExoGuard block instead.",
-    uniWed:"Library at 9 — this is the experiment, prove you can work on campus. Then friends, Thermo-fluids at 2, leg day at 7:15. Protect the skim at 9:45.",
-    uniThu:"Lab all morning, write it up while it's fresh, Tennis Armour at 3. Travis gets an hour at 9. Recovery day tomorrow — sleep in.",
-    buildSat:"Speed, gym, 3½ hrs of study, Travis + film it, then the academy. The biggest output day after Tuesday.",
+    uniSun:"PD 9–1, then 2h 20m of CFD on campus. Gym at 7:45 and the evening is yours. CFD exam is Sun 13 Dec.",
+    uniMon:"Clean Energy all day: final presentations on 30 Nov, revision on 7 Dec. Then straight to the court. Bed by midnight.",
+    deskTue:"Your best study day: CFD 2¼ hrs, Clean Energy 2 hrs, one hour of small ExoGuard tasks, legs, then CFD questions. Travis is paused.",
+    uniWed:"Campus block: CFD pre-read, Clean Energy, small ExoGuard tasks. CFD lecture at 2. Gym at 8:15, skim at 10:15.",
+    uniThu:"Lab, write it up, an hour of Clean Energy, then home. Evening off — 30 min of flashcards and an early night. The private is on Friday now.",
+    buildSat:"Timed CFD paper, mark it, Clean Energy, an hour of ExoGuard, then the academy. Past papers, not re-reading.",
     examDay:"Exam week. Three revision blocks, past papers not re-reading, light gym to clear the head, HARD STOP at 8:15 PM. Cramming instead of sleeping is a net loss — memory consolidates in deep sleep.",
-    preRest:"Recovery until 7:30, then the private at 9. Eat early, technique only — academy is tomorrow morning and you cannot spend the legs twice.",
+    preRest:"Weigh-in, gym, Jumu'ah, recovery — plus a CFD paper at 3 until exams. Private at 9 PM: technique only, academy is tomorrow.",
+    examEve:"Day before CFD. Last timed paper, your mistakes, hard stop at 7:15. No academy tonight. Asleep by 10:30.",
+    examCFD:"CFD exam 1–3 PM. Light look at the formula sheet, early lunch, bus at 10:30. After: light gym and a gentle Clean Energy pass.",
+    ceDay:"Full Clean Energy day. Timed paper, the big arguments out loud, your mistakes. No academy. Asleep by 10:45.",
+    examCE:"Clean Energy exam 1–3 PM. Bus at 10:30. After 3 PM the semester is over — celebrate.",
+    offDay:"Exams are done. Two days fully off. Full throttle from Friday 18 Dec.",
     grind:"Full grind day. ExoGuard gets the morning brain, iron at night. Boring and repeatable wins.",
     tennisday:"Double day: gym in the morning (upper only — the legs belong to the court), tennis at night. 30 serves before the session.",
     friday:"Weigh-in → deep work → Jumu'ah → recovery → private at 9 PM. Technique only — academy is tomorrow.",
@@ -2609,7 +2702,7 @@ function getDirective(){
   const dueSoon=(S.uni&&S.uni.dl?S.uni.dl:[]).filter(x=>!x.done).map(x=>({t:x.title,d:Math.ceil((new Date(x.date)-Date.now())/864e5)}))
     .filter(x=>x.d>=0&&x.d<=3).sort((a,b)=>a.d-b.d);
   if(dueSoon.length){const x=dueSoon[0];
-    base+=` 📅 ${x.t} due ${x.d===0?'TODAY':(x.d===1?'TOMORROW':'in '+x.d+' days')} — this outranks the Travis block.`;}
+    base+=` 📅 ${x.t} due ${x.d===0?'TODAY':(x.d===1?'TOMORROW':'in '+x.d+' days')} — this outranks everything else today.`;}
   return base;
 }
 function toMins(s){let[t,p]=s.split(' ');let[h,m]=t.split(':').map(Number);if(p==='PM'&&h!==12)h+=12;if(p==='AM'&&h===12)h=0;return h*60+m;}
@@ -2826,7 +2919,7 @@ function renderSprint(){
   });
   h+='<div class="hint" style="margin-top:10px;line-height:1.65;">'
    +'<b style="color:var(--gold);">Sacrificed this week:</b> one Thermo deep pass, one Clean Energy block, two SolidWorks lessons, two ANSYS sessions, Friday evening.<br>'
-   +'<b style="color:var(--green);">Protected:</b> both academy nights, Thursday private lesson, and your sleep. You do not fix a late project by breaking yourself.</div>';
+   +'<b style="color:var(--green);">Protected:</b> both academy nights, the Friday private lesson, and your sleep. You do not fix a late project by breaking yourself.</div>';
   h+='</div>';
 
   // what is left to design
@@ -3371,7 +3464,7 @@ function dayEnergy(d){
     1:{am:0,pm:1,n:'Mon \u00b7 full day + academy',note:'Seven hours of class then court at 8. Expect almost nothing.'},
     2:{am:3,pm:3,n:'Tue \u00b7 FREE DAY',note:'No class at all. This is where the hard things go.'},
     3:{am:3,pm:1,n:'Wed \u00b7 5h campus block, late home',note:'8:45\u20132:00 on campus and fresh. Home 6:45 and finished.'},
-    4:{am:1,pm:2,n:'Thu \u00b7 lab + campus + private tennis',note:'Lab, then campus block, then court at 8.'},
+    4:{am:1,pm:1,n:'Thu \u00b7 lab + campus, tired evening',note:'Lab, then campus block, home 5:45. Evening off apart from 30 min of light review.'},
     5:{am:2,pm:2,n:'Fri \u00b7 recovery day',note:'Free but it is your rest day. Light work only, guilt-free.'},
     6:{am:3,pm:0,n:'Sat \u00b7 free morning, academy at 7:30',note:'Morning is yours and you are fresh. Evening is court.'},
   };
@@ -3447,7 +3540,7 @@ function brainPool(){
   }catch(e){}
 
   // TRAVIS — current phase, unchecked
-  try{
+  if(!S.travisPaused)try{
     const now=new Date();
     const ph=TRV.find(p=>new Date(p.s)<=now&&now<=new Date(p.e)&&p.scope!=='PROTECTED')||TRV[0];
     if(ph){
@@ -3962,7 +4055,7 @@ function renderUni(){
     }
     if(!p.skim.length&&!p.deep.length)
       big+='<div class="uni-big-empty">No class today and no deep pass scheduled. '
-        +(d===5?'It is your recovery day — study nothing, guilt-free.':'Use it for ExoGuard or Travis.')+'</div>';
+        +(d===5?'It is your recovery day — study nothing, guilt-free.':(S.travisPaused?'Use it for revision or ExoGuard.':'Use it for ExoGuard or Travis.'))+'</div>';
     if(p.review.length){
       big+='<div class="uni-task">'
         +'<div class="uni-task-n">③ ROLLING REVIEW <span class="hint">— 10 min, front of the session</span></div>';
@@ -4198,6 +4291,7 @@ function tvMoney(){
 }
 
 function renderTravis(){
+  {const pz=document.getElementById('tv-paused');if(pz)pz.innerHTML=S.travisPaused?'<div class="callout warn" style="display:flex;align-items:center;gap:10px;"><div style="flex:1;"><strong>⏸ Travis is paused.</strong> Its blocks are off the schedule and its tasks are out of Today. Nothing here is lost.</div><button class="btn sm go" onclick="tvPauseToggle()">Resume</button></div>':'<div class="hint" style="text-align:right;margin-bottom:8px;"><span style="cursor:pointer;" onclick="tvPauseToggle()">⏸ Pause Travis</span></div>';}
   try{tvVerdict();tvMoney();}catch(e){}
   let tot=0,don=0;
   TRV.forEach(p=>p.ts.forEach((t,i)=>{tot++;if(TVT[p.id+'_'+i])don++;}));
@@ -4889,10 +4983,7 @@ function renderFuel2(){
     :'<div class="hint">Nothing logged yet today.</div>');
 
   // meal timing
-  const TRAIN={0:{t:18.75,n:'Gym — Chest + Triceps (6:45 PM)'},1:{t:19.5,n:'Tennis Academy (7:30 PM)'},
-    2:{t:14,n:'Gym — Arms (2:00 PM) · desk evening'},3:{t:19.25,n:'Gym — LEG DAY (7:15 PM)'},5:{t:21,n:'Private Lesson (9:00 PM)'},
-    4:{t:18.75,n:'Gym — Shoulders + forearms (6:45 PM)'},6:{t:10.75,n:'Gym — Back + Biceps (10:45 AM), Academy (7:30 PM)'}};
-  const tr=TRAIN[now.getDay()];
+  let tr=null;try{const L=getSch().filter(x=>/(GYM|ACADEMY|PRIVATE LESSON|TENNIS)/i.test(x.n)&&!/(Leave|ritual|meal|Pre-)/i.test(x.n));if(L.length){const x=L[L.length-1];tr={t:toMins(x.t)/60,n:x.n.replace(/\s*\(Untouchable\)/,'')+' ('+x.t+')'};}}catch(e){}
   const tm=document.getElementById('fu-timing');
   if(tm){
     if(!tr)tm.innerHTML='<div class="hint">🧖 Recovery day — no training, no timing rules. Eat when you are hungry.</div>';
@@ -6198,7 +6289,7 @@ const DREAM_AXES=[
     try{ ['CT','CE','PD'].forEach(m=>{ d+=modStudiedCount(m); t+=modDelivered(m); }); }catch(e){}
     return {d:d,t:t,lbl:d+' / '+t+' module-weeks studied'}; }},
  {k:'tennis',i:'🎾',n:'Play tennis, and be competitive',
-  sub:'Academy Mon + Sat, private Thu',
+  sub:'Academy Mon + Sat, private Fri',
   get:function(){ let d=0;
     for(let i=0;i<7;i++){ const k=dkOffset(i); const L=(typeof wkList==='function')?wkList(k):[];
       if(L.some(x=>x.t==='tennis'))d++; }
@@ -6289,7 +6380,7 @@ function renderCmd(){
   const dl=(S.uni&&S.uni.dl?S.uni.dl:[]).filter(x=>!x.done)
     .map(x=>({t:x.title,m:x.mod,d:Math.ceil((new Date(x.date)-now)/864e5)})).sort((a,b)=>a.d-b.d);
   if(dl.length&&dl[0].d<0)al.push(['warn','🔴 <strong>'+dl[0].t+'</strong> was due '+Math.abs(dl[0].d)+' day(s) ago.']);
-  else if(dl.length&&dl[0].d<=3)al.push(['warn','📅 <strong>'+dl[0].t+'</strong> due '+(dl[0].d===0?'TODAY':dl[0].d===1?'TOMORROW':'in '+dl[0].d+' days')+' — this outranks the Travis block.']);
+  else if(dl.length&&dl[0].d<=3)al.push(['warn','📅 <strong>'+dl[0].t+'</strong> due '+(dl[0].d===0?'TODAY':dl[0].d===1?'TOMORROW':'in '+dl[0].d+' days')+' — this outranks everything else today.']);
   if(S.sup&&S.sup.date){const sd=Math.ceil((new Date(S.sup.date)-now)/864e5);
     if(sd>=0&&sd<=2)al.push(['warn','👔 Supervisor '+(sd===0?'TODAY':sd===1?'tomorrow':'in 2 days')+' — '+(S.sup.note||'')]);}
   if(getSeason()==='PRE-SEASON'){const d=daysTo('2026-09-20');
@@ -6338,13 +6429,10 @@ function renderCmd(){
     :'<div class="hint">No classes today — the day is yours to use.</div>');
 
   // ── training ──
-  const TR={0:['🏋️ Gym — Chest + Triceps','6:45 PM'],1:['🎾 Tennis Academy','7:30 PM'],
-    2:['🏋️ Gym — Arms','2:00 PM'],3:['🏋️ Gym — LEG DAY','7:15 PM'],5:['🎾 Private Lesson','9:00 PM'],
-    4:['🏋️ Gym — Shoulders + forearms','6:45 PM','💪 Uni Gym — Tennis Armour','3:00 PM'],
-    5:['🧖 RECOVERY DAY','all day'],6:['🏋️ Gym — Back + Biceps','10:45 AM','🎾 Tennis Academy','7:30 PM']};
-  const tr=TR[now.getDay()]||[];let trh='';
+  const tr=[];try{getSch().filter(x=>/(GYM|ACADEMY|PRIVATE LESSON|TENNIS)/i.test(x.n)&&!/(Leave|ritual|meal|Pre-)/i.test(x.n)).forEach(x=>{tr.push((/GYM/i.test(x.n)?'🏋️ ':'🎾 ')+x.n.replace(/\s*\(Untouchable\)/,''),x.t);});}catch(e){}
+  if(!tr.length)tr.push('🧖 No training today','rest');let trh='';
   for(let i=0;i<tr.length;i+=2)trh+='<div class="mrow"><span style="flex:1;font-weight:700;">'+tr[i]+'</span><span class="hint">'+tr[i+1]+'</span></div>';
-  if(now.getDay()===0||now.getDay()===3||now.getDay()===6)trh+='<div class="mrow"><span style="flex:1;">🏃 '+(now.getDay()===0?'Track — Zone 2 + footwork':now.getDay()===6?'Speed — 6×20s intervals':'—')+'</span><span class="hint">'+(now.getDay()===0?'2:15 PM':now.getDay()===6?'10:00 AM':'')+'</span></div>';
+  if((now.getDay()===0||now.getDay()===6)&&['FINALS RAMP','EXAM WEEK'].indexOf(getSeason())<0)trh+='<div class="mrow"><span style="flex:1;">🏃 '+(now.getDay()===0?'Track — Zone 2 + footwork':now.getDay()===6?'Speed — 6×20s intervals':'—')+'</span><span class="hint">'+(now.getDay()===0?'2:15 PM':now.getDay()===6?'10:00 AM':'')+'</span></div>';
   setH('cd-training',trh+'<div class="hint" style="margin-top:8px;">Log every set in Athlete → Gym. Beat last week by one rep.</div>');
 
   // ── deadlines ──
@@ -6376,7 +6464,7 @@ function renderCmd(){
     exoTxt=p.name+' · '+ts.filter(t=>EXOT[t.id]).length+'/'+ts.length;}}catch(e){}
   setH('cd-projects',
     '<div class="mrow"><span style="flex:1;">🦾 <strong>ExoGuard</strong><div class="hint">'+exoTxt+'</div></span><span class="hint">March</span></div>'
-   +'<div class="mrow"><span style="flex:1;">🤖 <strong>Travis</strong><div class="hint">'+tvDone+'/'+tvTot+' tasks · Phase 0 exit 30 Sep</div></span><span class="hint">'+daysTo('2026-09-30')+'d</span></div>');
+   +'<div class="mrow"><span style="flex:1;">🤖 <strong>Travis</strong><div class="hint">'+tvDone+'/'+tvTot+' tasks'+(S.travisPaused?' · paused':'')+'</div></span><span class="hint">'+(S.travisPaused?'⏸':'')+'</span></div>');
 
   // ── wins ──
   setH('cd-wins',(S.wins&&S.wins.length)?S.wins.slice(0,6).map((x,i)=>
