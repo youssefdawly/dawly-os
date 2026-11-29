@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- DAWLY OS v23 · one training week · progress graphs -->
+<!-- DAWLY OS v24 · exam mode · close the day · faith · health import -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <title>DAWLY OS — Personal Operating System</title>
@@ -12,6 +12,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DAWLY OS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -881,6 +884,117 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
 .rv-row b{font-family:'DM Mono',monospace;font-size:12px;text-align:right;}
 .rv-row .hint{text-align:right;margin:0;}
 
+/* ═══ v24 ═══ */
+.v4-row{display:flex;gap:7px;align-items:stretch;}
+.v4-row>.inp{min-width:0;}
+.v4-k{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--gold);font-weight:700;}
+.v4-link{font-family:'DM Mono',monospace;font-size:9.5px;color:var(--gold);margin-top:9px;cursor:pointer;letter-spacing:.03em;}
+.v4-bar{height:5px;border-radius:4px;background:var(--s3);overflow:hidden;margin-top:6px;}
+.v4-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s;}
+.v4-bar.big{height:7px;margin:10px 0 14px;}
+.v4-ch{padding:7px 11px;border-radius:20px;font-size:11px;font-weight:700;background:var(--s2);border:1.5px solid var(--border2);cursor:pointer;white-space:nowrap;color:var(--text);user-select:none;}
+.v4-ch.on{background:var(--gold);color:#000;border-color:var(--gold);}
+.v4-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.v4-step{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted2);background:var(--s2);border:1px solid var(--border2);border-radius:20px;padding:3px 5px 3px 10px;}
+.v4-step button{width:26px;height:26px;border-radius:50%;border:1px solid var(--border2);background:var(--s3);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;line-height:1;}
+.v4-step b{min-width:18px;text-align:center;color:var(--text);font-size:13px;}
+.v4-step em{font-style:normal;font-size:10px;color:var(--muted2);cursor:pointer;padding-right:5px;}
+/* exam */
+.v4-exam .v4-cd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.v4-cdc{background:var(--s2);border:1px solid var(--border2);border-left:3px solid;border-radius:10px;padding:10px 11px;}
+.v4-cdn{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);}
+.v4-cdv{font-size:22px;font-weight:900;line-height:1.15;margin:3px 0 1px;}
+.v4-cds{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--muted2);margin-top:3px;}
+.v4-tg{font-size:12px;line-height:1.5;margin:8px 0;color:var(--text);}
+.v4-tg .v4-chips{margin-top:6px;}
+.v4-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;}
+.v4-it{border-radius:9px;padding:7px 6px;text-align:center;font-size:11px;font-weight:800;cursor:pointer;user-select:none;border:1.5px solid var(--border2);background:var(--s2);color:var(--muted2);overflow:hidden;}
+.v4-chips .v4-it{padding:6px 10px;text-align:left;}
+.v4-it span{display:block !important;font-size:8.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
+.v4-it.q1{background:rgba(212,168,67,.16);border-color:var(--gold);color:var(--gold2);}
+.v4-it.q2{background:rgba(46,201,122,.16);border-color:var(--green);color:var(--green);}
+.v4-nm{font-size:11px !important;padding:7px 8px !important;grid-column:span 2;}
+/* timer */
+.v4-tm-top{display:flex;align-items:center;gap:8px;}
+.v4-tm-st{font-family:'DM Mono',monospace;font-size:9.5px;color:var(--green);}
+.v4-tdisp{font-family:'DM Mono',monospace;font-size:40px;font-weight:700;text-align:center;letter-spacing:.02em;margin:8px 0 10px;color:var(--text);}
+.v4-tdisp.paused{color:var(--muted2);}
+.v4-timer .v4-row .btn{flex:1;}
+.v4-start{border-left:3px solid !important;}
+/* faith */
+.v4-pr{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;}
+.v4-pc{background:var(--s2);border:1.5px solid var(--border2);border-radius:10px;padding:7px 2px 6px;text-align:center;cursor:pointer;user-select:none;}
+.v4-pc b{display:block;font-size:10px;font-weight:800;}
+.v4-pc span{display:block;font-family:'DM Mono',monospace;font-size:8.5px;color:var(--muted2);margin-top:2px;}
+.v4-pc i{display:block;font-style:normal;font-size:11px;font-weight:900;margin-top:3px;color:var(--muted);}
+.v4-pc.nx{border-color:var(--gold);}
+.v4-pc.q1{background:rgba(46,201,122,.15);border-color:var(--green);}
+.v4-pc.q1 i{color:var(--green);}
+.v4-pc.q2{background:rgba(212,168,67,.12);border-color:rgba(212,168,67,.6);}
+.v4-pc.q2 i{color:var(--gold);font-size:9px;}
+.v4-fx{flex-wrap:wrap;margin-top:9px;align-items:center;}
+/* command */
+.v4-ctdbtn{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--border2);border-radius:14px;padding:13px 15px;margin-bottom:8px;cursor:pointer;}
+.v4-ctdbtn>span{font-size:22px;}
+.v4-ctdbtn div{flex:1;min-width:0;}
+.v4-ctdbtn b{display:block;font-size:14px;font-weight:800;}
+.v4-ctdbtn small{display:block;font-size:10.5px;color:var(--muted2);margin-top:2px;}
+.v4-ctdbtn>i{font-style:normal;font-size:22px;color:var(--muted2);}
+.v4-ctdbtn.hot{background:linear-gradient(135deg,rgba(212,168,67,.22),rgba(212,168,67,.06));border-color:var(--gold);}
+.v4-ctdbtn.hot b{color:var(--gold2);}
+.v4-ctdbtn.done{opacity:.8;}
+.v4-ctdbtn.done b{color:var(--green);}
+.v4-ctdbtn.rep{border-color:rgba(61,142,240,.5);}
+.v4-tm{border-color:var(--gold) !important;cursor:pointer;}
+.v4-tm.done{border-color:var(--green) !important;opacity:.75;}
+.v4-tmt{font-size:16px;font-weight:800;margin:5px 0 4px;line-height:1.3;}
+.v4-tm.done .v4-tmt{text-decoration:line-through;color:var(--muted2);}
+.v4-paste{margin-top:9px;text-align:center;padding:9px;border-radius:10px;border:1.5px dashed rgba(240,85,110,.55);color:#ff8fa3;font-size:11.5px;font-weight:800;cursor:pointer;}
+/* close the day */
+body.v4-noscroll{overflow:hidden;}
+.v4-ctd{position:fixed;inset:0;z-index:9000;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;}
+.v4-ctd.show{display:block;}
+.v4-ctd-in{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));}
+.v4-ctd-top{display:flex;align-items:flex-start;justify-content:space-between;}
+.v4-ctd-d{font-size:20px;font-weight:900;margin-top:4px;}
+.v4-x{width:36px;height:36px;border-radius:50%;background:var(--s2);border:1px solid var(--border2);color:var(--text);font-size:15px;cursor:pointer;}
+.v4-sec{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:9px;}
+.v4-sec.ok{border-color:rgba(46,201,122,.45);}
+.v4-sh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;margin-bottom:10px;}
+.v4-sh i{font-style:normal;color:var(--green);font-weight:900;}
+.v4-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.v4-two b{font-size:19px;font-weight:900;}
+.v4-two span{font-size:10px;color:var(--muted2);margin-left:4px;}
+.v4-done{font-size:12px;font-weight:700;color:var(--green);margin-bottom:5px;}
+.v4-sm{flex:1;background:var(--s2);border:1px solid var(--border2);border-left:3px solid;border-radius:9px;padding:7px 9px;}
+.v4-sm b{display:block;font-size:15px;font-weight:900;}
+.v4-sm span{font-size:9.5px;color:var(--muted2);}
+.v4-scale{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;}
+.v4-scale span{text-align:center;padding:8px 0;border-radius:7px;background:var(--s2);border:1px solid var(--border2);font-size:11px;font-weight:800;cursor:pointer;}
+.v4-scale span.on{color:#000;border-color:transparent;}
+.v4-closebtn{width:100%;padding:15px !important;font-size:14px !important;margin-top:6px;border-radius:14px !important;}
+.v4-fin{text-align:center;padding:24px 4px 10px;}
+.v4-fin-big{font-size:30px;font-weight:900;}
+.v4-fin-s{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted2);margin-top:4px;}
+.v4-wins{margin:18px auto 0;display:flex;flex-direction:column;gap:6px;max-width:330px;text-align:left;}
+.v4-wins div{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;}
+.v4-tmrw{margin:14px auto 0;max-width:330px;font-size:12.5px;color:var(--muted2);line-height:1.5;}
+.v4-tmrw b{color:var(--gold2);}
+.v4-dua{margin:22px auto 0;max-width:340px;font-size:12px;line-height:1.6;color:var(--muted2);}
+.v4-ar{font-size:22px;color:var(--text);margin-bottom:6px;direction:rtl;font-family:'Amiri','Geeza Pro','Noto Naskh Arabic',serif;}
+/* match */
+.v4-face{font-size:19px;cursor:pointer;opacity:.38;padding:0 1px;user-select:none;}
+.v4-face.on{opacity:1;transform:scale(1.15);}
+.v4-mst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px;}
+.v4-mst div{background:var(--s2);border:1px solid var(--border2);border-radius:9px;padding:8px;text-align:center;}
+.v4-mst b{display:block;font-size:17px;font-weight:900;}
+.v4-mst span{font-size:8.5px;color:var(--muted2);font-family:'DM Mono',monospace;}
+/* report */
+.v4-rep{border-color:rgba(61,142,240,.45) !important;}
+.v4-rk{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.14em;color:var(--blue2);margin:11px 0 5px;font-weight:700;}
+.v4-ri{font-size:12.5px;line-height:1.5;margin-bottom:4px;}
+
+.toast{z-index:9500 !important;}
 </style>
 </head>
 <body>
@@ -992,6 +1106,7 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
   <div id="cd-rings" style="display:none;"></div>
 
   <div id="cd-morning"></div>
+  <div id="cd-v24"></div>
 
   <!-- ░░ THE ONE THING ░░ -->
   <div class="next-card fu">
@@ -1398,6 +1513,7 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
     <div class="ph-meta" id="uni-sub">—</div>
   </div>
   <div id="uni-hero"></div>
+  <div id="uni-exam"></div>
   <div id="uni-campus"></div>
   <div class="sec-ttl fu" style="margin:16px 0 8px;">📚 YOUR THREE MODULES</div>
   <div id="uni-modules"></div>
@@ -1598,6 +1714,7 @@ details.cbox{background:var(--card-bg);border:1px solid var(--card-br);border-ra
         <button class="addbtn" onclick="addTennis()">+ Log</button>
       </div>
     </div>
+    <div class="card" id="v4-match"></div>
     <div class="week-block">
       <div class="week-title" style="color:var(--red);">Path to Ranking</div>
       <div class="week-focus">beginner→intermediate→ranked · 12-month arc</div>
@@ -2341,9 +2458,9 @@ const SCH={
   examDay:[
     {t:'7:00 AM',n:'Wake + Fajr',s:'Exam week. Normal hours — do not invent a new sleep schedule now',e:'🌅',c:'prayer',law:2},
     {t:'7:30 AM',n:'Breakfast',s:'Eat properly. Low blood sugar in an exam is a self-inflicted wound',e:'🍳',c:'rest'},
-    {t:'8:15 AM',n:'REVISION 1 — past paper, timed',s:'Full paper under exam conditions. Not re-reading notes — doing questions',e:'📚',c:'study',law:1},
+    {t:'8:15 AM',n:'REVISION 1 — tutorial set, timed',s:'Tutorial questions under exam conditions. Not re-reading slides — doing questions',e:'📚',c:'study',law:1},
     {t:'10:15 AM',n:'Break — walk outside',s:'30 min, off the screen. This is part of the method, not a reward',e:'☕',c:'rest'},
-    {t:'10:45 AM',n:'REVISION 2 — mark it, log every miss',s:'Mark the paper honestly. Every wrong answer goes in the log with WHY',e:'✍️',c:'study',law:3},
+    {t:'10:45 AM',n:'REVISION 2 — mark it, log every miss',s:'Check every answer honestly. Every miss goes in the log with WHY',e:'✍️',c:'study',law:3},
     {t:'12:45 PM',n:'Dhuhr + lunch',s:'',e:'🕌',c:'prayer'},
     {t:'2:00 PM',n:'REVISION 3 — the wrong-answer log only',s:'Your own mistakes, nothing else. This is the highest-value hour of the day',e:'🧠',c:'study',law:1},
     {t:'3:30 PM',n:'Break',s:'',e:'🌳',c:'rest'},
@@ -2362,7 +2479,7 @@ const SCH={
     {"t": "8:20 AM", "n": "Arrive — 20 min PD skim", "s": "Last week notes only", "e": "📖", "c": "study"},
     {"t": "9:00 AM", "n": "PD CLASS — B·304", "s": "Professional Dev & Project Planning", "e": "🎓", "c": "study", "law": 1},
     {"t": "1:00 PM", "n": "Dhuhr + lunch", "s": "Eat properly. The CFD block is next", "e": "🕌", "c": "prayer"},
-    {"t": "1:40 PM", "n": "CAMPUS BLOCK — CFD · 2h 20m", "s": "CFD exam is Sun 13 Dec. Past-paper questions, not re-reading. Every miss goes in the wrong-answer log", "e": "📚", "c": "study", "law": 1},
+    {"t": "1:40 PM", "n": "CAMPUS BLOCK — CFD · 2h 20m", "s": "CFD exam is Sun 13 Dec. Tutorial questions, not re-reading slides. Every miss goes in the wrong-answer log", "e": "📚", "c": "study", "law": 1},
     {"t": "4:00 PM", "n": "BUS home", "s": "Done. Nothing more is owed today", "e": "🚌", "c": "rest"},
     {"t": "5:45 PM", "n": "Home · shower · snack", "s": "", "e": "🚿", "c": "rest"},
     {"t": "6:30 PM", "n": "Decompress", "s": "Shower · eat · lie down. Do NOT go straight to the gym off the bus", "e": "🚿", "c": "rest"},
@@ -2378,7 +2495,7 @@ const SCH={
     {"t": "6:35 AM", "n": "Small breakfast", "s": "Long day ahead — do not skip this", "e": "🍳", "c": "rest"},
     {"t": "7:05 AM", "n": "BUS", "s": "Sleep. Full contact day coming", "e": "🚌", "c": "rest"},
     {"t": "9:00 AM", "n": "CE LECTURE — B·217", "s": "Clean Energy. 30 Nov: final presentations. 7 Dec: revision class. Exam is Tue 15 Dec — note anything you can't explain yet", "e": "🎓", "c": "study", "law": 1},
-    {"t": "11:00 AM", "n": "CE TUTORIAL", "s": "Bring your hardest past-paper question. That is what tutorials are for", "e": "✍️", "c": "study"},
+    {"t": "11:00 AM", "n": "CE TUTORIAL", "s": "Bring your hardest tutorial question. That is what tutorials are for", "e": "✍️", "c": "study"},
     {"t": "1:00 PM", "n": "Dhuhr + lunch", "s": "Lab in an hour. Eat properly", "e": "🕌", "c": "prayer"},
     {"t": "2:00 PM", "n": "CE LAB — B·407", "s": "", "e": "🔬", "c": "study"},
     {"t": "5:00 PM", "n": "BUS home", "s": "Rest. Optional: 15 min of CE flashcards from today, then eyes closed", "e": "🚌", "c": "rest"},
@@ -2393,9 +2510,9 @@ const SCH={
   deskTue:[
     {"t": "7:30 AM", "n": "Wake — small lie-in", "s": "Earned. Still pray Fajr on time", "e": "🌅", "c": "rest", "law": 2},
     {"t": "8:00 AM", "n": "Real breakfast", "s": "No bus today. Eggs, oats, honey, banana", "e": "🍳", "c": "rest"},
-    {"t": "8:45 AM", "n": "CFD — 2h 15m", "s": "Best brain of the week on the first exam (Sun 13 Dec). Past-paper questions under time, then the wrong-answer log", "e": "📚", "c": "study", "law": 1},
+    {"t": "8:45 AM", "n": "CFD — 2h 15m", "s": "Best brain of the week on the first exam (Sun 13 Dec). Tutorial questions under time, then the wrong-answer log", "e": "📚", "c": "study", "law": 1},
     {"t": "11:00 AM", "n": "Break — walk, coffee", "s": "Away from the screen. 30 min", "e": "☕", "c": "rest"},
-    {"t": "11:30 AM", "n": "CLEAN ENERGY — 2h", "s": "Exam is Tue 15 Dec. Each topic: explain the argument in your own words, then past questions", "e": "📚", "c": "study", "law": 3},
+    {"t": "11:30 AM", "n": "CLEAN ENERGY — 2h", "s": "Exam is Tue 15 Dec. Each topic: explain the argument in your own words, then the tutorial questions on it", "e": "📚", "c": "study", "law": 3},
     {"t": "1:30 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
     {"t": "2:30 PM", "n": "EXOGUARD — small tasks · 1h", "s": "Only the small tasks on the list. Big build work waits until after exams", "e": "🦾", "c": "study"},
     {"t": "3:30 PM", "n": "Free block", "s": "Friends, family, nothing. Unstructured on purpose", "e": "🌳", "c": "rest"},
@@ -2413,7 +2530,7 @@ const SCH={
     {"t": "7:05 AM", "n": "BUS", "s": "Sleep. Biggest work block of the week is coming", "e": "🚌", "c": "rest"},
     {"t": "8:20 AM", "n": "Arrive — coffee, settle", "s": "Library or an empty room. Find your spot and keep it", "e": "☕", "c": "rest"},
     {"t": "8:45 AM", "n": "CFD PRE-READ — 1h", "s": "Lecture is at 2 PM today. Walk in already knowing the words", "e": "📖", "c": "study", "law": 1},
-    {"t": "9:45 AM", "n": "CLEAN ENERGY — 1h 15m", "s": "Past questions on one topic. Write answers, don't just read them", "e": "📚", "c": "study"},
+    {"t": "9:45 AM", "n": "CLEAN ENERGY — 1h 15m", "s": "Tutorial questions on one topic. Write answers, don't just read them", "e": "📚", "c": "study"},
     {"t": "11:00 AM", "n": "EXOGUARD — small tasks · 45m", "s": "Laptop work only: drawings, documents, emails about parts", "e": "🦾", "c": "study"},
     {"t": "12:00 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
     {"t": "12:45 PM", "n": "CLEAN ENERGY — 1h", "s": "Reading and argument. Light enough for a full stomach", "e": "📚", "c": "study"},
@@ -2435,8 +2552,8 @@ const SCH={
     {"t": "7:05 AM", "n": "BUS", "s": "Sleep", "e": "🚌", "c": "rest"},
     {"t": "9:00 AM", "n": "CT LAB — B·406", "s": "CFD. Write down every setting you did not understand — that list is your revision plan", "e": "🔬", "c": "study", "law": 1},
     {"t": "1:00 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
-    {"t": "1:40 PM", "n": "CAMPUS BLOCK — CFD · 1h 20m", "s": "Write up the lab while it is fresh, then 2 past-paper questions on the same topic", "e": "📚", "c": "study", "law": 1},
-    {"t": "3:00 PM", "n": "CAMPUS BLOCK — CLEAN ENERGY · 1h", "s": "One topic, past questions. Your last work of the day", "e": "📚", "c": "study"},
+    {"t": "1:40 PM", "n": "CAMPUS BLOCK — CFD · 1h 20m", "s": "Write up the lab while it is fresh, then 2 tutorial questions on the same topic", "e": "📚", "c": "study", "law": 1},
+    {"t": "3:00 PM", "n": "CAMPUS BLOCK — CLEAN ENERGY · 1h", "s": "One topic, tutorial questions. Your last work of the day", "e": "📚", "c": "study"},
     {"t": "4:00 PM", "n": "BUS home", "s": "Sleep. You will be tired and that is fine", "e": "🚌", "c": "rest"},
     {"t": "5:45 PM", "n": "Home · shower · snack", "s": "", "e": "🚿", "c": "rest"},
     {"t": "6:15 PM", "n": "Rest first — 45 min", "s": "You come home tired on Thursdays. Lie down before anything else", "e": "🛋️", "c": "rest", "law": 5},
@@ -2449,7 +2566,7 @@ const SCH={
   ],
   examEve:[
     {"t": "8:30 AM", "n": "Wake + breakfast", "s": "Normal hours. Do not invent a new sleep schedule now", "e": "🌅", "c": "rest", "law": 2},
-    {"t": "9:30 AM", "n": "CFD — LAST TIMED PAPER · 2h", "s": "Full paper under exam conditions", "e": "📚", "c": "study", "law": 1},
+    {"t": "9:30 AM", "n": "CFD — LAST TIMED TUTORIAL SET · 2h", "s": "Mixed tutorial questions under exam conditions", "e": "📚", "c": "study", "law": 1},
     {"t": "11:30 AM", "n": "Break — walk outside", "s": "30 min, off the screen", "e": "☕", "c": "rest"},
     {"t": "12:00 PM", "n": "Mark it + wrong-answer log · 1h", "s": "Every miss, with WHY", "e": "✍️", "c": "study", "law": 3},
     {"t": "1:00 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
@@ -2483,7 +2600,7 @@ const SCH={
   ],
   ceDay:[
     {"t": "8:00 AM", "n": "Wake + breakfast", "s": "No classes, no academy today", "e": "🌅", "c": "rest", "law": 2},
-    {"t": "9:00 AM", "n": "CE — TIMED PAST PAPER · 2h", "s": "Exam conditions. Timer on, no notes", "e": "📚", "c": "study", "law": 1},
+    {"t": "9:00 AM", "n": "CE — TIMED PRACTICE · 2h", "s": "Exam conditions. Timer on, no notes", "e": "📚", "c": "study", "law": 1},
     {"t": "11:00 AM", "n": "Break — walk outside", "s": "30 min", "e": "☕", "c": "rest"},
     {"t": "11:30 AM", "n": "Mark it + log every miss · 1h", "s": "", "e": "✍️", "c": "study", "law": 3},
     {"t": "12:30 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
@@ -2529,10 +2646,10 @@ const SCH={
   buildSat:[
     {"t": "9:00 AM", "n": "Wake naturally", "s": "No alarm. You are owed this", "e": "🌅", "c": "rest"},
     {"t": "9:30 AM", "n": "Breakfast", "s": "Unhurried", "e": "🍳", "c": "rest"},
-    {"t": "10:00 AM", "n": "CFD — TIMED PAST PAPER · 2h", "s": "Exam conditions: timer on, phone in another room, no notes", "e": "📚", "c": "study", "law": 1},
+    {"t": "10:00 AM", "n": "CFD — TIMED TUTORIAL SET · 2h", "s": "Exam conditions: timer on, phone in another room, no notes", "e": "📚", "c": "study", "law": 1},
     {"t": "12:00 PM", "n": "Mark it — log every miss", "s": "30 min. Each wrong answer goes in the log with WHY", "e": "✍️", "c": "study", "law": 3},
     {"t": "12:30 PM", "n": "Dhuhr + lunch", "s": "", "e": "🕌", "c": "prayer"},
-    {"t": "1:30 PM", "n": "CLEAN ENERGY — 1h 30m", "s": "Past questions. Write the answers out in full", "e": "📚", "c": "study"},
+    {"t": "1:30 PM", "n": "CLEAN ENERGY — 1h 30m", "s": "Tutorial questions. Write the answers out in full", "e": "📚", "c": "study"},
     {"t": "3:00 PM", "n": "EXOGUARD — small tasks · 1h", "s": "The small list only", "e": "🦾", "c": "study"},
     {"t": "4:00 PM", "n": "Recharge", "s": "Off the screen before court. Do not train tired on purpose", "e": "🌳", "c": "rest"},
     {"t": "5:00 PM", "n": "Pre-tennis meal", "s": "Eat now — you play at 7:30", "e": "🍚", "c": "rest"},
@@ -2553,7 +2670,7 @@ const SCH={
     {"t": "12:00 PM", "n": "Jummah", "s": "", "e": "🕌", "c": "prayer"},
     {"t": "1:00 PM", "n": "Lunch with family", "s": "Be present. Phone away", "e": "🍽️", "c": "rest"},
     {"t": "2:00 PM", "n": "RECOVERY MODE", "s": "Sauna · jacuzzi · Barça · family · zero guilt", "e": "🧖", "c": "rest"},
-    {"t": "3:00 PM", "n": "CFD — PAST PAPER · 1h 30m", "s": "Until exams only. After 15 Dec this block disappears and Friday is rest again", "e": "📚", "c": "study", "ramp": 1},
+    {"t": "3:00 PM", "n": "CFD — TUTORIAL SET · 1h 30m", "s": "Until exams only. After 15 Dec this block disappears and Friday is rest again", "e": "📚", "c": "study", "ramp": 1},
     {"t": "4:30 PM", "n": "Back to recovery", "s": "", "e": "🧖", "c": "rest", "ramp": 1},
     {"t": "7:00 PM", "n": "Pre-court meal — early", "s": "Light and familiar. You play at 9", "e": "🍚", "c": "rest"},
     {"t": "8:15 PM", "n": "Leave + 30-serve ritual", "s": "Bring Monday's broken shot. That is the whole session", "e": "⚡", "c": "gym"},
@@ -2648,6 +2765,7 @@ function getAuto(){
   if(s==='EXAM WEEK')return'examDay';
   if(s==='FINAL YEAR'||s==='FINALS RAMP')
     return['uniSun','uniMon','deskTue','uniWed','uniThu','preRest','buildSat'][d];
+  if(s==='WINTER BUILD')return['breakSun','breakMon','breakTue','breakWed','breakThu','preRest','breakSat'][d];
   if(s==='WINTER BUILD'||s==='EXOGUARD MARCH'||s==='EXPO'){
     if(d===5)return'preRest';
     if(d===1||d===2||d===6)return'tennisday';
@@ -2664,7 +2782,7 @@ function getSch(){
   if(typeof ceCaughtUp==='function'&&ceCaughtUp())
     out=out.filter(x=>!/CLEAN ENERGY CATCH-UP/.test(x.n)&&!/Back to recovery/.test(x.n));
   if(new Date()>=new Date('2026-12-16'))out=out.filter(x=>!x.ramp);
-  try{const DOW={uniSun:0,uniMon:1,deskTue:2,uniWed:3,uniThu:4,preRest:5,buildSat:6};const tt=S.dt==='auto'?getAuto():S.dt;const dw=DOW[tt]!=null?DOW[tt]:new Date().getDay();const sp=S.gym&&S.gym.split&&S.gym.split[dw];
+  try{const DOW={uniSun:0,uniMon:1,deskTue:2,uniWed:3,uniThu:4,preRest:5,buildSat:6,breakSun:0,breakMon:1,breakTue:2,breakWed:3,breakThu:4,breakSat:6};const tt=S.dt==='auto'?getAuto():S.dt;const dw=DOW[tt]!=null?DOW[tt]:new Date().getDay();const sp=S.gym&&S.gym.split&&S.gym.split[dw];
     out=out.map(x=>{if(!/^GYM\b/i.test(x.n)||/armour/i.test(x.n))return x;const m=x.n.match(/light|optional/gi);const q=m?' ('+m.join(', ').toLowerCase()+')':'';
       if(!sp)return Object.assign({},x,{n:'GYM — Tennis Armour'+q,s:'No lift in your split today: rotator cuff, forearms, ankles, core (Athlete → Gym)'});
       return Object.assign({},x,{n:'GYM — '+sp.n.split('—')[0].trim()+q,s:q?x.s:sp.ex.slice(0,4).map(e=>e.n).join(' · ')});});}catch(e){}
@@ -2714,12 +2832,18 @@ function getDirective(){
     deskTue:"Your best study day: CFD 2¼ hrs, Clean Energy 2 hrs, one hour of small ExoGuard tasks, back + biceps, then CFD questions. Travis is paused.",
     uniWed:"Campus block: CFD pre-read, Clean Energy, small ExoGuard tasks. CFD lecture at 2. Legs at 8:15, skim at 10:15.",
     uniThu:"Lab, write it up, an hour of Clean Energy, then home. Rest first, a short shoulder session at 7, 30 min of flashcards, early night.",
-    buildSat:"Timed CFD paper, mark it, Clean Energy, an hour of ExoGuard, then the academy. Past papers, not re-reading.",
-    examDay:"Exam week. Three revision blocks, past papers not re-reading, light gym to clear the head, HARD STOP at 8:15 PM. Cramming instead of sleeping is a net loss — memory consolidates in deep sleep.",
-    preRest:"Weigh-in, arms, Jumu'ah, recovery — plus a CFD paper at 3 until exams. Private at 9 PM: technique only, academy is tomorrow.",
-    examEve:"Day before CFD. Last timed paper, your mistakes, hard stop at 7:15. No academy tonight. Asleep by 10:30.",
+    buildSat:"Timed CFD tutorial set, check it, Clean Energy, an hour of ExoGuard, then the academy. Questions, not re-reading slides.",
+    examDay:"Exam week. Three revision blocks, tutorial questions, not re-reading, light gym to clear the head, HARD STOP at 8:15 PM. Cramming instead of sleeping is a net loss — memory consolidates in deep sleep.",
+    preRest:"Weigh-in, arms, Jumu'ah, recovery — plus a CFD tutorial set at 3 until exams. Private at 9 PM: technique only, academy is tomorrow.",
+    breakSun:"Break season. ExoGuard deep build, Travis, chest + triceps at 6. The expo is 1 May.",
+    breakMon:"ExoGuard morning, Travis after lunch, Tennis Armour at 4, academy at 8.",
+    breakTue:"ExoGuard deep build, Travis, back + biceps at 6.",
+    breakWed:"ExoGuard, Travis, legs at 6 — three clear days before Saturday's academy.",
+    breakThu:"ExoGuard, Travis, shoulders at 6. Evening free.",
+    breakSat:"Shorter ExoGuard block, Travis, academy at 7:30.",
+    examEve:"Day before CFD. Last timed tutorial set, your mistakes, hard stop at 7:15. No academy tonight. Asleep by 10:30.",
     examCFD:"CFD exam 1–3 PM. Light look at the formula sheet, early lunch, bus at 10:30. After: light gym and a gentle Clean Energy pass.",
-    ceDay:"Full Clean Energy day. Timed paper, the big arguments out loud, your mistakes. No academy. Asleep by 10:45.",
+    ceDay:"Full Clean Energy day. Timed practice, the big arguments out loud, your mistakes. No academy. Asleep by 10:45.",
     examCE:"Clean Energy exam 1–3 PM. Bus at 10:30. After 3 PM the semester is over — celebrate.",
     offDay:"Exams are done. Two days fully off. Full throttle from Friday 18 Dec.",
     grind:"Full grind day. ExoGuard gets the morning brain, iron at night. Boring and repeatable wins.",
@@ -3685,7 +3809,7 @@ function studyPlan(){
     return out;
   }
   if(getSeason()==='EXAM WEEK'){
-    out.note='EXAM WEEK \u2014 no new material. Past papers under timed conditions, then your wrong-answer log.';
+    out.note='EXAM WEEK \u2014 no new material. Tutorial questions under timed conditions, then your wrong-answer log.';
     out.deep=['CT','CE','PD'];
     return out;
   }
@@ -4129,7 +4253,7 @@ function renderUni(){
     sc+=Object.values(S.uni.skims[k]||{}).filter(Boolean).length;
     dc+=Object.values(S.uni.deep[k]||{}).filter(Boolean).length;}
   setT('uni-skimct',sc);setT('uni-deepct',dc);
-  setT('uni-hrs',Math.round(sc*0.6+dc*1.5)+'h');
+  setT('uni-hrs',(typeof v4UniHrs==='function')?v4UniHrs():Math.round(sc*0.6+dc*1.5)+'h');
   const dueN=(S.uni.topics||[]).filter(t=>dueIn(t)<=0).length;
   setT('uni-duect',dueN);
 
@@ -4834,6 +4958,7 @@ function renderProgress(){
   const per=(fn,ds)=>rvAvg(ds.map(fn));
   let h='<div class="rv-range">'+[[28,'4 weeks'],[84,'12 weeks'],[182,'6 months']].map(([n,l])=>'<div class="'+(N===n?'on':'')+'" onclick="rvSetRange('+n+')">'+l+'</div>').join('')+'</div>';
 
+  try{h+=v4Report();}catch(e){console.error('v24 report',e);}
   // ── scorecard: this week vs last week
   const tw=rvDays(7),lw=[];for(let i=13;i>=7;i--)lw.push(dkOffset(i));
   const sum=(fn,ds)=>ds.reduce((a,d)=>a+(fn(d)||0),0);
@@ -4845,7 +4970,10 @@ function renderProgress(){
     ['😴','Sleep / night',per(rvSleep,tw),per(rvSleep,lw),' h',true,1],
     ['💚','Recovery',per(rvRec,tw),per(rvRec,lw),'%',true,0],
     ['🧠','Anxiety',per(rvAnx,tw),per(rvAnx,lw),'/10',false,1],
-    ['📚','Deep blocks',sum(d=>q(d).deep||0,tw),sum(d=>q(d).deep||0,lw),'',true,0]];
+    ['📚','Deep blocks',sum(d=>q(d).deep||0,tw),sum(d=>q(d).deep||0,lw),'',true,0],
+    ['⏱','Study hours',v4StudyMin7(0)/60,v4StudyMin7(7)/60,' h',true,1],
+    ['🕌','Prayers on time',sum(v4Prayed,tw),sum(v4Prayed,lw),'',true,0],
+    ['🌙','Days closed',tw.filter(d=>S.closed[d]).length,lw.filter(d=>S.closed[d]).length,'',true,0]];
   h+='<div class="card"><div class="c-hd">📋 THIS WEEK VS LAST WEEK</div>'+rows.map(([i,n,a,b,u,up,dp])=>{
     const fa=a==null?'—':(dp?rvR1(a):rvFmt(a))+u,fb=b==null?'—':(dp?rvR1(b):rvFmt(b))+u;
     let ar='<span class="rv-d">·</span>';if(a!=null&&b!=null&&Math.abs(a-b)>=(dp?0.05:0.5)){const g=up?a>b:a<b;ar='<span class="rv-d '+(g?'up':'dn')+'">'+(a>b?'▲':'▼')+'</span>';}
@@ -4914,6 +5042,7 @@ function renderProgress(){
   const dp=wk.map(w=>w.dks.reduce((a,d)=>a+(q(d).deep||0),0));
   h+=rvCard('📚','DEEP WORK BLOCKS',dp[dp.length-1],'this week',rvDelta(dp[dp.length-1],dp.length>1?dp[dp.length-2]:null,'',true,false,'vs last week'),rvBars(dp,WL,{col:'var(--cyan,#29d4e0)'}),'From the Daily Log. CFD and Clean Energy exams: 13 and 15 Dec.');
 
+  try{h+=v4RvExtra(days,L);}catch(e){console.error('v24 review',e);}
   // ── insights
   const ins=[];
   const sAvg=rvAvg(sl),pAvg=rvAvg(pr),kAvg=rvAvg(kc);
@@ -5955,6 +6084,7 @@ function morningCardHTML(full){
     +'<input class="inp" type="number" inputmode="decimal" placeholder="HRV" value="'+(w.hrv!=null?w.hrv:'')+'" onchange="mVital(\'hrv\',this)">'
     +'<input class="inp" type="number" inputmode="decimal" placeholder="Resting HR" value="'+(w.rhr!=null?w.rhr:'')+'" onchange="mVital(\'rhr\',this)">'
     +'</div>';
+  h+='<div class="v4-paste" onclick="v4PasteHealth()">📋 Paste from Apple Health</div>';
 
   const open=S.ui.soreOpen||full;
   h+='<div class="mc-sore-t" onclick="mSoreOpen()">'
@@ -6745,6 +6875,7 @@ function renderCmd(){
 function studyHrs7(){let n=0;for(let i=0;i<7;i++){const k=dkOffset(i);
   n+=Object.values((S.uni&&S.uni.skims[k])||{}).filter(Boolean).length*0.6;
   n+=Object.values((S.uni&&S.uni.deep[k])||{}).filter(Boolean).length*1.1;}
+  if(typeof v4StudyMin7==='function'&&v4StudyMin7()>0)return (Math.round(v4StudyMin7()/6)/10)+'h';
   return Math.round(n)+'h';}
 function travisTot(){let t=0;TRV.forEach(p=>t+=p.ts.length);return t;}
 function travisDone(){let d=0;TRV.forEach(p=>p.ts.forEach((t,i)=>{if(TVT[p.id+'_'+i])d++;}));return d;}
@@ -7637,6 +7768,501 @@ function mdRenderFile(){
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300);}
 setQuote();
 renderQuick();
+// ── prayer times · 6th of October City · Egyptian General Authority of Survey (Fajr 19.5°, Isha 17.5°, Asr standard) ──
+const V4_LOC={lat:29.94,lng:30.92};
+function v4PrayTimes(date){
+  const D2R=Math.PI/180,sin=x=>Math.sin(x*D2R),cos=x=>Math.cos(x*D2R),tan=x=>Math.tan(x*D2R);
+  const asin=x=>Math.asin(x)/D2R,acos=x=>Math.acos(x)/D2R,atan2=(y,x)=>Math.atan2(y,x)/D2R,acot=x=>Math.atan(1/x)/D2R;
+  const fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a;};
+  let y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate();
+  const Y=m<=2?y-1:y,M=m<=2?m+12:m,A=Math.floor(Y/100),B=2-A+Math.floor(A/4);
+  const jd0=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+d+B-1524.5;
+  const jDate=jd0-V4_LOC.lng/(15*24),lat=V4_LOC.lat;
+  const sun=jd=>{const D=jd-2451545.0,g=fix(357.529+0.98560028*D,360),q=fix(280.459+0.98564736*D,360);
+    const L=fix(q+1.915*sin(g)+0.020*sin(2*g),360),e=23.439-0.00000036*D;
+    const RA=atan2(cos(e)*sin(L),cos(L))/15;return{decl:asin(sin(e)*sin(L)),eqt:q/15-fix(RA,24)};};
+  const mid=t=>fix(12-sun(jDate+t).eqt,24);
+  const ang=(a,t,ccw)=>{const dc=sun(jDate+t).decl,n=mid(t);const T=acos((-sin(a)-sin(dc)*sin(lat))/(cos(dc)*cos(lat)))/15;return n+(ccw?-T:T);};
+  const asr=t=>{const dc=sun(jDate+t).decl;return ang(-acot(1+tan(Math.abs(lat-dc))),t);};
+  // two passes, as in the reference algorithm
+  let t={f:5,s:6,d:12,a:13,m:18,i:18};
+  for(let k=0;k<2;k++){const h=x=>x/24;
+    t={f:ang(19.5,h(t.f),true),s:ang(0.833,h(t.s),true),d:mid(h(t.d)),a:asr(h(t.a)),m:ang(0.833,h(t.m)),i:ang(17.5,h(t.i))};}
+  const base=Date.UTC(y,m-1,d);const out={};
+  const adj={f:0,s:0,d:1,a:0,m:1,i:0};      // +1 min safety on Dhuhr and Maghrib, as local calendars do
+  Object.keys(t).forEach(k=>{const utcH=t[k]-V4_LOC.lng/15;out[k]=new Date(base+Math.round((utcH*60+adj[k]))*60000);});
+  return out;
+}
+
+// ═══ DAWLY OS v24 — Exam Mode · Close the Day · Faith · Health import · Weekly report · Match journal ═══
+if(!S.study||typeof S.study!=='object')S.study={};     // S.study[dk]={CT:min,CE:min,PD:min}
+if(!S.exam||typeof S.exam!=='object')S.exam={};        // S.exam[m]={nL,nT,st:{L1:1,T2:2},nm:{L1:'Mesh'}}
+if(!S.pray||typeof S.pray!=='object')S.pray={};        // S.pray[dk]={f,d,a,m,i}: 1 on time · 2 late
+if(!S.quran||typeof S.quran!=='object')S.quran={};     // pages read per day
+if(S.quranGoal==null)S.quranGoal=2;
+if(!S.adhkar||typeof S.adhkar!=='object')S.adhkar={};  // S.adhkar[dk]={m:1,e:1}
+if(!S.closed||typeof S.closed!=='object')S.closed={};  // day closed at (ms)
+if(!S.restDay||typeof S.restDay!=='object')S.restDay={};
+if(!S.tmrw||typeof S.tmrw!=='object')S.tmrw={};       // S.tmrw[dk of the day it is FOR]={t,done}
+if(!Array.isArray(S.matches))S.matches=[];
+// Travis comes back on with the break season (18 Dec), once — after that the pause button is yours again
+if(new Date()>=new Date('2026-12-18T00:00:00+02:00')&&!S.travisAutoResumed){S.travisPaused=false;S.travisAutoResumed=1;try{sv();}catch(e){}}
+
+const V4E=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const V4MN={CT:'CFD',CE:'Clean Energy',PD:'Prof Dev'};
+const V4COL={CT:'var(--gold)',CE:'var(--green)',PD:'var(--blue)'};
+function v4Hm(min){min=Math.round(min||0);const h=Math.floor(min/60),m=min%60;return h?(h+'h'+(m?' '+m+'m':'')):(m+'m');}
+function v4T12(d){return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
+function v4Short(dk){return new Date(dk).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
+function v4Tomorrow(dk){const d=new Date(dk);d.setDate(d.getDate()+1);return d.toDateString();}
+
+// ══════════ EXAM MODE ══════════
+const V4_EXAMS=[
+  {m:'CT',n:'CFD',at:new Date('2026-12-13T13:00:00+02:00'),end:new Date('2026-12-13T15:00:00+02:00'),lastStudy:'2026-12-12'},
+  {m:'CE',n:'Clean Energy',at:new Date('2026-12-15T13:00:00+02:00'),end:new Date('2026-12-15T15:00:00+02:00'),lastStudy:'2026-12-14'}];
+function v4ExamLive(){return Date.now()<V4_EXAMS[1].end.getTime();}
+function v4ExamOf(m){return V4_EXAMS.find(e=>e.m===m);}
+function v4Ex(m){
+  if(!S.exam[m]){const l=Math.max(10,(S.uni&&S.uni.lect&&S.uni.lect[m])||12);S.exam[m]={nL:l,nT:l,st:{},nm:{}};}
+  const e=S.exam[m];if(!e.st)e.st={};if(!e.nm)e.nm={};return e;}
+const V4_TLBL={CT:'Lab / tutorial',CE:'Tutorial'};
+function v4Items(m){const e=v4Ex(m),a=[];
+  for(let i=1;i<=e.nL;i++)a.push({k:'L'+i,lbl:'L'+i,n:e.nm['L'+i]||('Lecture '+i),s:e.st['L'+i]||0});
+  for(let i=1;i<=e.nT;i++)a.push({k:'T'+i,lbl:'T'+i,n:e.nm['T'+i]||(V4_TLBL[m]+' '+i),s:e.st['T'+i]||0});
+  return a;}
+function v4Cov(m){const it=v4Items(m);if(!it.length)return 0;return Math.round(it.reduce((a,x)=>a+x.s,0)/(it.length*2)*100);}
+// revision days left for a module (today counts until 8 PM; CFD exam day is not a Clean Energy day)
+function v4DaysLeft(m){const ex=v4ExamOf(m);const last=new Date(ex.lastStudy+'T23:59:00+02:00');const now=new Date();
+  let n=0;const d=new Date(now);if(now.getHours()>=20)d.setDate(d.getDate()+1);d.setHours(12,0,0,0);
+  while(d<=last){const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if(!(m==='CE'&&iso==='2026-12-13'))n++;d.setDate(d.getDate()+1);}
+  return n;}
+function v4Target(m){const it=v4Items(m),left=it.reduce((a,x)=>a+(2-x.s),0),days=v4DaysLeft(m);
+  if(!left)return{n:0,left:0,days:days,next:[]};
+  const n=days>0?Math.ceil(left/days):left;
+  const next=it.filter(x=>x.s===0).concat(it.filter(x=>x.s===1)).slice(0,Math.min(n,6));
+  return{n:n,left:left,days:days,next:next};}
+function v4Cyc(m,k){const e=v4Ex(m);e.st[k]=((e.st[k]||0)+1)%3;if(!e.st[k])delete e.st[k];sv();
+  const s=e.st[k]||0;toast(s===2?'🟢 '+k+' solid — you can do it without notes':s===1?'🟡 '+k+' revised once':'⚪ '+k+' reset');v4Repaint();}
+function v4Count(m,f,d){const e=v4Ex(m);e[f]=Math.max(1,Math.min(30,(e[f]||0)+d));sv();v4Repaint();}
+function v4Name(m,k,v){const e=v4Ex(m);v=String(v||'').trim().slice(0,40);if(v)e.nm[k]=v;else delete e.nm[k];sv();}
+function v4EditTog(){S.ui=S.ui||{};S.ui.v4Edit=!S.ui.v4Edit;v4Repaint();}
+function v4Count2(ms){const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+  return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m';}
+
+// ══════════ STUDY TIMER ══════════
+function v4StudyDay(dk){return S.study[dk]||{};}
+function v4StudyMin(dk,m){const s=v4StudyDay(dk);return m?(s[m]||0):(s.CT||0)+(s.CE||0)+(s.PD||0);}
+function v4StudyMin7(off){off=off||0;let n=0;for(let i=off;i<off+7;i++)n+=v4StudyMin(dkOffset(i));return n;}
+function v4AddStudy(m,min,dk){dk=dk||DKEY();if(!S.study[dk])S.study[dk]={};S.study[dk][m]=Math.max(0,(S.study[dk][m]||0)+min);
+  if(!S.study[dk][m])delete S.study[dk][m];sv();}
+function v4Plus(m,min){v4AddStudy(m,min);toast((min>0?'+':'')+min+' min '+V4MN[m]+' · today '+v4Hm(v4StudyMin(DKEY(),m)));v4Repaint();}
+function v4TimerMs(){const t=S.timer;if(!t)return 0;return (t.acc||0)+(t.t0?Date.now()-t.t0:0);}
+function v4TStart(m){if(S.timer){if(S.timer.m===m){if(!S.timer.t0)v4TPause();return;}v4TStop(true);}
+  S.timer={m:m,t0:Date.now(),acc:0};sv();toast('▶ '+V4MN[m]+' timer on. Phone face down.');v4Repaint();}
+function v4TPause(){const t=S.timer;if(!t)return;if(t.t0){t.acc=(t.acc||0)+Date.now()-t.t0;t.t0=null;}else t.t0=Date.now();sv();v4Repaint();}
+function v4TStop(silent){const t=S.timer;if(!t)return;let min=Math.round(v4TimerMs()/60000),cap=false;
+  if(min>240){min=180;cap=true;}
+  if(min>=1)v4AddStudy(t.m,min);S.timer=null;sv();
+  if(!silent)toast(min>=1?('✅ '+v4Hm(min)+' '+V4MN[t.m]+' saved'+(cap?' (capped at 3h — forgot to stop?)':'')):'Under a minute — not saved');
+  v4Repaint();}
+function v4TimerHTML(compact){
+  const t=S.timer,dk=DKEY();
+  let h='<div class="v4-timer">';
+  if(t){const run=!!t.t0;
+    h+='<div class="v4-tm-top"><span class="pill" style="background:'+V4COL[t.m]+';color:#000;">'+V4MN[t.m]+'</span><span class="v4-tm-st">'+(run?'● studying':'❚❚ paused')+'</span></div>'
+     +'<div class="v4-tdisp'+(run?'':' paused')+'">'+v4Clock(v4TimerMs())+'</div>'
+     +'<div class="v4-row"><button class="btn" onclick="v4TPause()">'+(run?'❚❚ Pause':'▶ Resume')+'</button><button class="btn go" onclick="v4TStop()">■ Stop + save</button></div>';
+  }else{
+    h+='<div class="v4-row">'+['CT','CE'].concat(compact?[]:['PD']).map(m=>'<button class="btn v4-start" style="border-color:'+V4COL[m]+';" onclick="v4TStart(\''+m+'\')">▶ '+V4MN[m]+'</button>').join('')+'</div>';
+  }
+  const parts=['CT','CE','PD'].filter(m=>v4StudyMin(dk,m)).map(m=>V4MN[m]+' '+v4Hm(v4StudyMin(dk,m)));
+  h+='<div class="hint" style="margin-top:8px;">Today: '+(parts.length?parts.join(' · '):'nothing timed yet')+' · this week '+v4Hm(v4StudyMin7())+'</div>';
+  if(!compact)h+='<div class="v4-row" style="margin-top:8px;"><span class="hint" style="flex:1;align-self:center;">Forgot the timer?</span>'
+    +['CT','CE'].map(m=>'<button class="btn sm" onclick="v4Plus(\''+m+'\',15)">+15m '+V4MN[m]+'</button>').join('')+'</div>';
+  return h+'</div>';}
+function v4Clock(ms){const s=Math.floor(ms/1000);return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+setInterval(()=>{if(!S.timer||!S.timer.t0)return;const v=v4Clock(v4TimerMs());document.querySelectorAll('.v4-tdisp').forEach(e=>{e.textContent=v;});},1000);
+
+function v4ExamCardHTML(where){
+  const now=Date.now();
+  let h='<div class="card v4-exam"><div class="c-hd">🎯 EXAM MODE</div><div class="v4-cd">';
+  V4_EXAMS.forEach(ex=>{const ms=ex.at-now,done=now>ex.end;
+    h+='<div class="v4-cdc" style="border-color:'+V4COL[ex.m]+';"><div class="v4-cdn">'+ex.n+'</div><div class="v4-cdv" style="color:'+V4COL[ex.m]+';">'+(done?'✓ done':ms<=0?'NOW':v4Count2(ms))+'</div>'
+      +'<div class="v4-cds">'+ex.at.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' · 1–3 PM</div>'
+      +'<div class="v4-bar"><i style="width:'+v4Cov(ex.m)+'%;background:'+V4COL[ex.m]+'"></i></div><div class="v4-cds">'+v4Cov(ex.m)+'% revised</div></div>';});
+  h+='</div>';
+  // today's target — the module whose exam comes first, unless it is done
+  const mods=V4_EXAMS.filter(e=>now<e.end).map(e=>e.m);
+  mods.forEach(m=>{const t=v4Target(m);
+    if(!t.left){h+='<div class="v4-tg">'+V4MN[m]+': everything is green. Mixed questions + your wrong-answer log now.</div>';return;}
+    h+='<div class="v4-tg"><b style="color:'+V4COL[m]+';">'+V4MN[m]+'</b> · '+t.left+' steps left over '+t.days+' day'+(t.days===1?'':'s')+' → <b>'+t.n+' today</b>'
+      +'<div class="v4-chips">'+t.next.map(x=>'<span class="v4-it q'+x.s+'" onclick="v4Cyc(\''+m+'\',\''+x.k+'\')">'+x.lbl+(x.n.indexOf('Lecture ')===0||x.n.indexOf('Lab / ')===0||x.n.indexOf('Tutorial ')===0?'':' · '+V4E(x.n))+'</span>').join('')+'</div></div>';});
+  if(where==='cmd')h+=v4TimerHTML(true)+'<div class="v4-link" onclick="nav(\'uni\',document.querySelectorAll(\'.nb\')[3])">Full revision tracker → Uni</div>';
+  return h+'</div>';}
+
+function v4RenderUni(){
+  const box=document.getElementById('uni-exam');if(!box)return;
+  if(!v4ExamLive()){box.innerHTML='<div class="card"><div class="c-hd">⏱ STUDY TIMER</div>'+v4TimerHTML(false)+'</div>';return;}
+  const ed=S.ui&&S.ui.v4Edit;
+  let h=v4ExamCardHTML('uni');
+  h+='<div class="card"><div class="c-hd">⏱ STUDY TIMER</div>'+v4TimerHTML(false)+'</div>';
+  ['CT','CE'].forEach(m=>{const e=v4Ex(m),it=v4Items(m);
+    h+='<div class="card"><div class="c-hd" style="display:flex;align-items:center;"><span style="flex:1;">📚 '+V4MN[m]+' — SLIDES + '+(m==='CT'?'LABS / TUTORIALS':'TUTORIALS')+'</span><b style="color:'+V4COL[m]+';">'+v4Cov(m)+'%</b></div>'
+     +'<div class="hint" style="margin-bottom:8px;">Tap to move each one on: ⚪ not yet → 🟡 revised once → 🟢 can do it without notes.</div>'
+     +'<div class="v4-grid">'+it.map(x=>ed
+        ?'<input class="inp v4-nm" maxlength="40" placeholder="'+x.lbl+'" value="'+V4E(e.nm[x.k]||'')+'" onchange="v4Name(\''+m+'\',\''+x.k+'\',this.value)">'
+        :'<div class="v4-it q'+x.s+'" onclick="v4Cyc(\''+m+'\',\''+x.k+'\')" title="'+V4E(x.n)+'"><b>'+x.lbl+'</b>'+(e.nm[x.k]?'<span>'+V4E(e.nm[x.k])+'</span>':'')+'</div>').join('')+'</div>'
+     +'<div class="v4-row" style="margin-top:10px;flex-wrap:wrap;">'
+     +'<span class="v4-step">Lectures <button onclick="v4Count(\''+m+'\',\'nL\',-1)">−</button><b>'+e.nL+'</b><button onclick="v4Count(\''+m+'\',\'nL\',1)">+</button></span>'
+     +'<span class="v4-step">'+(m==='CT'?'Labs / tuts':'Tutorials')+' <button onclick="v4Count(\''+m+'\',\'nT\',-1)">−</button><b>'+e.nT+'</b><button onclick="v4Count(\''+m+'\',\'nT\',1)">+</button></span>'
+     +'</div></div>';});
+  h+='<div class="v4-row" style="margin:-2px 0 10px;"><button class="btn sm" onclick="v4EditTog()">'+(ed?'✓ Done naming':'✎ Name the lectures (optional)')+'</button></div>';
+  h+='<div class="callout tip"><strong>No past papers? Ask for one.</strong> This week, email or ask both lecturers for a sample or past exam paper, or at least the question style. One real paper tells you more about the exam than ten hours of slides. Until then: tutorial questions under a timer, and every miss goes in ❌ Wrong Answers.</div>';
+  box.innerHTML=h;}
+
+// ══════════ FAITH ══════════
+const V4P=[{k:'f',n:'Fajr'},{k:'d',n:'Dhuhr'},{k:'a',n:'Asr'},{k:'m',n:'Maghrib'},{k:'i',n:'Isha'}];
+function v4PDay(dk){dk=dk||DKEY();const p=S.pray[dk]||{};const out=Object.assign({},p);if(out.f==null&&S.quick[dk]&&S.quick[dk].fajr)out.f=1;return out;}
+function v4PTimes(dk){const t=v4PrayTimes(new Date(dk||DKEY()));return t;}
+function v4PNext(){const now=new Date(),t=v4PTimes();for(const p of V4P){if(t[p.k]>now)return{n:p.n,k:p.k,at:t[p.k]};}
+  const tm=v4PrayTimes(new Date(Date.now()+864e5));return{n:'Fajr',k:'f',at:tm.f,tom:true};}
+function v4Pray(k,dk){dk=dk||DKEY();if(!S.pray[dk])S.pray[dk]=Object.assign({},v4PDay(dk));const p=S.pray[dk];
+  const t=v4PTimes(dk),i=V4P.findIndex(x=>x.k===k),now=new Date();
+  const end=k==='f'?t.s:(i<4?t[V4P[i+1].k]:new Date(new Date(dk).getTime()+864e5));
+  const isToday=dk===DKEY();
+  const def=(isToday&&now>end)?2:(isToday?1:1);
+  if(!p[k])p[k]=def;else if(p[k]===def)p[k]=3-def;else delete p[k];
+  if(k==='f'){const qq=S.quick[dk]||(S.quick[dk]={fajr:false,sleep:false,deep:0,out:0,train:false});qq.fajr=p.f===1;}
+  sv();const nm=(k==='d'&&new Date(dk).getDay()===5)?"Jumu'ah":V4P[i].n;
+  toast(p[k]===1?'🕌 '+nm+' on time':p[k]===2?'🕌 '+nm+' prayed late (qada)':'↩ '+nm+' cleared');v4Repaint();}
+function v4Quran(d,dk){dk=dk||DKEY();S.quran[dk]=Math.max(0,(S.quran[dk]||0)+d);if(!S.quran[dk])delete S.quran[dk];sv();
+  if(d>0&&(S.quran[dk]||0)===S.quranGoal)toast('📖 Daily Qur\'an goal done. Allah yubarik feek.');v4Repaint();}
+function v4QGoal(){const G=[1,2,4,5,10,20];S.quranGoal=G[(G.indexOf(S.quranGoal)+1)%G.length];sv();toast('Qur\'an goal: '+S.quranGoal+' page'+(S.quranGoal>1?'s':'')+' a day');v4Repaint();}
+function v4Adh(w,dk){dk=dk||DKEY();if(!S.adhkar[dk])S.adhkar[dk]={};S.adhkar[dk][w]=!S.adhkar[dk][w];
+  if(S.adhkar[dk][w]&&S.mind&&S.mind.days){const md=(typeof mdDay==='function')?mdDay(dk):null;if(md)md.dh=true;}
+  sv();v4Repaint();}
+function v4FaithHTML(dk,compact){
+  dk=dk||DKEY();const p=v4PDay(dk),t=v4PTimes(dk),fri=new Date(dk).getDay()===5,isToday=dk===DKEY();
+  const nx=isToday?v4PNext():null;const on=V4P.filter(x=>p[x.k]===1).length,any=V4P.filter(x=>p[x.k]).length;
+  let h='<div class="v4-faith">';
+  if(!compact)h+='<div class="c-hd" style="margin-bottom:3px;">🕌 PRAYERS · '+on+'/5 on time</div>'
+    +(nx?'<div class="hint" style="margin-bottom:9px;">Next: <b style="color:var(--gold2);">'+nx.n+' '+v4T12(nx.at)+'</b> · in '+v4Count2(nx.at-Date.now())+'</div>':'');
+  h+='<div class="v4-pr">'+V4P.map(x=>{const s=p[x.k]||0,nm=(x.k==='d'&&fri)?"Jumu'ah":x.n,nxt=nx&&!nx.tom&&nx.k===x.k;
+    return '<div class="v4-pc q'+s+(nxt?' nx':'')+'" onclick="v4Pray(\''+x.k+'\',\''+dk+'\')"><b>'+nm+'</b><span>'+v4T12(t[x.k])+'</span><i>'+(s===1?'✓':s===2?'late':'·')+'</i></div>';}).join('')+'</div>';
+  const qp=S.quran[dk]||0,ad=S.adhkar[dk]||{};
+  h+='<div class="v4-row v4-fx">'
+   +'<span class="v4-step">📖 <button onclick="v4Quran(-1,\''+dk+'\')">−</button><b style="color:'+(qp>=S.quranGoal?'var(--green)':'var(--text)')+'">'+qp+'</b><button onclick="v4Quran(1,\''+dk+'\')">+</button><em onclick="v4QGoal()">/'+S.quranGoal+' pg</em></span>'
+   +'<span class="v4-ch'+(ad.m?' on':'')+'" onclick="v4Adh(\'m\',\''+dk+'\')">☀️ Morning adhkar</span>'
+   +'<span class="v4-ch'+(ad.e?' on':'')+'" onclick="v4Adh(\'e\',\''+dk+'\')">🌙 Evening adhkar</span></div>';
+  if(!compact)h+='<div class="hint" style="margin-top:6px;">Tap a prayer: ✓ on time → late → clear. Times are calculated for 6th of October and can be a minute or two off your mosque. Tap the page goal to change it.</div>';
+  return h+'</div>';}
+
+// ══════════ APPLE HEALTH IMPORT ══════════
+function v4Num(x){if(x==null||x==='')return null;const v=parseFloat(String(x).replace(',','.').replace(/[^\d.]/g,''));return isNaN(v)?null:v;}
+function v4ParseSleep(x){if(x==null||x==='')return null;const s=String(x).trim();
+  const hm=s.match(/^(\d{1,2})[:h ]\s*(\d{1,2})/);if(hm)return +hm[1]+(+hm[2])/60;
+  const v=v4Num(s);if(v==null)return null;return v>1440?v/3600:v>24?v/60:v;}   // seconds or minutes from Shortcuts
+function v4ApplyHealth(o,dk){dk=dk||DKEY();
+  const hrv=v4Num(o.hrv),rhr=v4Num(o.rhr),sl=v4ParseSleep(o.sleep),st=v4Num(o.steps);const got=[];
+  if(!S.watch[dk])S.watch[dk]={};const w=S.watch[dk];
+  if(hrv&&hrv>5&&hrv<300){w.hrv=Math.round(hrv);got.push('HRV '+w.hrv);}
+  if(rhr&&rhr>25&&rhr<130){w.rhr=Math.round(rhr);got.push('RHR '+w.rhr);}
+  if(sl&&sl>0.5&&sl<16){w.asleep=Math.round(sl*60);got.push('sleep '+v4Hm(w.asleep));}
+  if(st&&st>0&&st<100000){w.steps=Math.round(st);got.push(w.steps.toLocaleString('en-US')+' steps');}
+  if(!got.length){toast('Nothing readable came from Health');return false;}
+  w.src='health';sv();
+  try{renderMorning();}catch(e){}try{renderRec();}catch(e){}try{renderCmd();}catch(e){}v4Repaint();
+  toast('❤️ From Health · '+got.join(' · '));return true;}
+function v4ParseHealthText(t){t=String(t||'');const g=re=>{const m=t.match(re);return m?m[1]:null;};
+  return{hrv:g(/hrv\D{0,4}([\d.,]+)/i),rhr:g(/(?:rhr|resting)\D{0,6}([\d.,]+)/i),sleep:g(/sleep\D{0,4}([\d.,:h ]+?\d)(?!\d)/i),steps:g(/steps\D{0,4}([\d.,]+)/i)};}
+async function v4PasteHealth(){
+  try{const t=await navigator.clipboard.readText();if(!/hrv|rhr|sleep|resting|steps/i.test(t||'')){toast('Run the “Dawly Health” Shortcut first, then tap Paste');return;}
+    v4ApplyHealth(v4ParseHealthText(t));}catch(e){toast('Paste was blocked. Allow paste, or type the numbers');}}
+async function v4CloudNewer(){
+  if(!(typeof syncConfigured==='function'&&syncConfigured()))return false;
+  try{const r=await fetch('https://api.jsonbin.io/v3/b/'+SYNC.binId+'/latest',{headers:{'X-Master-Key':SYNC.key}});if(!r.ok)return false;
+    const j=await r.json(),rec=j.record;return !!(rec&&rec.ts&&rec.S&&rec.ts>(S._ts||0));}catch(e){return false;}}
+async function v4Boot(){
+  try{
+    const p=new URLSearchParams(location.search);
+    if(['hrv','rhr','sleep','steps'].some(k=>p.has(k))){
+      // never write an import on top of an older copy — pull the newest data first (the reload keeps the link)
+      let tries=+(sessionStorage.getItem('v4imp')||0);
+      if(tries<2&&await v4CloudNewer()){sessionStorage.setItem('v4imp',tries+1);pullSync(false);return;}
+      sessionStorage.removeItem('v4imp');
+      v4ApplyHealth({hrv:p.get('hrv'),rhr:p.get('rhr'),sleep:p.get('sleep'),steps:p.get('steps')});
+      history.replaceState(null,'',location.pathname+location.hash);
+    }
+  }catch(e){console.error('v24 import',e);}
+  if(location.hash==='#close')v4CtdOpen();
+}
+window.addEventListener('hashchange',()=>{if(location.hash==='#close')v4CtdOpen();});
+
+// ══════════ CLOSE THE DAY — one screen, 60 seconds ══════════
+function v4CtdDk(){const n=new Date();return n.getHours()<4?dkOffset(1):DKEY();}   // after midnight you are still closing yesterday
+function v4CtdOpen(){let el=document.getElementById('v4-ctd');
+  if(!el){el=document.createElement('div');el.id='v4-ctd';el.className='v4-ctd';document.body.appendChild(el);}
+  el.classList.add('show');document.body.classList.add('v4-noscroll');v4CtdRender();el.scrollTop=0;}
+function v4CtdClose(){const el=document.getElementById('v4-ctd');if(el)el.classList.remove('show');document.body.classList.remove('v4-noscroll');
+  if(location.hash==='#close')history.replaceState(null,'',location.pathname+location.search);
+  try{renderCmd();}catch(e){}}
+function v4Mind(dk){return (typeof mdDay==='function')?mdDay(dk):((S.mind.days[dk]=S.mind.days[dk]||{}));}
+function v4MSet(k,v){const dk=v4CtdDk(),d=v4Mind(dk);d[k]=v;sv();v4CtdRender();}
+function v4MCnt(k,dl){const dk=v4CtdDk(),d=v4Mind(dk);d[k]=Math.max(0,(d[k]||0)+dl);if(k==='c'&&(d.u||0)<d.c)d.u=d.c;if(k==='u'&&(d.c||0)>d.u)d.c=d.u;sv();v4CtdRender();}
+function v4MNote(v){const d=v4Mind(v4CtdDk());d.n=String(v).slice(0,240);sv();}
+function v4Tm(v){const dk=v4Tomorrow(v4CtdDk());v=String(v||'').trim().slice(0,90);if(v)S.tmrw[dk]={t:v,done:false};else delete S.tmrw[dk];sv();}
+function v4Sleep(h){const dk=v4CtdDk();if(!S.watch[dk])S.watch[dk]={};S.watch[dk].asleep=Math.round(h*60);sv();v4CtdRender();}
+function v4Vit(k,el){const dk=v4CtdDk();if(!S.watch[dk])S.watch[dk]={};const v=parseFloat(el.value);if(!isNaN(v)&&v>0)S.watch[dk][k]=v;else delete S.watch[dk][k];sv();}
+function v4Tennis(){const g=id=>{const e=document.getElementById(id);return e?parseInt(e.value):NaN;};
+  const mins=g('v4-tmin'),hr=g('v4-thr');if(!mins||mins<1){toast('Minutes?');return;}
+  const dk=v4CtdDk();if(!S.workouts[dk])S.workouts[dk]=[];S.workouts[dk].push({t:'tennis',mins:mins,avgHR:hr||null,ts:new Date().toISOString()});
+  const qq=S.quick[dk]||(S.quick[dk]={fajr:false,sleep:false,deep:0,out:0,train:false});qq.train=true;sv();
+  toast(hr&&typeof trimpToStrain==='function'?'🎾 Logged · strain +'+trimpToStrain(trimp(mins,hr)):'🎾 Logged');v4CtdRender();}
+function v4Rest(){const dk=v4CtdDk();S.restDay[dk]=!S.restDay[dk];if(!S.restDay[dk])delete S.restDay[dk];sv();v4CtdRender();}
+function v4Go(tab,sub){v4CtdClose();const i=['id','cmd','today','uni','exo','travis','ath','mind','rev'].indexOf(tab);nav(tab,document.querySelectorAll('.nb')[i]);
+  if(sub&&tab==='ath'){const b=[...document.querySelectorAll('#ath-tabs .stab')].find(x=>x.textContent.indexOf(sub)>=0);if(b)b.click();}}
+function v4Trained(dk){const g=S.gym&&S.gym.sess&&S.gym.sess[dk];const gv=g&&typeof gySessVol==='function'?gySessVol(g):0;
+  const tn=((S.workouts&&S.workouts[dk])||[]);return{gym:gv>0?{n:(g.n||'Gym').split('—')[0].trim(),v:gv}:null,wk:tn};}
+function v4CtdParts(dk){
+  const w=wd(dk),p=v4PDay(dk),f=(S.fuel&&S.fuel.log&&S.fuel.log[dk])||[],tr=v4Trained(dk),md=(S.mind.days[dk]&&typeof S.mind.days[dk]==='object')?S.mind.days[dk]:{};
+  return{sleep:w.asleep!=null,faith:V4P.every(x=>p[x.k]),food:f.length>0,train:!!(tr.gym||tr.wk.length||S.restDay[dk]),
+    study:v4StudyMin(dk)>0,mind:md.a!=null,tmrw:!!S.tmrw[v4Tomorrow(dk)]};}
+function v4Sec(ok,icon,title,body){return '<div class="v4-sec'+(ok?' ok':'')+'"><div class="v4-sh"><span>'+icon+' '+title+'</span><i>'+(ok?'✓':'')+'</i></div>'+body+'</div>';}
+function v4CtdRender(){
+  const el=document.getElementById('v4-ctd');if(!el||!el.classList.contains('show'))return;
+  const dk=v4CtdDk(),w=wd(dk),P=v4CtdParts(dk),nOk=Object.values(P).filter(Boolean).length,nAll=Object.keys(P).length;
+  const md=(S.mind.days[dk]&&typeof S.mind.days[dk]==='object')?S.mind.days[dk]:{};
+  const closed=S.closed[dk];
+  let h='<div class="v4-ctd-in"><div class="v4-ctd-top"><div><div class="v4-k">🌙 CLOSE THE DAY</div><div class="v4-ctd-d">'+v4Short(dk)+' · '+nOk+'/'+nAll+' done</div></div><button class="v4-x" onclick="v4CtdClose()">✕</button></div>'
+   +'<div class="v4-bar big"><i style="width:'+Math.round(nOk/nAll*100)+'%"></i></div>';
+  if(closed&&!(S.ui&&S.ui.v4Reopen)){h+=v4CtdDone(dk,P,nOk,nAll)+'</div>';el.innerHTML=h;return;}
+  // 1 · body
+  const cur=w.asleep!=null?Math.round(w.asleep/60*2)/2:null;
+  h+=v4Sec(P.sleep,'❤️','Last night + Watch',
+    '<div class="v4-chips">'+SLEEP_CHIPS.map(x=>'<span class="v4-ch'+(cur===x?' on':'')+'" onclick="v4Sleep('+x+')">'+x+'h</span>').join('')+'</div>'
+    +'<div class="v4-row" style="margin-top:8px;"><input class="inp" type="number" inputmode="decimal" placeholder="HRV" value="'+(w.hrv!=null?w.hrv:'')+'" onchange="v4Vit(\'hrv\',this)">'
+    +'<input class="inp" type="number" inputmode="decimal" placeholder="Resting HR" value="'+(w.rhr!=null?w.rhr:'')+'" onchange="v4Vit(\'rhr\',this)"></div>'
+    +'<div class="v4-paste" onclick="v4PasteHealth().then(()=>v4CtdRender())">📋 Paste from Apple Health</div>');
+  // 2 · faith
+  h+=v4Sec(P.faith,'🕌','Prayers, Qur\'an, adhkar',v4FaithHTML(dk,true));
+  // 3 · food
+  const kc=typeof f3KDay==='function'?Math.round(f3KDay(dk)||0):0,pr=typeof protToday==='function'?Math.round(protToday(dk)||0):0;
+  const tK=(S.fuel&&S.fuel.tgtK)||3200,tP=typeof protTarget==='function'?protTarget():120;
+  h+=v4Sec(P.food,'🍚','Food',
+    '<div class="v4-two"><div><b>'+kc.toLocaleString('en-US')+'</b><span>/ '+tK.toLocaleString('en-US')+' kcal</span><div class="v4-bar"><i style="width:'+Math.min(100,Math.round(kc/tK*100))+'%;background:var(--gold)"></i></div></div>'
+    +'<div><b>'+pr+'</b><span>/ '+tP+' g protein</span><div class="v4-bar"><i style="width:'+Math.min(100,Math.round(pr/tP*100))+'%;background:var(--green)"></i></div></div></div>'
+    +'<div class="v4-link" onclick="v4Go(\'ath\',\'Fuel\')">'+(P.food?'Add anything you missed':'Nothing logged — add today\'s meals')+' → Fuel</div>');
+  // 4 · training
+  const tr=v4Trained(dk);let tb='';
+  if(tr.gym)tb+='<div class="v4-done">🏋️ '+V4E(tr.gym.n)+' · '+Math.round(tr.gym.v).toLocaleString('en-US')+' kg moved</div>';
+  tr.wk.forEach(x=>{tb+='<div class="v4-done">🎾 '+V4E(x.t)+' · '+x.mins+' min'+(x.avgHR?' · avg '+x.avgHR+' bpm':'')+'</div>';});
+  tb+='<div class="v4-row" style="margin-top:6px;"><input class="inp" id="v4-tmin" type="number" inputmode="numeric" placeholder="Tennis min"><input class="inp" id="v4-thr" type="number" inputmode="numeric" placeholder="Avg HR"><button class="btn go" onclick="v4Tennis()">+ Tennis</button></div>'
+    +'<div class="v4-row" style="margin-top:6px;"><span class="v4-ch'+(S.restDay[dk]?' on':'')+'" onclick="v4Rest()">😌 Rest day</span>'
+    +'<span class="v4-link" style="margin:0;" onclick="v4Go(\'ath\',\'Gym\')">Gym sets → Athlete</span><span class="v4-link" style="margin:0;" onclick="v4MatchOpen()">Match play → journal</span></div>';
+  h+=v4Sec(P.train,'💪','Training',tb);
+  // 5 · study
+  const sm=['CT','CE','PD'].map(m=>[m,v4StudyMin(dk,m)]);
+  h+=v4Sec(P.study,'📚','Study',
+    '<div class="v4-row">'+sm.map(([m,n])=>'<div class="v4-sm" style="border-color:'+V4COL[m]+';"><b>'+v4Hm(n)+'</b><span>'+V4MN[m]+'</span></div>').join('')+'</div>'
+    +'<div class="v4-row" style="margin-top:6px;">'+['CT','CE'].map(m=>'<button class="btn sm" onclick="v4AddStudy(\''+m+'\',30,v4CtdDk());v4CtdRender()">+30m '+V4MN[m]+'</button>').join('')+'</div>'
+    +(v4ExamLive()?'<div class="hint" style="margin-top:6px;">CFD '+v4Cov('CT')+'% · Clean Energy '+v4Cov('CE')+'% revised</div>':''));
+  // 6 · mind
+  const a=md.a;
+  h+=v4Sec(P.mind,'🧠','Mind',
+    '<div class="hint" style="margin-bottom:6px;">Anxiety today, 0 to 10</div><div class="v4-scale">'+[0,1,2,3,4,5,6,7,8,9,10].map(n=>'<span class="'+(a===n?'on':'')+'" style="'+(a===n?'background:'+(typeof mdACol==='function'?mdACol(n):'var(--purple)')+';':'')+'" onclick="v4MSet(\'a\','+n+')">'+n+'</span>').join('')+'</div>'
+    +'<div class="v4-row" style="margin-top:8px;"><span class="v4-step">Urges <button onclick="v4MCnt(\'u\',-1)">−</button><b>'+(md.u||0)+'</b><button onclick="v4MCnt(\'u\',1)">+</button></span>'
+    +'<span class="v4-step">Checked <button onclick="v4MCnt(\'c\',-1)">−</button><b style="color:var(--purple)">'+(md.c||0)+'</b><button onclick="v4MCnt(\'c\',1)">+</button></span></div>'
+    +'<input class="inp" style="width:100%;margin-top:8px;" maxlength="240" placeholder="One line about today" value="'+V4E(md.n||'')+'" onchange="v4MNote(this.value)">'
+    +'<div class="v4-link" onclick="v4Go(\'mind\')">Body, triggers and beliefs → full check-in in Mind</div>');
+  // 7 · tomorrow
+  const tm=S.tmrw[v4Tomorrow(dk)];
+  h+=v4Sec(P.tmrw,'🎯','Tomorrow — the first thing you\'ll do',
+    '<input class="inp" style="width:100%;" maxlength="90" placeholder="e.g. CFD L7 tutorial questions, 45 min, before the phone" value="'+V4E(tm?tm.t:'')+'" onchange="v4Tm(this.value)">'
+    +'<div class="hint" style="margin-top:6px;">It will be waiting at the top of Command in the morning.</div>');
+  h+='<button class="btn go v4-closebtn" onclick="v4CtdFinish()">✓ Close the day</button>';
+  if(nOk<nAll)h+='<div class="hint" style="text-align:center;margin-top:8px;">You can close it with gaps. A closed day with gaps beats an empty one.</div>';
+  el.innerHTML=h+'</div>';}
+function v4CtdFinish(){const dk=v4CtdDk();S.closed[dk]=Date.now();if(S.ui)S.ui.v4Reopen=false;
+  const md=S.mind.days[dk];if(md&&typeof md==='object'&&md.a!=null&&!md.done)md.done=Date.now();
+  sv();v4CtdRender();const el=document.getElementById('v4-ctd');if(el)el.scrollTop=0;}
+function v4Reopen(){S.ui=S.ui||{};S.ui.v4Reopen=true;v4CtdRender();}
+function v4CtdDone(dk,P,nOk,nAll){
+  const wins=[];const tr=v4Trained(dk),p=v4PDay(dk),on=V4P.filter(x=>p[x.k]===1).length,sm=v4StudyMin(dk);
+  if(tr.gym)wins.push('🏋️ '+V4E(tr.gym.n)+' done');if(tr.wk.length)wins.push('🎾 '+tr.wk.reduce((a,x)=>a+x.mins,0)+' min on court');
+  if(sm)wins.push('📚 '+v4Hm(sm)+' of study');if(on)wins.push('🕌 '+on+'/5 prayers on time');
+  if((S.quran[dk]||0)>=S.quranGoal)wins.push('📖 Qur\'an goal');
+  const pr=typeof protToday==='function'?protToday(dk):0,tP=typeof protTarget==='function'?protTarget():120;if(pr>=tP)wins.push('🥩 protein hit');
+  const md=S.mind.days[dk];if(md&&md.u&&md.u>(md.c||0))wins.push('⏳ held '+(md.u-(md.c||0))+' of '+md.u+' urges');
+  const tm=S.tmrw[v4Tomorrow(dk)];
+  return '<div class="v4-fin"><div class="v4-fin-big">Day closed.</div><div class="v4-fin-s">'+nOk+' of '+nAll+' logged</div>'
+   +(wins.length?'<div class="v4-wins">'+wins.map(x=>'<div>'+x+'</div>').join('')+'</div>':'')
+   +(tm?'<div class="v4-tmrw">🎯 Tomorrow starts with: <b>'+V4E(tm.t)+'</b></div>':'')
+   +'<div class="v4-dua"><div class="v4-ar">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div><div>Bismika Allahumma amutu wa ahya. In Your name, O Allah, I die and I live.</div><div class="hint">The dua before sleep · Sahih al-Bukhari 6324</div></div>'
+   +'<div class="v4-row" style="justify-content:center;margin-top:14px;"><button class="btn" onclick="v4Reopen()">Edit</button><button class="btn go" onclick="v4CtdClose()">Sleep well 🌙</button></div></div>';}
+
+// ══════════ MATCH-PLAY JOURNAL ══════════
+const V4NRV=['😌','🙂','😐','😬','😰'];
+function v4MatchOpen(){v4CtdClose();v4Go('ath','Tennis');setTimeout(()=>{const e=document.getElementById('v4-match');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},150);}
+function v4MF(k,v){S.ui=S.ui||{};S.ui.mf=S.ui.mf||{};S.ui.mf[k]=v;v4RenderMatches();}
+function v4MatchAdd(){const g=id=>{const e=document.getElementById(id);return e?e.value.trim():'';};const f=(S.ui&&S.ui.mf)||{};
+  const opp=g('v4-mo'),sc=g('v4-ms');if(!f.r){toast('Won or lost?');return;}if(!f.n){toast('How nervous before? Tap a face');return;}
+  S.matches.unshift({dk:DKEY(),ts:Date.now(),opp:opp.slice(0,30),sc:sc.slice(0,24),r:f.r,nv:f.n,ok:g('v4-mw').slice(0,80),fx:g('v4-mx').slice(0,80)});
+  S.ui.mf={};sv();toast(f.r==='W'?'🏆 Win logged':'📒 Loss logged — the fix is the useful part');v4RenderMatches();}
+function v4MatchDel(ts){S.matches=S.matches.filter(x=>x.ts!==ts);sv();v4RenderMatches();}
+function v4MatchStats(list){list=list||S.matches;const W=list.filter(x=>x.r==='W').length,L=list.length-W;
+  const calm=list.filter(x=>x.nv<=2),nerv=list.filter(x=>x.nv>=4);
+  const pct=a=>a.length?Math.round(a.filter(x=>x.r==='W').length/a.length*100):null;
+  return{W:W,L:L,calm:pct(calm),nerv:pct(nerv),nc:calm.length,nn:nerv.length};}
+function v4RenderMatches(){
+  const box=document.getElementById('v4-match');if(!box)return;const f=(S.ui&&S.ui.mf)||{};const st=v4MatchStats();
+  let h='<div class="sec-ttl">🏆 Match-play journal</div>'
+   +'<div class="hint" style="margin-bottom:8px;">Every practice set or match at the academy. The point is to learn your nerves, not just the score.</div>'
+   +'<div class="v4-row"><input class="inp" id="v4-mo" placeholder="Opponent" maxlength="30"><input class="inp" id="v4-ms" placeholder="Score e.g. 6-4" maxlength="24" style="flex:0 0 108px;"></div>'
+   +'<div class="v4-row" style="margin-top:7px;align-items:center;"><span class="v4-ch'+(f.r==='W'?' on':'')+'" onclick="v4MF(\'r\',\'W\')">Won</span><span class="v4-ch'+(f.r==='L'?' on':'')+'" onclick="v4MF(\'r\',\'L\')">Lost</span>'
+   +'<span class="hint" style="margin-left:6px;">nerves before</span>'+V4NRV.map((e,i)=>'<span class="v4-face'+(f.n===i+1?' on':'')+'" onclick="v4MF(\'n\','+(i+1)+')">'+e+'</span>').join('')+'</div>'
+   +'<input class="inp" id="v4-mw" style="width:100%;margin-top:7px;" maxlength="80" placeholder="What worked">'
+   +'<input class="inp" id="v4-mx" style="width:100%;margin-top:7px;" maxlength="80" placeholder="ONE thing to fix — this goes to Friday\'s private">'
+   +'<button class="btn go" style="width:100%;margin-top:8px;" onclick="v4MatchAdd()">+ Log the match</button>';
+  if(S.matches.length){
+    h+='<div class="v4-mst"><div><b>'+st.W+'–'+st.L+'</b><span>record</span></div><div><b>'+(st.calm==null?'—':st.calm+'%')+'</b><span>win % calm (😌🙂)</span></div><div><b>'+(st.nerv==null?'—':st.nerv+'%')+'</b><span>win % nervous (😬😰)</span></div></div>';
+    if(st.nc>=2&&st.nn>=2&&st.calm-st.nerv>=20)h+='<div class="insight-line" style="margin:8px 0;">• You win '+st.calm+'% when calm and '+st.nerv+'% when nervous. Nerves are costing you points. Before the next one: 30-serve ritual, then 4 slow breaths between points.</div>';
+    const fx=S.matches.filter(x=>x.fx).slice(0,1)[0];if(fx)h+='<div class="hint" style="margin:6px 0;">Bring to Friday\'s private: <b style="color:var(--text);">'+V4E(fx.fx)+'</b></div>';
+    h+=S.matches.slice(0,8).map(x=>'<div class="log-row"><span class="log-date">'+new Date(x.dk).getDate()+'/'+(new Date(x.dk).getMonth()+1)+'</span><span class="log-txt"><b style="color:'+(x.r==='W'?'var(--green)':'#f05555')+'">'+x.r+'</b> '+(x.sc?V4E(x.sc)+' ':'')+(x.opp?'vs '+V4E(x.opp):'')+(x.fx?'<br><span class="hint">fix: '+V4E(x.fx)+'</span>':'')+'</span><span class="log-meta">'+V4NRV[(x.nv||1)-1]+'</span><span class="log-x" onclick="v4MatchDel('+x.ts+')">✕</span></div>').join('');
+  }
+  box.innerHTML=h;}
+
+// ══════════ COMMAND ══════════
+function v4TmDone(){const t=S.tmrw[DKEY()];if(t){t.done=!t.done;sv();if(t.done)toast('✅ Done. Yesterday-you would be proud.');v4RenderCmd();}}
+function v4RenderCmd(){
+  const box=document.getElementById('cd-v24');if(!box)return;const dk=DKEY(),now=new Date(),h0=now.getHours();let h='';
+  const tm=S.tmrw[dk];
+  if(tm)h+='<div class="card v4-tm'+(tm.done?' done':'')+'" onclick="v4TmDone()"><div class="v4-k">🎯 LAST NIGHT YOU DECIDED</div><div class="v4-tmt">'+V4E(tm.t)+'</div><div class="hint">'+(tm.done?'✓ done — tap to undo':'Do this before anything else. Tap when done.')+'</div></div>';
+  if(v4ExamLive())h+=v4ExamCardHTML('cmd');
+  else if(S.timer)h+='<div class="card"><div class="c-hd">⏱ STUDY TIMER</div>'+v4TimerHTML(true)+'</div>';
+  h+='<div class="card">'+v4FaithHTML(dk,false)+'</div>';
+  const cdk=v4CtdDk(),closed=S.closed[cdk],P=v4CtdParts(cdk),n=Object.values(P).filter(Boolean).length;
+  h+='<div class="v4-ctdbtn'+(closed?' done':h0>=18||h0<4?' hot':'')+'" onclick="v4CtdOpen()"><span>🌙</span><div><b>'+(closed?'Day closed':'Close the day')+'</b><small>'+(closed?n+'/7 logged · tap to edit':'Everything in one screen · about 60 seconds · '+n+'/7 so far')+'</small></div><i>›</i></div>';
+  if(now.getDay()===5||now.getDay()===6)h+='<div class="v4-ctdbtn rep" onclick="v4Go(\'rev\')"><span>📰</span><div><b>Your weekly report is ready</b><small>Wins, one thing to fix, next week\'s focus</small></div><i>›</i></div>';
+  box.innerHTML=h;}
+function v4Repaint(){try{v4RenderCmd();}catch(e){}try{v4RenderUni();}catch(e){}try{v4CtdRender();}catch(e){}
+  try{const p=document.getElementById('pg-uni');if(p&&p.classList.contains('active')&&typeof renderUni==='function'){/* uni stats */const e=document.getElementById('uni-hrs');if(e)e.textContent=v4UniHrs();}}catch(e){}}
+function v4UniHrs(){const real=v4StudyMin7()/60;let sc=0,dc=0;for(let i=0;i<7;i++){const k=dkOffset(i);sc+=Object.values((S.uni.skims||{})[k]||{}).filter(Boolean).length;dc+=Object.values((S.uni.deep||{})[k]||{}).filter(Boolean).length;}
+  return real>0?(Math.round(real*10)/10)+'h':Math.round(sc*0.6+dc*1.5)+'h';}
+
+// ══════════ WEEKLY REPORT (Review) ══════════
+function v4Prayed(dk){const p=v4PDay(dk);return V4P.filter(x=>p[x.k]===1).length;}
+function v4PrayLogged(dk){const p=v4PDay(dk);return V4P.some(x=>p[x.k]);}
+function v4Report(){
+  const tw=rvDays(7),lw=[];for(let i=13;i>=7;i--)lw.push(dkOffset(i));
+  const avg=(fn,ds)=>rvAvg(ds.map(fn)),sum=(fn,ds)=>ds.reduce((a,d)=>a+(fn(d)||0),0);
+  const tK=(S.fuel&&S.fuel.tgtK)||3200,tP=(typeof protTarget==='function')?protTarget():120;
+  const pr=ds=>{const l=ds.filter(v4PrayLogged);return l.length?Math.round(l.reduce((a,d)=>a+v4Prayed(d),0)/(l.length*5)*100):null;};
+  const M=[
+    {k:'sleep',ic:'😴',n:'Sleep',u:' h',a:avg(rvSleep,tw),b:avg(rvSleep,lw),t:7.5,up:true,dp:1,fix:'Sleep averaged {a} h. Bedtime is the first thing to protect — it feeds the gym, the exams and the anxiety.'},
+    {k:'prot',ic:'🥩',n:'Protein',u:' g/day',a:avg(rvProt,tw),b:avg(rvProt,lw),t:tP,up:true,fix:'Protein averaged {a} g against '+tP+' g. One extra shake or a second portion of chicken closes most of it.'},
+    {k:'kcal',ic:'🍽',n:'Calories',u:' kcal/day',a:avg(rvKcal,tw),b:avg(rvKcal,lw),t:tK*0.9,up:true,fix:'Calories averaged {a}. You are trying to gain — under target means no growth, whatever happens in the gym.'},
+    {k:'gym',ic:'🏋️',n:'Gym sessions',u:'',a:sum(rvGymDone,tw),b:sum(rvGymDone,lw),t:v4ExamLive()?3:5,up:true,fix:'{a} gym sessions logged. Log every set, even on light days — the graphs only see what you log.'},
+    {k:'study',ic:'⏱',n:'Study (timer)',u:' h',a:v4StudyMin7(0)/60,b:v4StudyMin7(7)/60,t:v4ExamLive()?20:0,up:true,dp:1,fix:'{a} h of timed study. Start the timer every block — it is the only honest number for exam prep.'},
+    {k:'pray',ic:'🕌',n:'Prayers on time',u:'%',a:pr(tw),b:pr(lw),t:100,up:true,fix:'{a}% of prayers on time. Pick the one you miss most and anchor it to a block that already exists.'},
+    {k:'quran',ic:'📖',n:'Qur\'an pages',u:'',a:sum(d=>S.quran[d]||0,tw),b:sum(d=>S.quran[d]||0,lw),t:S.quranGoal*7,up:true,fix:'{a} pages this week. Two pages after Fajr, before the phone, is the easiest place for it.'},
+    {k:'anx',ic:'🧠',n:'Anxiety',u:'/10',a:avg(rvAnx,tw),b:avg(rvAnx,lw),t:null,up:false,dp:1,fix:'Anxiety averaged {a}/10. Open Mind → Path and do this week\'s step, not just the check-in.'},
+    {k:'closed',ic:'🌙',n:'Days closed',u:'/7',a:tw.filter(d=>S.closed[d]).length,b:lw.filter(d=>S.closed[d]).length,t:7,up:true,fix:'You closed {a} of 7 days. The calendar alert at night opens straight to Close the Day — 60 seconds.'}];
+  const f=(m,v)=>v==null?'—':(m.dp?rvR1(v):rvFmt(v));
+  // wins: hit target, or clearly better than last week
+  const wins=[];M.forEach(m=>{if(m.a==null||(m.a===0&&m.k!=='anx'))return;
+    const hit=m.t!=null&&m.t>0&&(m.up?m.a>=m.t:m.a<=m.t);const better=m.b!=null&&(m.up?m.a>m.b*1.05:m.a<m.b*0.92);
+    if(hit)wins.push({s:2,t:m.ic+' '+m.n+': '+f(m,m.a)+m.u+(m.b!=null&&better?' (up from '+f(m,m.b)+')':' — on target')});
+    else if(better)wins.push({s:1,t:m.ic+' '+m.n+': '+f(m,m.a)+m.u+', better than last week\'s '+f(m,m.b)});});
+  wins.sort((a,b)=>b.s-a.s);
+  // PRs this week
+  try{let prs=0;rvExList().forEach(n=>{let b=0;gyHist(n).forEach(x=>{x.sets.forEach(s=>{const e=gyE1(s.w,s.r);if(e>b+0.01){if(b>0&&tw.indexOf(x.dk)>=0)prs++;b=e;}});});});
+    if(prs)wins.unshift({s:3,t:'🏆 '+prs+' new PR'+(prs>1?'s':'')+' in the gym'});}catch(e){}
+  const mw=S.matches.filter(x=>tw.indexOf(x.dk)>=0);if(mw.length){const W=mw.filter(x=>x.r==='W').length;wins.push({s:1,t:'🎾 Match play '+W+'–'+(mw.length-W)});}
+  // the one fix: furthest below target among things he actually tracks; unlogged beats low
+  let fix=null,worst=2;
+  M.forEach(m=>{if(m.k==='anx'){if(m.a!=null&&m.a>=6&&worst>0.5){fix=m;worst=0.5;}return;}
+    if(!m.t)return;const r=m.a==null?0:m.a/m.t;if(r<worst&&r<0.9){worst=r;fix=m;}});
+  let fixT='Nothing is clearly behind. Keep the same week.';
+  if(fix){fixT=fix.a==null||fix.a===0?(fix.ic+' '+fix.n+': nothing logged this week. One tap a day is enough to see it.'):(fix.ic+' '+fix.fix.replace('{a}',f(fix,fix.a)));}
+  // focus for next week
+  const now=new Date();let focus;
+  if(now<V4_EXAMS[0].end){const c=v4Cov('CT'),e=v4Cov('CE');focus='CFD from '+c+'% to 100% before Sat 12 Dec, Clean Energy from '+e+'% to 100% by Mon 14 Dec. Timer on every block. Ask both lecturers for a sample paper.';}
+  else if(now<V4_EXAMS[1].end)focus='Clean Energy: the big arguments out loud, your wrong-answer log, 8 hours of sleep before the exam.';
+  else if(now<new Date('2026-12-18'))focus='Two days off. Sleep, family, nothing to log but the basics. Full throttle from Friday 18 Dec.';
+  else focus='Break season: ExoGuard deep blocks every weekday (expo is 1 May), Travis back on, all 5 lifts in the split, academy Mon + Sat.';
+  const fri=now.getDay()===5||now.getDay()===6;
+  return '<div class="card v4-rep"><div class="c-hd">📰 '+(fri?'YOUR WEEKLY REPORT':'THIS WEEK SO FAR')+' · '+v4Short(tw[0])+' – '+v4Short(tw[6])+'</div>'
+   +'<div class="v4-rk">WINS</div>'+(wins.length?wins.slice(0,4).map(w=>'<div class="v4-ri">'+w.t+'</div>').join(''):'<div class="v4-ri hint">Log a few days and your wins show up here.</div>')
+   +'<div class="v4-rk">ONE THING TO FIX</div><div class="v4-ri">'+fixT+'</div>'
+   +'<div class="v4-rk">NEXT WEEK\'S FOCUS</div><div class="v4-ri">'+focus+'</div></div>';}
+function v4RvExtra(days,L){
+  let h='';
+  const ct=days.map(d=>Math.round(v4StudyMin(d,'CT')/6)/10),ce=days.map(d=>Math.round((v4StudyMin(d,'CE')+v4StudyMin(d,'PD'))/6)/10);
+  const tot=ct.reduce((a,v,i)=>a+v+ce[i],0),wk=v4StudyMin7(0)/60,pw=v4StudyMin7(7)/60;
+  h+='<div class="card rv-card"><div class="rv-h"><div class="c-hd" style="margin:0;">⏱ STUDY HOURS</div><div class="rv-big">'+rvR1(wk)+'<small>h this week</small></div></div>'
+   +'<div style="margin:2px 0 8px;">'+rvDelta(wk,pw||null,' h',true,true,'vs last week')+'</div>'
+   +(tot?rvStack(ct,ce,L):'<div class="rv-empty">Start the study timer (Uni tab or Command) and your hours show up here.</div>')
+   +'<div class="md-key" style="display:flex;gap:12px;font-family:DM Mono,monospace;font-size:8px;color:var(--muted2);margin-top:6px;"><span><b style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--gold);margin-right:4px;"></b>CFD</span><span><b style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--blue);margin-right:4px;"></b>Clean Energy + PD</span></div></div>';
+  const pv=days.map(d=>v4PrayLogged(d)?v4Prayed(d):null),pl=pv.filter(v=>v!=null);
+  h+=rvCard('🕌','PRAYERS ON TIME',pl.length?rvR1(rvAvg(pl)):'—','/5 avg','',rvBars(pv,L,{col:v=>v>=5?'var(--green)':v>=3?'var(--gold)':'#f05555',target:5,tlabel:'5',unit:'/5'}),'From the prayer taps on Command and in Close the Day.');
+  const qv=days.map(d=>S.quran[d]||null);
+  h+=rvCard('📖','QUR\'AN',rvFmt(qv.reduce((a,v)=>a+(v||0),0)),'pages in range','',rvBars(qv,L,{col:'var(--green)',target:S.quranGoal,tlabel:S.quranGoal+' pg',unit:' pg'}),'');
+  if(S.matches.length){const st=v4MatchStats();const ms=S.matches.slice(0,16).reverse();
+    h+=rvCard('🎾','MATCH PLAY',st.W+'–'+st.L,'record','',rvBars(ms.map(x=>x.nv),ms.map(x=>rvLbl(x.dk)),{col:v=>'var(--purple)',unit:'/5 nerves'}),
+      'Bars = nerves before each match (1 calm → 5 shaking). Win % calm '+(st.calm==null?'—':st.calm+'%')+' · nervous '+(st.nerv==null?'—':st.nerv+'%')+'.');}
+  return h;}
+
+// ══════════ AFTER EXAMS · break season from Fri 18 Dec (training + ExoGuard + Travis) ══════════
+(function(){
+  const B=(t,n,s,e,c,law)=>{const o={t:t,n:n,s:s,e:e,c:c};if(law)o.law=law;return o;};
+  const am=[B('6:00 AM','Fajr','Pray on time, then back to bed if you need it','🕌','prayer',2),
+    B('8:30 AM','Wake + breakfast','Eggs, oats, honey, banana. Log it','🍳','rest')];
+  const day=(gym,extra)=>am.concat([
+    B('9:15 AM','EXOGUARD — deep build · 3h','Hardest open task first. Phone in another room. The expo is 1 May','🦾','study',1),
+    B('12:15 PM','Dhuhr + lunch','','🕌','prayer'),
+    B('1:15 PM','TRAVIS — 2h','Back on. One shippable thing per block','🤖','study'),
+    B('3:15 PM','Asr + off the screen','Walk, coffee, nothing. 30 min','☕','rest'),
+    B('3:45 PM','EXOGUARD — second block · 1h 30m','Drawings, BOM, report sections. The unglamorous half','🦾','study'),
+    B('5:30 PM','Pre-gym snack','Banana + yogurt, or a shake','🍌','rest'),
+    B('6:00 PM','GYM','Log every set — the app suggests your next weight','🏋️','gym'),
+    B('7:30 PM','Dinner','Big plate. You are trying to grow','🍚','rest',5)],extra||[],[
+    B('8:30 PM','FREE — friends, FC27 / 2K27','Earned','🎮','rest'),
+    B('10:30 PM','Close the day + stretch','60 seconds in DAWLY OS','📥','rest',6),
+    B('11:15 PM','Sleep','','🌙','rest',5)]);
+  const court=(t,lbl)=>am.concat([
+    B('9:15 AM','EXOGUARD — deep build · 3h','Hardest task first, before the day gets away from you','🦾','study',1),
+    B('12:15 PM','Dhuhr + lunch','','🕌','prayer'),
+    B('1:15 PM','TRAVIS — 1h 30m','Afternoon, because the evening belongs to the court','🤖','study'),
+    B('2:45 PM','Asr + rest before court','Do not train tired on purpose','🌳','rest'),
+    B('4:00 PM','GYM — Tennis Armour · 30m','Rotator cuff, forearms, ankles, core','🛡️','gym'),
+    B(t==='8:00 PM'?'6:45 PM':'6:00 PM','Pre-court meal','Light and familiar','🍚','rest'),
+    B(t==='8:00 PM'?'7:30 PM':'7:00 PM','Leave + 30-serve ritual','Arrive early. Targets before anyone else starts','⚡','gym'),
+    B(t,lbl,'ONE goal. Log any match play in the journal after','🎾','gym',1),
+    B(t==='8:00 PM'?'10:00 PM':'9:45 PM','Home · shower · big meal','Log minutes + average HR','🍚','rest',5),
+    B('11:00 PM','Close the day','60 seconds in DAWLY OS','📥','rest',6),
+    B('11:45 PM','Sleep','','🌙','rest',5)]);
+  SCH.breakSun=day();
+  SCH.breakMon=court('8:00 PM','TENNIS ACADEMY');
+  SCH.breakTue=day();
+  SCH.breakWed=day([]).map(x=>x.n==='GYM'?Object.assign({},x,{s:'Legs today leaves three clear days before Saturday\'s academy'}):x);
+  SCH.breakThu=day();
+  const sat=court('7:30 PM','TENNIS ACADEMY');
+  sat[1]=B('9:00 AM','Wake naturally + breakfast','Weekend. Still Fajr on time','🍳','rest');
+  sat[2]=B('9:45 AM','EXOGUARD — 2h','Shorter weekend block','🦾','study',1);
+  SCH.breakSat=sat;
+})();
+
+// ── v24 glue: hook the new pieces onto the existing renders (wraps, never replaces) ──
+if(!S.mind)S.mind={};if(!S.mind.days)S.mind.days={};
+(function(){
+  const wrap=(n,f)=>{const o=window[n];if(typeof o!=='function')return;
+    window[n]=function(){const r=o.apply(this,arguments);try{f.apply(this,arguments);}catch(e){console.error('v24 '+n,e);}return r;};};
+  wrap('renderCmd',v4RenderCmd);
+  wrap('renderUni',()=>{v4RenderUni();const e=document.getElementById('uni-hrs');if(e)e.textContent=v4UniHrs();});
+  wrap('renderAth',v4RenderMatches);
+})();
+
 renderStreaks();
 renderNextAction();
 renderDeadlines();
@@ -7654,6 +8280,8 @@ renderReview();
 try{renderMind();}catch(e){console.error('mind init',e);}
 renderSyncBox();
 pullSync(false);
+try{v4Boot();}catch(e){console.error('v24 boot',e);}
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 setInterval(()=>{renderSched();renderNextAction();renderDeadlines();},60000);
 </script>
 </body>
