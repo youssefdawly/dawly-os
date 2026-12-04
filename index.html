@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- DAWLY OS v25 · catch-up days · push the gym week · log for yesterday -->
+<!-- DAWLY OS v25.1 · catch-up days · push the gym week · log for yesterday · saved-data check -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <title>DAWLY OS — Personal Operating System</title>
@@ -1024,6 +1024,10 @@ button.mc-close{display:block;width:100%;border:0;color:var(--text);font-family:
 .v5-usual{display:block;width:100%;margin-top:9px;padding:11px;border-radius:11px;background:rgba(212,168,67,.12);border:1.5px solid rgba(212,168,67,.5);color:var(--gold2);font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;}
 .v5-past{font-family:'DM Mono',monospace;font-size:9px;color:#000;background:var(--gold);border-radius:6px;padding:2px 6px;margin-left:6px;letter-spacing:.06em;}
 
+.v6-r{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);}
+.v6-r span{color:var(--muted2);}.v6-r b{font-weight:700;text-align:right;}
+.v6-st{margin-top:10px;font-size:12px;line-height:1.5;padding:9px 11px;border-radius:10px;}
+.v6-st.ok{background:rgba(46,201,122,.12);color:var(--green);}.v6-st.bad{background:rgba(240,85,85,.12);color:#ff8a8a;}
 </style>
 </head>
 <body>
@@ -4994,6 +4998,7 @@ function renderProgress(){
   const per=(fn,ds)=>rvAvg(ds.map(fn));
   let h='<div class="rv-range">'+[[28,'4 weeks'],[84,'12 weeks'],[182,'6 months']].map(([n,l])=>'<div class="'+(N===n?'on':'')+'" onclick="rvSetRange('+n+')">'+l+'</div>').join('')+'</div>';
 
+  try{h+=v6DataHTML();}catch(e){console.error('v25.1 data',e);}
   try{h+=v4Report();}catch(e){console.error('v24 report',e);}
   // ── scorecard: this week vs last week
   const tw=rvDays(7),lw=[];for(let i=13;i>=7;i--)lw.push(dkOffset(i));
@@ -8437,6 +8442,35 @@ function v5CtdShift(d){S.ui.ctdOff=Math.max(0,Math.min(6,(S.ui.ctdOff||0)+d));S.
 })();
 function v5RenderCmd(){const s=V5_ON;V5_ON=0;try{const b=document.getElementById('cd-v25');if(b)b.innerHTML=v5CmdHTML();}catch(e){console.error('v25 cmd',e);}finally{V5_ON=s;}}
 try{document.querySelectorAll('.v5-sw-box').forEach(e=>{e.innerHTML=v5SwHTML();});}catch(e){}
+
+// ══════════ v25.1 — "Your saved data": what this phone holds, so nothing is a guess ══════════
+function v6Span(keys){const ds=keys.map(k=>new Date(k)).filter(d=>!isNaN(d)).sort((a,b)=>a-b);
+  if(!ds.length)return null;const f=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});return{n:ds.length,a:f(ds[0]),b:f(ds[ds.length-1])};}
+function v6DataHTML(){
+  const nz=(o,fn)=>Object.keys(o||{}).filter(k=>fn(o[k]));
+  const rows=[
+    ['😴','Sleep',nz(S.watch,v=>v&&v.asleep!=null)],
+    ['🍚','Food',nz(S.fuel&&S.fuel.log,v=>v&&v.length)],
+    ['🏋️','Gym sessions',nz(S.gym&&S.gym.sess,v=>typeof gySessVol==='function'&&gySessVol(v)>0)],
+    ['🎾','Tennis / workouts',nz(S.workouts,v=>v&&v.length)],
+    ['⏱','Study (timer)',nz(S.study,v=>v&&Object.keys(v).length)],
+    ['🕌','Prayers',nz(S.pray,v=>v&&Object.keys(v).length)],
+    ['🧠','Mind check-ins',nz(S.mind&&S.mind.days,v=>v&&typeof v==='object'&&v.a!=null)],
+    ['🌙','Days closed',nz(S.closed,v=>!!v)],
+    ['✅','Daily log',nz(S.quick,v=>v&&(v.fajr||v.sleep||v.train||v.deep))]];
+  let size=0;try{size=Math.round((localStorage.getItem('dawly_os')||'').length/1024);}catch(e){}
+  const w=(S.weights||[]).length;
+  let h='<div class="card v6-data"><div class="c-hd">📦 YOUR SAVED DATA · ON THIS PHONE</div>';
+  h+=rows.map(([i,n,k])=>{const s=v6Span(k);return '<div class="v6-r"><span>'+i+' '+n+'</span><b>'+(s?s.n+' day'+(s.n>1?'s':'')+' · '+s.a+(s.a!==s.b?' → '+s.b:''):'—')+'</b></div>';}).join('');
+  h+='<div class="v6-r"><span>⚖️ Weigh-ins</span><b>'+(w||'—')+'</b></div>';
+  const sync=typeof syncConfigured==='function'&&syncConfigured();
+  h+='<div class="v6-st '+(sync?'ok':'bad')+'">'+(sync?'☁️ Device Sync is on — a copy lives online too.':'⚠️ This phone holds the only copy ('+size+' KB). Deleting the Home Screen icon deletes it. Back it up below.')+'</div>';
+  h+='<div class="v5-btns"><button type="button" class="btn go sm" onclick="exportBackup()">⬇ Back up now</button>'
+   +(sync?'':'<button type="button" class="btn sm" onclick="v6OpenSync()">☁️ Set up Device Sync</button>')+'</div>';
+  if(!sync){const last=S.lastBackup?new Date(S.lastBackup).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'never';h+='<div class="hint" style="margin-top:6px;">Last backup: '+last+'</div>';}
+  return h+'</div>';}
+function v6OpenSync(){nav('cmd',document.querySelectorAll('.nb')[1]);setTimeout(()=>{const d=document.getElementById('sync-box');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}},150);}
+(function(){const o=window.exportBackup;if(typeof o==='function')window.exportBackup=function(){const r=o.apply(this,arguments);S.lastBackup=Date.now();try{sv();}catch(e){}return r;};})();
 
 renderStreaks();
 renderNextAction();
