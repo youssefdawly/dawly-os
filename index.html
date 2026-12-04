@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- DAWLY OS v24 · exam mode · close the day · faith · health import -->
+<!-- DAWLY OS v25 · catch-up days · push the gym week · log for yesterday -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <title>DAWLY OS — Personal Operating System</title>
@@ -995,6 +995,35 @@ body.v4-noscroll{overflow:hidden;}
 .v4-ri{font-size:12.5px;line-height:1.5;margin-bottom:4px;}
 
 .toast{z-index:9500 !important;}
+/* ═══ v25 ═══ */
+.chip,.sore-cell,.mcard,.v4-ch,.v4-pc,.v4-it,.v5-d,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0);}
+.sore-cell{cursor:pointer;user-select:none;-webkit-user-select:none;}
+.sore-cell.s2{display:block;grid-template-columns:none;gap:0;margin-bottom:0;}
+.mc-editbtn{font-family:'DM Mono',monospace;font-size:10px;font-weight:700;color:var(--ring-blue);background:rgba(0,213,255,.10);border:1px solid rgba(0,213,255,.35);border-radius:9px;padding:7px 11px;cursor:pointer;}
+button.mc-close{display:block;width:100%;border:0;color:var(--text);font-family:inherit;}
+.v5-sw{display:flex;align-items:center;gap:6px;margin:0 0 12px;flex-wrap:wrap;}
+.v5-sw>span{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--muted2);text-transform:uppercase;margin-right:2px;}
+.v5-d{padding:7px 12px;border-radius:20px;font-size:11px;font-weight:700;background:var(--s2);border:1.5px solid var(--border2);color:var(--muted2);cursor:pointer;font-family:inherit;}
+.v5-d.on{background:var(--gold);border-color:var(--gold);color:#000;}
+#v5-bar{display:none;}
+#v5-bar.show{display:flex;align-items:center;gap:10px;position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:250;
+ background:#2a2108;border:1.5px solid var(--gold);border-radius:14px;padding:9px 10px 9px 14px;font-size:12px;color:var(--gold2);box-shadow:0 8px 30px rgba(0,0,0,.6);width:calc(100% - 32px);max-width:420px;}
+#v5-bar span{flex:1;}
+#v5-bar button{background:var(--gold);color:#000;border:0;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.v5-push{border-color:rgba(212,168,67,.55) !important;}
+.v5-catch{border-color:rgba(61,142,240,.5) !important;}
+.v5-l{font-size:12.5px;line-height:1.5;margin-bottom:6px;}
+.v5-moves{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;}
+.v5-moves div{background:var(--s2);border:1px solid var(--border2);border-radius:9px;padding:6px 10px;font-size:12px;}
+.v5-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.v5-mini{font-size:11px;color:var(--muted2);margin:-2px 0 9px;}
+.v5-mini span{color:var(--gold);cursor:pointer;text-decoration:underline;}
+.v5-cnav{display:flex;gap:6px;margin-top:8px;}
+.v5-cnav button{padding:6px 10px;border-radius:9px;background:var(--s2);border:1px solid var(--border2);color:var(--text);font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;}
+.v5-cnav button[disabled]{opacity:.35;}
+.v5-usual{display:block;width:100%;margin-top:9px;padding:11px;border-radius:11px;background:rgba(212,168,67,.12);border:1.5px solid rgba(212,168,67,.5);color:var(--gold2);font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;}
+.v5-past{font-family:'DM Mono',monospace;font-size:9px;color:#000;background:var(--gold);border-radius:6px;padding:2px 6px;margin-left:6px;letter-spacing:.06em;}
+
 </style>
 </head>
 <body>
@@ -1106,6 +1135,7 @@ body.v4-noscroll{overflow:hidden;}
   <div id="cd-rings" style="display:none;"></div>
 
   <div id="cd-morning"></div>
+  <div id="cd-v25"></div>
   <div id="cd-v24"></div>
 
   <!-- ░░ THE ONE THING ░░ -->
@@ -1729,6 +1759,7 @@ body.v4-noscroll{overflow:hidden;}
 
   <!-- GYM -->
   <div class="spanel" id="ath-gym">
+    <div class="v5-sw-box"></div>
     <div class="mt-s" style="margin-bottom:10px;display:flex;align-items:flex-start;">Your split, kept — 5 days, semester-mapped. <span class="ib" onclick="showInfo('auto8')">i</span></div><div class="ph">
       <div class="ph-top"><div class="ph-t" id="gy-dayname">—</div><div class="ph-s" id="gy-daytag">—</div></div>
       <div class="ph-bar"><div class="ph-fill" id="gy-fill"></div></div>
@@ -1830,6 +1861,7 @@ body.v4-noscroll{overflow:hidden;}
 
   <!-- FUEL -->
   <div class="spanel" id="ath-fuel">
+    <div class="v5-sw-box"></div>
     <div class="mt-s" style="margin-bottom:10px;display:flex;align-items:flex-start;">The real bottleneck. <span class="ib" onclick="showInfo('auto10')">i</span></div><div class="s2">
       <div class="stile"><div class="st-lbl">Current Weight</div><div class="st-val c-gold" id="fu-now">—</div><div class="st-sub">last Friday weigh-in</div></div>
       <div class="stile"><div class="st-lbl">4-Week Trend</div><div class="st-val c-green" id="fu-trend">—</div><div class="st-sub">target +1–2 kg/month</div></div>
@@ -1956,6 +1988,7 @@ body.v4-noscroll{overflow:hidden;}
 
   <!-- RECOVERY -->
   <div class="spanel" id="ath-recovery">
+    <div class="v5-sw-box"></div>
     <div id="rec-morning"></div>
     <div id="rec-hero"></div>
     <div class="mtiles" id="rec-tiles"></div>
@@ -2244,7 +2277,8 @@ if(!S.revLog||!Array.isArray(S.revLog))S.revLog=[];
 if(!S.exoDel)S.exoDel={};
 const USER_AGE=20;
 const sv=()=>{S._ts=Date.now();localStorage.setItem('dawly_os',JSON.stringify(S));schedulePush();};
-const DKEY=()=>new Date().toDateString();
+var V5_ON=0;
+const DKEY=()=>(V5_ON>0&&typeof S!=='undefined'&&S&&S.ui&&S.ui.backOff>0)?dkOffset(S.ui.backOff):new Date().toDateString();
 function dkOffset(n){const d=new Date();d.setDate(d.getDate()-n);return d.toDateString();}
 function q(dk){return S.quick[dk]||{};}
 function qToday(){if(!S.quick[DKEY()])S.quick[DKEY()]={fajr:false,sleep:false,deep:0,out:0,train:false};return S.quick[DKEY()];}
@@ -2782,10 +2816,12 @@ function getSch(){
   if(typeof ceCaughtUp==='function'&&ceCaughtUp())
     out=out.filter(x=>!/CLEAN ENERGY CATCH-UP/.test(x.n)&&!/Back to recovery/.test(x.n));
   if(new Date()>=new Date('2026-12-16'))out=out.filter(x=>!x.ramp);
-  try{const DOW={uniSun:0,uniMon:1,deskTue:2,uniWed:3,uniThu:4,preRest:5,buildSat:6,breakSun:0,breakMon:1,breakTue:2,breakWed:3,breakThu:4,breakSat:6};const tt=S.dt==='auto'?getAuto():S.dt;const dw=DOW[tt]!=null?DOW[tt]:new Date().getDay();const sp=S.gym&&S.gym.split&&S.gym.split[dw];
+  try{const DOW={uniSun:0,uniMon:1,deskTue:2,uniWed:3,uniThu:4,preRest:5,buildSat:6,breakSun:0,breakMon:1,breakTue:2,breakWed:3,breakThu:4,breakSat:6};const tt=S.dt==='auto'?getAuto():S.dt;const dw=DOW[tt]!=null?DOW[tt]:new Date().getDay();let sp=S.gym&&S.gym.split&&S.gym.split[dw];let v5pi=null;
+    if(S.dt==='auto'&&typeof v5PlanInfo==='function'){v5pi=v5PlanInfo(new Date().toDateString());if(v5pi&&v5pi.st!=='done')sp=v5pi.d==null?null:S.gym.split[v5pi.d];else v5pi=null;}
     out=out.map(x=>{if(!/^GYM\b/i.test(x.n)||/armour/i.test(x.n))return x;const m=x.n.match(/light|optional/gi);const q=m?' ('+m.join(', ').toLowerCase()+')':'';
       if(!sp)return Object.assign({},x,{n:'GYM — Tennis Armour'+q,s:'No lift in your split today: rotator cuff, forearms, ankles, core (Athlete → Gym)'});
-      return Object.assign({},x,{n:'GYM — '+sp.n.split('—')[0].trim()+q,s:q?x.s:sp.ex.slice(0,4).map(e=>e.n).join(' · ')});});}catch(e){}
+      return Object.assign({},x,{n:'GYM — '+sp.n.split('—')[0].trim()+q,s:(v5pi&&v5pi.st==='moved'?'Pushed here from '+V5_WD[v5pi.fromW]+' · ':'')+(q?x.s:sp.ex.slice(0,4).map(e=>e.n).join(' · '))});});
+    if(sp&&v5pi&&v5pi.st==='moved'&&!out.some(x=>/^GYM\b/i.test(x.n)&&!/armour/i.test(x.n)))out=v5InsertGym(out,sp,v5pi);}catch(e){console.error('v25 sched',e);}
   if(S.travisPaused)out=out.map(x=>/^TRAVIS/.test(x.n)?Object.assign({},x,{n:'OPEN BLOCK',s:'Travis is paused. Use it for ExoGuard or rest. Resume Travis from its tab',e:'🌳',c:'rest',law:undefined}):x);
   // a Barça match is a real block in the day, not just a note on Command
   try{
@@ -5065,13 +5101,14 @@ function rvStack(a,b,labels){const W=320,H=100,P=22,n=a.length;const mx=Math.max
 
 function gyDayFor(d){
   const dk=DKEY();
-  if(S.gym.sess[dk]&&S.gym.sess[dk].day!=null&&S.gym.split[S.gym.sess[dk].day])return S.gym.sess[dk].day;
+  if(S.gym.sess[dk]&&S.gym.sess[dk].day!=null&&S.gym.split[S.gym.sess[dk].day]&&(S.gym.sess[dk].pick||Object.keys(S.gym.sess[dk].sets||{}).length))return S.gym.sess[dk].day;
+  {const pd=(typeof v5PlanDay==='function')?v5PlanDay(dk):undefined;if(pd!==undefined)return pd!=null&&S.gym.split[pd]?pd:null;}
   return S.gym.split[d]?d:null;
 }
 function gyUseDay(d){
   const dk=DKEY();
-  if(!S.gym.sess[dk])S.gym.sess[dk]={day:+d,ts:new Date().toISOString(),sets:{}};
-  else S.gym.sess[dk].day=+d;
+  if(!S.gym.sess[dk])S.gym.sess[dk]={day:+d,ts:v5Ts(dk),sets:{},pick:1};
+  else{S.gym.sess[dk].day=+d;S.gym.sess[dk].pick=1;}
   gySnap(dk);sv();renderGym();toast('Logging '+S.gym.split[d].n.split('—')[0].trim());
 }
 function gyClearDay(){const dk=DKEY();if(S.gym.sess[dk]&&!Object.keys(S.gym.sess[dk].sets).length){delete S.gym.sess[dk];sv();renderGym();}}
@@ -5085,7 +5122,7 @@ function renderGym(){
   if(sel&&!sel.options.length){
     sel.innerHTML=Object.keys(S.gym.split).map(d=>`<option value="${d}">${GY_DAYNAMES[d]} — ${S.gym.split[d].n.split('—')[0].trim()}</option>`).join('');
   }
-  const today=new Date().getDay();
+  const today=new Date(DKEY()).getDay();
   const d=gyDayFor(today);
   const nm=document.getElementById('gy-dayname');
   const tg=document.getElementById('gy-daytag');
@@ -5104,7 +5141,7 @@ function renderGym(){
     const fl=document.getElementById('gy-fill');if(fl)fl.style.width='0%';
   }else{
     const day=S.gym.split[d];const dk=DKEY();
-    if(!S.gym.sess[dk])S.gym.sess[dk]={day:d,ts:new Date().toISOString(),sets:{}};
+    if(!S.gym.sess[dk])S.gym.sess[dk]={day:d,ts:v5Ts(dk),sets:{}};else if(!S.gym.sess[dk].pick&&!Object.keys(S.gym.sess[dk].sets||{}).length&&S.gym.sess[dk].day!==d){S.gym.sess[dk].day=d;gySnap(dk);}
     const cur=S.gym.sess[dk];
     const prev=gyLastSession(d,dk);
     if(nm)nm.textContent='🏋️ '+day.n;
@@ -5130,7 +5167,8 @@ function renderGym(){
         ${rows}</div>`;}).join('');
     const fl=document.getElementById('gy-fill');if(fl)fl.style.width=(totalSets?Math.round(doneSets/totalSets*100):0)+'%';
     const mt=document.getElementById('gy-meta');if(mt){const pv=gyPrevSameDay(dk),vn=gySessVol(cur),vp=pv?gySessVol(pv):0;mt.textContent=doneSets+' of '+totalSets+' sets · '+Math.round(vn).toLocaleString('en-US')+' kg moved'+(vp?' (last time '+Math.round(vp).toLocaleString('en-US')+')':'');}
-    if(d!==today&&tod)tod.innerHTML='<div class="mt-s" style="margin-bottom:9px;">Logging <b>'+day.n.split('—')[0].trim()+'</b> on a non-'+GY_DAYNAMES[d]+' day. <span class="log-x" onclick="gyClearDay()">✕ undo</span></div>'+tod.innerHTML;
+    if(d!==today&&tod&&typeof v5Moved==='function'&&v5Moved(dk)){const pi=v5PlanInfo(dk);tod.innerHTML='<div class="mt-s" style="margin-bottom:9px;">🔁 <b>'+day.n.split('—')[0].trim()+'</b> was pushed here from '+V5_WD[pi.fromW]+'.</div>'+tod.innerHTML;}
+    else if(d!==today&&tod)tod.innerHTML='<div class="mt-s" style="margin-bottom:9px;">Logging <b>'+day.n.split('—')[0].trim()+'</b> on a non-'+GY_DAYNAMES[d]+' day. <span class="log-x" onclick="gyClearDay()">✕ undo</span></div>'+tod.innerHTML;
   }
   renderGymEdit();
   const ar=document.getElementById('gy-armour');
@@ -5159,7 +5197,7 @@ function gySet(ei,si,f,val){const dk=DKEY();const k=ei+'_'+si;const s=S.gym.sess
   if(!s.sets[k])s.sets[k]={};
   const wasDone=!!(s.sets[k].w&&s.sets[k].r);
   s.sets[k][f]=val===''?null:+val;
-  s.ts=new Date().toISOString();gySnap(dk);
+  s.ts=v5Ts(dk);gySnap(dk);
   const v=s.sets[k],day=S.gym.split[s.day],ex=day&&day.ex[ei];
   if(ex&&v.w&&v.r){
     const e=gyE1(+v.w,+v.r),best=gyBest(ex.n,dk);
@@ -6024,7 +6062,7 @@ function recVerdict(v,conf){
   return{t:'RED',c:'var(--rec-lo)',w:'Go light or rest. Training through red is how three-week injuries start.'};
 }
 function recSore(p){const dk=DKEY();if(!S.rec.sore[dk])S.rec.sore[dk]={};
-  S.rec.sore[dk][p]=((S.rec.sore[dk][p]||0)+1)%4;sv();renderRec();}
+  S.rec.sore[dk][p]=((S.rec.sore[dk][p]||0)+1)%4;sv();renderRec();try{renderMorning();}catch(e){}}
 function recManual(){
   const dk=DKEY();const g=id=>{const e=document.getElementById(id);return e&&e.value?+e.value:null;};
   const h=g('rm-sleep'),hv=g('rm-hrv'),rh=g('rm-rhr');
@@ -6055,7 +6093,7 @@ function mVital(which,el){
   sv();renderRec();if(typeof renderCmd==='function')renderCmd();
 }
 function mSoreOpen(){S.ui.soreOpen=!S.ui.soreOpen;sv();renderMorning();}
-function mEdit(){S.ui.editMorning=!S.ui.editMorning;renderMorning();}
+function mEdit(){S.ui.editMorning=!S.ui.editMorning;sv();renderMorning();}
 
 function morningCardHTML(full){
   const dk=DKEY(), w=wd(dk), done=mLogged(dk);
@@ -6070,12 +6108,12 @@ function morningCardHTML(full){
       +(w.hrv?' · HRV '+w.hrv:'')+(w.rhr?' · RHR '+w.rhr:'')
       +(soreCount?' · '+soreCount+' sore':'')+'</span>'
       +'<span class="mc-score" style="color:'+V.c+'">'+(R.v==null?'—':R.v)+'</span>'
-      +'<span class="mc-edit">edit</span></div>';
+      +'<button type="button" class="mc-editbtn" onclick="event.stopPropagation();mEdit()">✎ Edit</button></div>';
   }
 
   const cur=w.asleep!=null?Math.round(w.asleep/60*2)/2:null;
   let h='<div class="mcard open">';
-  h+='<div class="mc-hd">😴 HOW LONG DID YOU SLEEP?</div>';
+  h+='<div class="mc-hd">😴 HOW LONG DID YOU SLEEP?'+(dk!==new Date().toDateString()?'<span class="v5-past">'+v5Short(dk).toUpperCase()+'</span>':'')+'</div>';
   h+='<div class="chip-row mc-chips">'+SLEEP_CHIPS.map(x=>
       '<div class="chip'+(cur===x?' active':'')+'" onclick="mSleep('+x+')">'+x+'h</div>').join('')+'</div>';
 
@@ -6094,7 +6132,7 @@ function morningCardHTML(full){
       const v=(S.rec.sore[dk]||{})[b.id]||0;
       return'<div class="sore-cell s'+v+'" onclick="recSore(\''+b.id+'\')"><div class="sore-n">'+b.n+'</div><div class="sore-v">'+SORE_LBL[v]+'</div></div>';}).join('')+'</div>';
   }
-  if(done&&!full)h+='<div class="mc-close" onclick="mEdit()">Done</div>';
+  if(done&&!full)h+='<button type="button" class="mc-close" onclick="mEdit()">Done ✓</button>';
   h+='</div>';
   return h;
 }
@@ -8000,11 +8038,11 @@ async function v4Boot(){
 window.addEventListener('hashchange',()=>{if(location.hash==='#close')v4CtdOpen();});
 
 // ══════════ CLOSE THE DAY — one screen, 60 seconds ══════════
-function v4CtdDk(){const n=new Date();return n.getHours()<4?dkOffset(1):DKEY();}   // after midnight you are still closing yesterday
-function v4CtdOpen(){let el=document.getElementById('v4-ctd');
+function v4CtdDk(){const n=new Date();return dkOffset((n.getHours()<4?1:0)+((S.ui&&S.ui.ctdOff)||0));}   // after midnight you are still closing yesterday
+function v4CtdOpen(off){S.ui=S.ui||{};S.ui.ctdOff=(typeof off==='number')?off:0;S.ui.v4Reopen=false;let el=document.getElementById('v4-ctd');
   if(!el){el=document.createElement('div');el.id='v4-ctd';el.className='v4-ctd';document.body.appendChild(el);}
   el.classList.add('show');document.body.classList.add('v4-noscroll');v4CtdRender();el.scrollTop=0;}
-function v4CtdClose(){const el=document.getElementById('v4-ctd');if(el)el.classList.remove('show');document.body.classList.remove('v4-noscroll');
+function v4CtdClose(){if(S.ui)S.ui.ctdOff=0;const el=document.getElementById('v4-ctd');if(el)el.classList.remove('show');document.body.classList.remove('v4-noscroll');
   if(location.hash==='#close')history.replaceState(null,'',location.pathname+location.search);
   try{renderCmd();}catch(e){}}
 function v4Mind(dk){return (typeof mdDay==='function')?mdDay(dk):((S.mind.days[dk]=S.mind.days[dk]||{}));}
@@ -8034,7 +8072,8 @@ function v4CtdRender(){
   const dk=v4CtdDk(),w=wd(dk),P=v4CtdParts(dk),nOk=Object.values(P).filter(Boolean).length,nAll=Object.keys(P).length;
   const md=(S.mind.days[dk]&&typeof S.mind.days[dk]==='object')?S.mind.days[dk]:{};
   const closed=S.closed[dk];
-  let h='<div class="v4-ctd-in"><div class="v4-ctd-top"><div><div class="v4-k">🌙 CLOSE THE DAY</div><div class="v4-ctd-d">'+v4Short(dk)+' · '+nOk+'/'+nAll+' done</div></div><button class="v4-x" onclick="v4CtdClose()">✕</button></div>'
+  let h='<div class="v4-ctd-in"><div class="v4-ctd-top"><div><div class="v4-k">🌙 CLOSE THE DAY</div><div class="v4-ctd-d">'+v4Short(dk)+' · '+nOk+'/'+nAll+' done</div>'
+   +'<div class="v5-cnav"><button type="button" onclick="v5CtdShift(1)"'+((S.ui.ctdOff||0)>=6?' disabled':'')+'>‹ Day before</button>'+((S.ui.ctdOff||0)>0?'<button type="button" onclick="v5CtdShift(-1)">Next day ›</button>':'')+'</div></div><button class="v4-x" onclick="v4CtdClose()">✕</button></div>'
    +'<div class="v4-bar big"><i style="width:'+Math.round(nOk/nAll*100)+'%"></i></div>';
   if(closed&&!(S.ui&&S.ui.v4Reopen)){h+=v4CtdDone(dk,P,nOk,nAll)+'</div>';el.innerHTML=h;return;}
   // 1 · body
@@ -8052,14 +8091,15 @@ function v4CtdRender(){
   h+=v4Sec(P.food,'🍚','Food',
     '<div class="v4-two"><div><b>'+kc.toLocaleString('en-US')+'</b><span>/ '+tK.toLocaleString('en-US')+' kcal</span><div class="v4-bar"><i style="width:'+Math.min(100,Math.round(kc/tK*100))+'%;background:var(--gold)"></i></div></div>'
     +'<div><b>'+pr+'</b><span>/ '+tP+' g protein</span><div class="v4-bar"><i style="width:'+Math.min(100,Math.round(pr/tP*100))+'%;background:var(--green)"></i></div></div></div>'
-    +'<div class="v4-link" onclick="v4Go(\'ath\',\'Fuel\')">'+(P.food?'Add anything you missed':'Nothing logged — add today\'s meals')+' → Fuel</div>');
+    +(P.food?'':'<button type="button" class="v5-usual" onclick="v5Usual(v4CtdDk())">🍚 I ate my usual day (~'+(Math.round(v5UsualKcal(dk)/100)*100).toLocaleString('en-US')+' kcal)</button>')
+    +'<div class="v4-link" onclick="v5GoFor(\'Fuel\')">'+(P.food?'Add anything you missed':'Or log the real meals')+' → Fuel'+(v5Off(dk)>0?' ('+v5DayName(dk)+')':'')+'</div>');
   // 4 · training
   const tr=v4Trained(dk);let tb='';
   if(tr.gym)tb+='<div class="v4-done">🏋️ '+V4E(tr.gym.n)+' · '+Math.round(tr.gym.v).toLocaleString('en-US')+' kg moved</div>';
   tr.wk.forEach(x=>{tb+='<div class="v4-done">🎾 '+V4E(x.t)+' · '+x.mins+' min'+(x.avgHR?' · avg '+x.avgHR+' bpm':'')+'</div>';});
   tb+='<div class="v4-row" style="margin-top:6px;"><input class="inp" id="v4-tmin" type="number" inputmode="numeric" placeholder="Tennis min"><input class="inp" id="v4-thr" type="number" inputmode="numeric" placeholder="Avg HR"><button class="btn go" onclick="v4Tennis()">+ Tennis</button></div>'
     +'<div class="v4-row" style="margin-top:6px;"><span class="v4-ch'+(S.restDay[dk]?' on':'')+'" onclick="v4Rest()">😌 Rest day</span>'
-    +'<span class="v4-link" style="margin:0;" onclick="v4Go(\'ath\',\'Gym\')">Gym sets → Athlete</span><span class="v4-link" style="margin:0;" onclick="v4MatchOpen()">Match play → journal</span></div>';
+    +'<span class="v4-link" style="margin:0;" onclick="v5GoFor(\'Gym\')">Gym sets → Athlete</span><span class="v4-link" style="margin:0;" onclick="v4MatchOpen()">Match play → journal</span></div>';
   h+=v4Sec(P.train,'💪','Training',tb);
   // 5 · study
   const sm=['CT','CE','PD'].map(m=>[m,v4StudyMin(dk,m)]);
@@ -8263,6 +8303,141 @@ if(!S.mind)S.mind={};if(!S.mind.days)S.mind.days={};
   wrap('renderAth',v4RenderMatches);
 })();
 
+// ═══ DAWLY OS v25 — catch up on a missed day · push the gym week · log for yesterday · sturdier morning card ═══
+if(!S.ui)S.ui={};
+S.ui.backOff=0;S.ui.ctdOff=0;                 // never start the app in "yesterday" mode
+if(!S.gym.miss||typeof S.gym.miss!=='object')S.gym.miss={};   // S.gym.miss[dk]='skip'|'push'
+
+function v5Iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function v5Off(dk){const a=new Date();a.setHours(12,0,0,0);const b=new Date(dk);b.setHours(12,0,0,0);return Math.round((a-b)/864e5);}
+function v5Ts(dk){if(dk===new Date().toDateString())return new Date().toISOString();const d=new Date(dk);d.setHours(18,0,0,0);return d.toISOString();}
+const V5_WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function v5DayName(dk){const o=v5Off(dk);return o===0?'today':o===1?'yesterday':V5_WD[new Date(dk).getDay()];}
+function v5Lift(d){const s=S.gym.split&&S.gym.split[d];return s?s.n.split('—')[0].trim():'—';}
+
+// ══════════ PUSH THE WEEK ══════════
+// A missed lift (yesterday or the day before) moves to the next day and the rest of the week shifts by one,
+// until a free day soaks it up. Legs only ever lands on Tue/Wed/Thu (never the day before academy).
+const V5_LEGS_OK={2:1,3:1,4:1};
+function v5Base(d){if(typeof EXAM_DAYS!=='undefined'&&EXAM_DAYS[v5Iso(d)])return null;const w=d.getDay();return S.gym.split&&S.gym.split[w]?w:null;}
+function v5Vol(dk){const s=S.gym.sess&&S.gym.sess[dk];return s&&typeof gySessVol==='function'?gySessVol(s):0;}
+function v5IsLegs(d){return /leg/i.test((S.gym.split[d]||{}).n||'');}
+function v5Plan(){
+  const now=new Date(),tk=now.toDateString(),st=new Date(now);st.setHours(12,0,0,0);st.setDate(st.getDate()-st.getDay());
+  const days=[];for(let i=0;i<7;i++){const x=new Date(st);x.setDate(st.getDate()+i);days.push(x);}
+  const ti=days.findIndex(d=>d.toDateString()===tk);
+  const done={},info={},missed=[];
+  days.forEach((d,i)=>{if(i>ti)return;const dk=d.toDateString();if(v5Vol(dk)>0)done[S.gym.sess[dk].day]=dk;});
+  days.forEach((d,i)=>{if(i>=ti)return;const dk=d.toDateString(),b=v5Base(d);
+    if(v5Vol(dk)>0){info[dk]={d:S.gym.sess[dk].day,st:'done'};return;}
+    if(b==null){info[dk]={d:null,st:'rest'};return;}
+    if(done[b]){info[dk]={d:b,st:'doneElsewhere'};return;}
+    const dec=S.gym.miss[dk],push=dec!=='skip'&&(dec==='push'||ti-i<=2);
+    info[dk]={d:b,st:push?'pushed':'skipped'};missed.push({dk:dk,d:b,push:push});});
+  let q=missed.filter(m=>m.push).map(m=>({d:m.d,fromW:new Date(m.dk).getDay(),miss:m.dk}));
+  for(let i=ti;i<7;i++){const d=days[i],dk=d.toDateString(),w=d.getDay(),b=v5Base(d);
+    if(i===ti&&v5Vol(dk)>0){const sd=S.gym.sess[dk].day;info[dk]={d:sd,st:'done'};q=q.filter(x=>x.d!==sd);
+      if(b!=null&&b!==sd&&!done[b])q.push({d:b,fromW:w});continue;}
+    if(typeof EXAM_DAYS!=='undefined'&&EXAM_DAYS[v5Iso(d)]){info[dk]={d:null,st:'rest'};continue;}
+    if(b!=null&&!done[b]&&!q.some(x=>x.d===b))q.push({d:b,fromW:w});
+    let k=-1;for(let j=0;j<q.length;j++){if(v5IsLegs(q[j].d)&&!V5_LEGS_OK[w])continue;k=j;break;}
+    if(k<0){info[dk]={d:null,st:'rest'};continue;}
+    const it=q.splice(k,1)[0];info[dk]={d:it.d,st:it.fromW!==w?'moved':'planned',fromW:it.fromW,miss:it.miss};}
+  return{days:days,ti:ti,info:info,missed:missed,dropped:q};}
+function v5PlanInfo(dk){const p=v5Plan();return p.info[dk]||null;}
+// what the gym logger should open for a date (undefined = not this week → old behaviour)
+function v5PlanDay(dk){const pi=v5PlanInfo(dk);if(!pi)return undefined;return pi.d==null?null:pi.d;}
+function v5Moved(dk){const pi=v5PlanInfo(dk);return !!(pi&&pi.st==='moved');}
+function v5MinOf(t){const m=String(t).match(/(\d+):(\d+)\s*(AM|PM)/i);if(!m)return 0;let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return h*60+(+m[2]);}
+function v5InsertGym(out,sp,pi){
+  const nm='GYM — '+sp.n.split('—')[0].trim(),s='Pushed here from '+V5_WD[pi.fromW]+' · '+sp.ex.slice(0,3).map(e=>e.n).join(' · ');
+  const ai=out.findIndex(x=>/^GYM\b/i.test(x.n)&&/armour/i.test(x.n));
+  if(ai>=0){out=out.slice();out[ai]=Object.assign({},out[ai],{n:nm,s:s});return out;}
+  const w=new Date().getDay(),t=w===6||w===0?'11:00 AM':'5:00 PM',tm=v5MinOf(t);
+  let idx=out.length,prev=-1;for(let i=0;i<out.length;i++){let m=v5MinOf(out[i].t);if(prev>=0&&m<prev-180)m+=1440;prev=Math.max(prev,m);if(m>tm){idx=i;break;}}
+  out=out.slice();out.splice(idx,0,{t:t,n:nm,s:s,e:'🏋️',c:'gym'});return out;}
+function v5Skip(dk){S.gym.miss[dk]='skip';sv();toast('Skipped. The week goes back to normal.');v5Refresh();}
+function v5Unskip(dk){S.gym.miss[dk]='push';sv();toast('Pushed into the week again');v5Refresh();}
+
+// ══════════ LOG FOR YESTERDAY ("back mode") ══════════
+// While a Fuel / Gym / sleep screen is set to an earlier day, everything those screens save goes to that day.
+function v5SetBack(n){S.ui.backOff=Math.max(0,Math.min(6,+n||0));S.ui.backAt=Date.now();v5Refresh();
+  if(S.ui.backOff)toast('📅 Logging for '+v5Short(dkOffset(S.ui.backOff)));}
+function v5Short(dk){return new Date(dk).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
+function v5SwHTML(){const o=S.ui.backOff||0;
+  return '<div class="v5-sw"><span>Logging for</span>'+[0,1,2].map(n=>{const dk=dkOffset(n);
+    return '<button type="button" class="v5-d'+(o===n?' on':'')+'" onclick="v5SetBack('+n+')">'+(n===0?'Today':n===1?'Yesterday':V5_WD[new Date(dk).getDay()].slice(0,3)+' '+new Date(dk).getDate())+'</button>';}).join('')+'</div>';}
+function v5Bar(){let el=document.getElementById('v5-bar');
+  if(!el){el=document.createElement('div');el.id='v5-bar';document.body.appendChild(el);}
+  const o=S.ui.backOff||0;
+  if(!o){el.className='';el.innerHTML='';return;}
+  el.className='show';el.innerHTML='<span>📅 Logging for <b>'+v5Short(dkOffset(o))+'</b></span><button type="button" onclick="v5SetBack(0)">Back to today ✕</button>';}
+function v5Refresh(){
+  document.querySelectorAll('.v5-sw-box').forEach(e=>{e.innerHTML=v5SwHTML();});v5Bar();
+  ['renderFuel3','renderGym','renderMorning','renderRec','renderSched','renderCmd'].forEach(f=>{try{if(typeof window[f]==='function')window[f]();}catch(e){console.error('v25 '+f,e);}});}
+setInterval(()=>{if(S.ui.backOff&&Date.now()-(S.ui.backAt||0)>20*60000){S.ui.backOff=0;v5Refresh();}},60000);
+
+// "I ate my usual day" — one tap fills a day from your own plan, marked as an estimate
+function v5UsualKcal(dk){const t=f3UniDay(new Date(dk))?'uni':'home';return F3PLAN[t].reduce((a,sl)=>{const x=f3Find(sl.o[0]);return a+(x?x.k:0);},0);}
+function v5Usual(dk){dk=dk||dkOffset(1);const t=f3UniDay(new Date(dk))?'uni':'home';if(!S.fuel.log[dk])S.fuel.log[dk]=[];
+  const doneS=f3SlotsDone(dk);let k=0,p=0,n=0;
+  F3PLAN[t].forEach((sl,i)=>{if(doneS[i])return;const x=f3Find(sl.o[0]);if(!x)return;S.fuel.log[dk].push({n:x.n,p:x.p,k:x.k,pre:x.id,s:i,est:1});k+=x.k;p+=x.p;n++;});
+  sv();toast(n?('🍚 '+v5DayName(dk)+': your usual day logged · ~'+Math.round(k).toLocaleString('en-US')+' kcal · '+p+' g'):'Every meal slot already has food');
+  try{v4CtdRender();}catch(e){}v5Refresh();}
+function v5UsualOpen(n){v5Usual(dkOffset(n));}
+
+// ══════════ CATCH-UP ON COMMAND ══════════
+function v5Gaps(dk){const g=[];const w=wd(dk);
+  if(w.asleep==null)g.push('sleep');if(!((S.fuel.log[dk]||[]).length))g.push('food');
+  const p=v4PDay(dk);if(!V4P.every(x=>p[x.k]))g.push('prayers');
+  const md=S.mind.days[dk];if(!(md&&typeof md==='object'&&md.a!=null))g.push('mind check-in');return g;}
+function v5BackGym(dk){v5SetBack(v5Off(dk));v4Go('ath','Gym');}
+function v5CmdHTML(){
+  let h='';const P=v5Plan(),now=new Date();
+  // 1 · gym pushes this week
+  const pushes=P.missed.filter(m=>m.push),skips=P.missed.filter(m=>!m.push&&S.gym.miss[m.dk]==='skip'&&v5Off(m.dk)<=2);
+  if(pushes.length||P.dropped.length){
+    const moves=P.days.slice(P.ti).map(d=>({dk:d.toDateString(),pi:P.info[d.toDateString()]})).filter(x=>x.pi&&x.pi.st==='moved');
+    h+='<div class="card v5-push"><div class="c-hd">🔁 GYM WEEK PUSHED</div>';
+    pushes.forEach(m=>{h+='<div class="v5-l">You missed <b>'+v5Lift(m.d)+'</b> on '+V5_WD[new Date(m.dk).getDay()]+'.</div>';});
+    if(moves.length)h+='<div class="v5-moves">'+moves.map(x=>'<div><b>'+v5Lift(x.pi.d)+'</b> → '+(v5Off(x.dk)===0?'today':V5_WD[new Date(x.dk).getDay()])+'</div>').join('')+'</div>';
+    P.dropped.forEach(x=>{h+='<div class="hint" style="margin-top:4px;">'+v5Lift(x.d)+' doesn\'t fit this week'+(v5IsLegs(x.d)?' (never the day before academy)':'')+'. Back next '+V5_WD[x.fromW]+'.</div>';});
+    h+='<div class="v5-btns">'+pushes.map(m=>'<button type="button" class="btn sm" onclick="v5BackGym(\''+m.dk+'\')">I did train '+V5_WD[new Date(m.dk).getDay()].slice(0,3)+' — log it</button>'
+      +'<button type="button" class="btn sm" onclick="v5Skip(\''+m.dk+'\')">Skip '+v5Lift(m.d)+' instead</button>').join('')+'</div></div>';
+  }
+  skips.forEach(m=>{h+='<div class="v5-mini">Skipped '+v5Lift(m.d)+' ('+V5_WD[new Date(m.dk).getDay()].slice(0,3)+') · <span onclick="v5Unskip(\''+m.dk+'\')">push it instead</span></div>';});
+  // 2 · yesterday not closed
+  const y=dkOffset(1);
+  if(!S.closed[y]&&now.getHours()>=4){
+    const g=v5Gaps(y),noFood=g.indexOf('food')>=0;
+    if(g.length){
+      h+='<div class="card v5-catch"><div class="c-hd">⏪ YESTERDAY ISN\'T FILLED IN</div>'
+       +'<div class="v5-l">Missing: '+g.join(', ')+'. A day you didn\'t log still happened — 60 seconds and the graphs stay honest.</div>'
+       +'<div class="v5-btns"><button type="button" class="btn go sm" onclick="v4CtdOpen(1)">Fill in yesterday · 1 min</button>'
+       +(noFood?'<button type="button" class="btn sm" onclick="v5UsualOpen(1)">🍚 I ate my usual day (~'+Math.round(v5UsualKcal(y)/100)*100+' kcal)</button>':'')+'</div>'
+       +'<div class="v5-mini" style="margin-top:6px;"><span onclick="v5DismissY()">It was an off day — leave it</span></div></div>';
+    }
+  }
+  return h;}
+function v5DismissY(){S.closed[dkOffset(1)]=Date.now();sv();toast('Left as it is');try{renderCmd();}catch(e){}}
+function v5GoFor(sub){const o=v5Off(v4CtdDk());v4Go('ath',sub);if(o>0)v5SetBack(o);}
+function v5CtdShift(d){S.ui.ctdOff=Math.max(0,Math.min(6,(S.ui.ctdOff||0)+d));S.ui.v4Reopen=false;v4CtdRender();const el=document.getElementById('v4-ctd');if(el)el.scrollTop=0;}
+
+// ══════════ wrappers ══════════
+(function(){
+  // these screens save to the "logging for" day while back mode is on
+  const back=n=>{const o=window[n];if(typeof o!=='function')return;window[n]=function(){V5_ON++;try{return o.apply(this,arguments);}finally{V5_ON--;}};};
+  // these always show the real today, even when called from inside a back-mode screen
+  const norm=n=>{const o=window[n];if(typeof o!=='function')return;window[n]=function(){const s=V5_ON;V5_ON=0;try{return o.apply(this,arguments);}finally{V5_ON=s;}};};
+  ['renderFuel2','renderFuel3','f3Log','f3AddCustom','f3Day','f3Fear','fuRmLog','fuRmIbs','renderGym','gySet','gyUseDay','gyClearDay','gyArmour',
+   'morningCardHTML','mSleep','mVital','recSore','renderRec','recManual'].forEach(back);
+  ['renderCmd','renderSched','renderNextAction','renderStreaks','renderProgress','renderMind','renderUni','renderDeadlines','renderExo','v4CtdRender','v4RenderCmd','v5Usual'].forEach(norm);
+  const after=n=>{const o=window[n];if(typeof o!=='function')return;window[n]=function(){const r=o.apply(this,arguments);v5RenderCmd();return r;};};
+  after('renderCmd');after('v4RenderCmd');
+})();
+function v5RenderCmd(){const s=V5_ON;V5_ON=0;try{const b=document.getElementById('cd-v25');if(b)b.innerHTML=v5CmdHTML();}catch(e){console.error('v25 cmd',e);}finally{V5_ON=s;}}
+try{document.querySelectorAll('.v5-sw-box').forEach(e=>{e.innerHTML=v5SwHTML();});}catch(e){}
+
 renderStreaks();
 renderNextAction();
 renderDeadlines();
@@ -8281,6 +8456,7 @@ try{renderMind();}catch(e){console.error('mind init',e);}
 renderSyncBox();
 pullSync(false);
 try{v4Boot();}catch(e){console.error('v24 boot',e);}
+try{v5Refresh();}catch(e){console.error('v25 boot',e);}
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 setInterval(()=>{renderSched();renderNextAction();renderDeadlines();},60000);
 </script>
