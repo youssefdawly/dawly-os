@@ -1,6 +1,6 @@
 // DAWLY OS service worker — network first, so a new index.html shows up the moment you upload it.
 // The cached copy is only used when there is no internet.
-const C = 'dawly-os-v29';
+const C = 'dawly-os-v31';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', e => {

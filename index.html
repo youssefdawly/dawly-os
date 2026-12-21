@@ -17,43 +17,65 @@
 <style>
 html,body{margin:0;background:#070709;color:#eeedf0;font-family:-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
 .w{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center;}
-.b{max-width:340px;}
+.b{max-width:340px;width:100%;}
 .l{font-size:30px;font-weight:800;letter-spacing:6px;color:#d4a843;}
-.s{font-size:13px;color:#7a7a8a;line-height:1.55;margin:14px 0 22px;}
-button{font:inherit;font-size:15px;font-weight:700;color:#070709;background:linear-gradient(135deg,#d4a843,#f0c060);border:none;border-radius:14px;padding:13px 20px;width:100%;cursor:pointer;}
-.e{font-size:12px;color:#f05555;margin-top:12px;min-height:16px;}
+.s{font-size:14px;color:#9a9aaa;line-height:1.55;margin:14px 0 22px;}
+.pick{display:block;font-size:16px;font-weight:700;color:#070709;background:linear-gradient(135deg,#d4a843,#f0c060);border-radius:14px;padding:15px 20px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.pick:active{transform:scale(.98);}
+.pick input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;}
+.st{font-size:13px;margin-top:14px;min-height:18px;line-height:1.5;}
+.st.err{color:#f05555;}.st.ok{color:#2ec97a;}.st.wait{color:#d4a843;}
 .hide{display:none;}
+.v{font-size:11px;color:#55556a;margin-top:26px;}
 </style>
 </head>
 <body>
 <div class="w" id="ldr"><div class="b">
   <div class="l">DAWLY OS</div>
   <div class="s" id="msg">Loading…</div>
-  <button id="pick" class="hide" type="button">Choose my app file</button>
-  <div class="e" id="err"></div>
+  <!-- the file box lives in the page and is opened by the label itself: iPhone forgets file boxes that are made on the fly -->
+  <label id="pick" class="pick hide">Choose my app file<input type="file" id="file"></label>
+  <div class="st" id="st"></div>
+  <div class="v">Opener v2 · holds none of your data</div>
 </div></div>
 <script>
-// Public loader. This file holds no personal data: the app itself is a private file
-// that you choose once on each device. It is kept in this browser (IndexedDB) and opened from there.
+// Public opener. This file holds no personal data: the app is a private file that you choose once on each device.
+// It is kept in this browser (IndexedDB) and opened from there. Every step shows a message, so nothing fails silently.
 (function(){
   var DB='dawly_app',ST='files',KEY='app',MARK='<!-- DAWLY-PRIVATE-APP -->';
-  function db(){return new Promise(function(ok,no){try{var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore(ST);};r.onsuccess=function(){ok(r.result);};r.onerror=function(){no(r.error);};}catch(e){no(e);}});}
-  function get(){return db().then(function(d){return new Promise(function(ok,no){var t=d.transaction(ST,'readonly').objectStore(ST).get(KEY);t.onsuccess=function(){ok(t.result||null);};t.onerror=function(){no(t.error);};});});}
-  function put(v){return db().then(function(d){return new Promise(function(ok,no){var tx=d.transaction(ST,'readwrite');tx.objectStore(ST).put(v,KEY);tx.oncomplete=function(){ok();};tx.onerror=function(){no(tx.error);};});});}
-  function show(m,err){document.getElementById('msg').textContent=m;document.getElementById('pick').className='';document.getElementById('err').textContent=err||'';}
+  var $=function(id){return document.getElementById(id);};
+  function status(t,cls){var e=$('st');e.textContent=t||'';e.className='st '+(cls||'');}
+  function db(){return new Promise(function(ok,no){try{var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore(ST);};r.onsuccess=function(){ok(r.result);};r.onerror=function(){no(r.error);};r.onblocked=function(){no(new Error('blocked'));};}catch(e){no(e);}});}
+  function get(){return db().then(function(d){return new Promise(function(ok,no){var t=d.transaction(ST,'readonly').objectStore(ST).get(KEY);t.onsuccess=function(){ok(t.result||null);d.close();};t.onerror=function(){no(t.error);d.close();};});});}
+  function put(v){return db().then(function(d){return new Promise(function(ok,no){var tx=d.transaction(ST,'readwrite');tx.objectStore(ST).put(v,KEY);tx.oncomplete=function(){d.close();ok();};tx.onerror=function(){d.close();no(tx.error);};tx.onabort=function(){d.close();no(tx.error||new Error('abort'));};});});}
+  function within(p,ms){return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'));},ms);})]);}
+  function show(m){$('msg').textContent=m;$('pick').className='pick';}
   function run(html){document.open();document.write(html);document.close();}
-  function choose(){var i=document.createElement('input');i.type='file';i.accept='.html,.htm,text/html';
-    i.onchange=function(){var f=i.files&&i.files[0];if(!f)return;var rd=new FileReader();
-      rd.onload=function(){var h=String(rd.result||'');
-        if(h.indexOf(MARK)<0){show('Choose your private Dawly OS app file.','That isn\u2019t your Dawly OS app file.');return;}
-        put({html:h,at:Date.now()}).then(function(){if(location.hash==='#update')history.replaceState(null,'',location.pathname+location.search);run(h);})
-          .catch(function(){show('Choose your private Dawly OS app file.','This browser could not save it. Try again, or free some space.');});};
-      rd.readAsText(f);};
-    i.click();}
-  window.dawlyLoaderChoose=choose;
-  document.getElementById('pick').onclick=choose;
+  function readFile(f){
+    if(f.text)return f.text();
+    return new Promise(function(ok,no){var rd=new FileReader();rd.onload=function(){ok(String(rd.result||''));};rd.onerror=function(){no(rd.error);};rd.readAsText(f);});}
+  function chosen(){
+    var inp=$('file'),f=inp.files&&inp.files[0];
+    if(!f){status('No file was picked. Tap the button and choose DawlyOS-private-app.html.','err');return;}
+    status('Reading '+(f.name||'the file')+'…','wait');
+    readFile(f).then(function(h){
+      inp.value='';                                   // so picking the same file again still works
+      if(!h||h.indexOf(MARK)<0){status('That isn\u2019t your Dawly OS app file ('+(f.name||'no name')+'). Choose DawlyOS-private-app.html.','err');return;}
+      status('Saving it on this phone…','wait');
+      within(put({html:h,at:Date.now()}),6000).then(function(){
+        status('Saved. Opening Dawly OS…','ok');
+        setTimeout(function(){if(location.hash==='#update')history.replaceState(null,'',location.pathname+location.search);run(h);},250);
+      }).catch(function(e){
+        // still open it now, so you are never stuck; it just has to be picked again next time
+        status('This phone could not save the app file ('+((e&&e.name)||(e&&e.message)||'storage')+'). Opening it for now; you will need to pick it again next time.','err');
+        setTimeout(function(){run(h);},1800);
+      });
+    }).catch(function(e){inp.value='';status('Could not read that file ('+((e&&e.name)||'read error')+'). Save it to Files first, then pick it from there.','err');});
+  }
+  $('file').addEventListener('change',chosen);
+  window.dawlyLoaderChoose=function(){$('file').click();};
   if(location.hash==='#update'){show('Choose the newer Dawly OS app file. Your logs stay as they are.');return;}
-  get().then(function(v){if(v&&v.html&&v.html.indexOf(MARK)>=0)run(v.html);else show('Choose your private Dawly OS app file. You only do this once on each phone. Your logs stay as they are.');})
+  within(get(),6000).then(function(v){if(v&&v.html&&v.html.indexOf(MARK)>=0)run(v.html);else show('Choose your private Dawly OS app file. You only do this once on each phone. Your logs stay as they are.');})
     .catch(function(){show('Choose your private Dawly OS app file. You only do this once on each phone.');});
 })();
 </script>
